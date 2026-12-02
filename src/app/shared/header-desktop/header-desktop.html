@@ -1,1 +1,24 @@
-<p>header-desktop works!</p>
+<header>
+    <div class="header-wrapper">
+        <div>
+            <p>Kanban Project Management Tool</p>
+        </div>
+        <div class="help-user-wrapper">
+            <div>
+                <a href="#">
+                    <i class="fa-regular fa-circle-question"></i>
+                </a>
+            </div>
+            <div (click)="toggleMenu()" class="user-nav">
+                <p>
+                    SM
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="menu" [class.open]="toggle">
+        <a href="#">Legal Notice</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Log out</a>
+    </div>
+</header>
