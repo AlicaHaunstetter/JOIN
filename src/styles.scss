@@ -1,1 +1,17 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --font-family: 'Inter', sans-serif;
+    --fs-small: 14px;
+    --fs-normal: 16px;
+    --fs-large: 20px;
+    --fs-headline: 47px;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--fs-normal);
+}
