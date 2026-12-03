@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { HeaderMobile } from './header-mobile';
+import { Summary } from './summary';
 
-describe('HeaderMobile', () => {
-  let component: HeaderMobile;
-  let fixture: ComponentFixture<HeaderMobile>;
+describe('Summary', () => {
+  let component: Summary;
+  let fixture: ComponentFixture<Summary>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HeaderMobile],
+      imports: [Summary],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HeaderMobile);
+    fixture = TestBed.createComponent(Summary);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

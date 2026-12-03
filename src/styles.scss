@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: 'Inter';
+  src: url('/assets/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+:root {
+  --color-primary: #2a3647;
+  --color-nav-active-bg: #091931;
+  --color-nav-inactive: #e7e7e7;
+  --color-nav-active: #ffffff;
+
+  --font-inter: 'Inter', sans-serif;
+  --inter-400: 400;
+  --inter-600: 600;
+  --inter-700: 700;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-inter);
+}
