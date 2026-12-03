@@ -1,0 +1,30 @@
+// Alica musste das hier einfügen, weil sonst
+// die Desktop-Nav über dem Inhalt platziert wird,
+// statt links daneben.. Offen für bessere Lösung :)
+
+@media (min-width: 1024px) {
+  :host {
+    display: grid;
+    grid-template-columns: 232px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'nav header'
+      'nav main';
+    min-height: 100vh;
+  }
+
+  app-nav-desktop {
+    grid-area: nav;
+  }
+
+  app-header-desktop {
+    grid-area: header;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  main {
+    grid-area: main;
+  }
+}
