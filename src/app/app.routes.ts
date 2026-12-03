@@ -3,7 +3,7 @@ import { Summary } from './pages/summary/summary';
 import { AddTask } from './pages/add-task/add-task';
 import { Board } from './pages/board/board';
 import { Contacts } from './pages/contacts/contacts';
-import { ContactDetail } from './pages/contact-detail/contact-detail';
+import { ContactDetail } from './pages/contacts/contact-detail/contact-detail';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'summary', pathMatch: 'full' },

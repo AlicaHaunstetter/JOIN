@@ -5,7 +5,7 @@ import { Component, ElementRef, inject } from '@angular/core';
   selector: 'app-header-desktop',
   styleUrl: './header-desktop.scss',
   templateUrl: './header-desktop.html',
-   host: { '(document:click)': 'onDocumentClick($event)' }
+  host: { '(document:click)': 'onDocumentClick($event)' },
 })
 export class HeaderDesktop {
   toggle = false;
