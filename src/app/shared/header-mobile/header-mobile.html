@@ -1,1 +1,16 @@
-<p>header-mobile works!</p>
+<header>
+    <div class="header-wrapper">
+        <img src="img/join-logo.webp" alt="Join logo">
+        <div (click)="toggleMenu()" class="user-nav">
+            <p>
+                SM
+            </p>
+        </div>
+    </div>
+    <div class="menu" [class.open]="toggle">
+        <a href="#">Help</a>
+        <a href="#">Legal Notice</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Log out</a>
+    </div>
+</header>

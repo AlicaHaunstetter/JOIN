@@ -5,6 +5,11 @@
   font-style: normal;
 }
 
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
 :root {
   --color-primary: #2a3647;
   --color-nav-active-bg: #091931;
@@ -15,9 +20,14 @@
   --inter-400: 400;
   --inter-600: 600;
   --inter-700: 700;
+
+  --fs-small: 14px;
+  --fs-normal: 16px;
+  --fs-large: 20px;
+  --fs-headline: 47px;
 }
 
 body {
-  margin: 0;
   font-family: var(--font-inter);
+  font-size: var(--fs-normal);
 }
