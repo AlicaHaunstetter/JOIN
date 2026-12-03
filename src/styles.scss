@@ -1,17 +1,33 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('/assets/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
 * {
     margin: 0;
     box-sizing: border-box;
 }
 
 :root {
-    --font-family: 'Inter', sans-serif;
-    --fs-small: 14px;
-    --fs-normal: 16px;
-    --fs-large: 20px;
-    --fs-headline: 47px;
+  --color-primary: #2a3647;
+  --color-nav-active-bg: #091931;
+  --color-nav-inactive: #e7e7e7;
+  --color-nav-active: #ffffff;
+
+  --font-inter: 'Inter', sans-serif;
+  --inter-400: 400;
+  --inter-600: 600;
+  --inter-700: 700;
+
+  --fs-small: 14px;
+  --fs-normal: 16px;
+  --fs-large: 20px;
+  --fs-headline: 47px;
 }
 
 body {
-    font-family: var(--font-family);
-    font-size: var(--fs-normal);
+  font-family: var(--font-inter);
+  font-size: var(--fs-normal);
 }
