@@ -1,0 +1,66 @@
+.contacts-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 456px;
+  padding: 16px 24px;
+  box-sizing: border-box;
+}
+
+.letter-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-header {
+  padding: 17px 24px;
+  font-size: 20px;
+  font-weight: 400;
+  color: #000000;
+}
+
+.letter-divider {
+  width: 100%;
+  height: 1px;
+  background-color: #d1d1d1;
+  margin-bottom: 8px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 100ms ease;
+
+  &:hover {
+    background-color: #f6f7f8;
+  }
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.contact-name {
+  font-size: 18px;
+  font-weight: 400;
+  color: #000000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-email {
+  font-size: 14px;
+  color: #007cee;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
