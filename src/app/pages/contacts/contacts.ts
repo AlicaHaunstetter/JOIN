@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { ContactsService } from '../../shared/services/contactsService';
 
 export interface Contact {
   id: number;
@@ -18,15 +19,10 @@ export interface Contact {
   templateUrl: './contacts.html',
 })
 export class Contacts implements OnInit {
-  contacts: Contact[] = [
-    { id: 1, firstname: 'Michelle', lastname: 'Reuter', email: 'michelle.reuter1998@web.de' },
-    { id: 2, firstname: 'Alica', lastname: 'Haunstetter', email: 'alicia.haunstetter@web.de' },
-    { id: 3, firstname: 'Jin', lastname: 'Jang', email: 'jin.jang@web.de' },
-    { id: 4, firstname: 'Karen', lastname: 'Maier', email: 'k.maier123@web.de' },
-    { id: 5, firstname: 'Otto', lastname: 'Refkes', email: 'badeschlappen545@gmail.com' },
-    { id: 6, firstname: 'Anton', lastname: 'Ulfeson', email: 'ulfesona@mailbox.org' },
-  ];
+  contactService = inject(ContactsService);
+  cdr = inject(ChangeDetectorRef);
 
+  contacts: Contact[] = [];
   letters: string[] = [];
   avatarColors: string[] = [
     '#FF7A00', '#9327FF', '#6E52FF', '#FC71FF', '#FFBB2B',
@@ -34,10 +30,12 @@ export class Contacts implements OnInit {
   ];
 
   /**
-   * Initializes the sorted list of section letters on component load.
+   * Loads contacts from Supabase and builds the alphabetical letter sections.
    */
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
+    this.contacts = await this.contactService.readRows();
     this.letters = this.getSectionLetters(this.contacts);
+    this.cdr.detectChanges();
   }
 
   /**
