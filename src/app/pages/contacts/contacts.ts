@@ -28,6 +28,10 @@ export class Contacts implements OnInit {
   ];
 
   letters: string[] = [];
+  avatarColors: string[] = [
+    '#FF7A00', '#9327FF', '#6E52FF', '#FC71FF', '#FFBB2B',
+    '#1FD7C1', '#462F8A', '#FF4646', '#00BEE8', '#29ABE2',
+  ];
 
   /**
    * Initializes the sorted list of section letters on component load.
@@ -66,5 +70,26 @@ export class Contacts implements OnInit {
       }
     }
     return result;
+  }
+
+  /**
+   * Returns uppercase initials from a contact's first and last name.
+   * @param contact Target contact object.
+   * @returns Two-letter uppercase initials.
+   */
+  getInitials(contact: Contact): string {
+    const first = contact.firstname.charAt(0).toUpperCase();
+    const last = contact.lastname.charAt(0).toUpperCase();
+    return first + last;
+  }
+
+  /**
+   * Returns a consistent badge color from the palette for a contact.
+   * @param contact Target contact object.
+   * @returns Hex color string.
+   */
+  getAvatarColor(contact: Contact): string {
+    const index = contact.id % this.avatarColors.length;
+    return this.avatarColors[index];
   }
 }

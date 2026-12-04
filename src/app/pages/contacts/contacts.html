@@ -6,6 +6,9 @@
 
       @for (contact of getContactsByLetter(letter); track contact.id) {
         <a class="contact-item" [routerLink]="['/contacts', contact.id]">
+          <div class="contact-avatar" [style.background-color]="getAvatarColor(contact)">
+            {{ getInitials(contact) }}
+          </div>
           <div class="contact-info">
             <span class="contact-name">{{ contact.firstname }} {{ contact.lastname }}</span>
             <span class="contact-email">{{ contact.email }}</span>

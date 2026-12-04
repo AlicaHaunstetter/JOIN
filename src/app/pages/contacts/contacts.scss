@@ -41,6 +41,20 @@
   }
 }
 
+.contact-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+}
+
 .contact-info {
   display: flex;
   flex-direction: column;
