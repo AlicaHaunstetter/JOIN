@@ -1,2 +1,22 @@
-<p>hier später mit @ for durch das contact array gehen</p>
-<!-- Beispiel: <a [routerLink]="[contact.id]">{{ contact.name }}</a> -->
+<section class="contacts-list">
+  @for (letter of letters; track letter) {
+    <div class="letter-section">
+      <div class="letter-header">{{ letter }}</div>
+      <div class="letter-divider"></div>
+
+      @for (contact of getContactsByLetter(letter); track contact.id) {
+        <a class="contact-item" [routerLink]="['/contacts', contact.id]">
+          <div class="contact-avatar" [style.background-color]="getAvatarColor(contact)">
+            {{ getInitials(contact) }}
+          </div>
+          <div class="contact-info">
+            <span class="contact-name">{{ contact.firstname }} {{ contact.lastname }}</span>
+            <span class="contact-email">{{ contact.email }}</span>
+          </div>
+        </a>
+      }
+    </div>
+  }
+</section>
+
+<router-outlet />

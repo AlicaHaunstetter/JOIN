@@ -15,5 +15,6 @@ export class ContactsService {
 
             console.log('data:', users);
             console.log('error:', error);
+            return users ?? [];
     }
 }
