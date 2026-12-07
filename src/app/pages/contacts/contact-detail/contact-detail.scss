@@ -4,8 +4,9 @@
   @media (max-width: 1023px) {
     position: fixed;
     inset: 80px 0 80px 0;
-    background-color: white;
+    background-color: var(--color-light-grey);
     z-index: 10;
+    padding: 24px 16px;
   }
 }
 
@@ -23,4 +24,57 @@
   @media (min-width: 1024px) {
     display: none;
   }
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.detail-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+  color: #ffffff;
+  font-size: 20px;
+}
+
+.detail-name {
+  font-size: 28px;
+  font-weight: var(--inter-700);
+}
+
+.detail-subtitle {
+  font-size: var(--fs-normal);
+  font-weight: var(--inter-400);
+  margin-bottom: 16px;
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-label {
+  font-size: var(--fs-small);
+  font-weight: var(--inter-700);
+}
+
+.detail-email {
+  font-size: var(--fs-small);
+  color: #007cee;
+  text-decoration: none;
+}
+
+.detail-phone {
+  font-size: var(--fs-small);
 }

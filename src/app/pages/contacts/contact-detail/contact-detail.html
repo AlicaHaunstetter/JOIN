@@ -3,5 +3,20 @@
 </a>
 
 @if (contact(); as contact) {
-  <span class="contact-name">{{ contact.firstname }} {{ contact.lastname }}</span>
+  <div class="detail-head">
+    <div class="detail-avatar" [style.background-color]="contactService.getAvatarColor(contact)">
+      {{ contactService.getInitials(contact) }}
+    </div>
+    <h2 class="detail-name">{{ contact.firstname }} {{ contact.lastname }}</h2>
+  </div>
+
+  <h3 class="detail-subtitle">Contact Information</h3>
+
+  <div class="detail-info">
+    <span class="detail-label">Email</span>
+    <a class="detail-email" href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+
+    <span class="detail-label">Phone</span>
+    <span class="detail-phone">{{ contact.phone }}</span>
+  </div>
 }
