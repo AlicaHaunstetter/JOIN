@@ -44,6 +44,8 @@ export class Contacts implements OnInit {
     this.contacts = await this.contactService.readRows();
     this.letters = this.getSectionLetters(this.contacts);
     this.cdr.detectChanges();
+    this.contacts = await this.contactService.readRows();
+    this.contactService.contacts.set(this.contacts);
   }
 
   /**
