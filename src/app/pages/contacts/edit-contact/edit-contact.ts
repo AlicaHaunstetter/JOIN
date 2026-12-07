@@ -23,10 +23,12 @@ export class EditContact implements OnInit {
   firstname = '';
   lastname = '';
   email = '';
+  phone = '';
 
   firstnameError = '';
   lastnameError = '';
   emailError = '';
+  phoneError = '';
   isLoading = false;
   toastMessage = '';
 
@@ -38,6 +40,7 @@ export class EditContact implements OnInit {
     this.firstname = current.firstname;
     this.lastname = current.lastname;
     this.email = current.email;
+    this.phone = current.phone ?? '';
   }
 
   /**
@@ -48,7 +51,8 @@ export class EditContact implements OnInit {
     this.firstnameError = this.firstname.trim() ? '' : 'First name is required.';
     this.lastnameError = this.lastname.trim() ? '' : 'Last name is required.';
     this.emailError = this.isValidEmail(this.email) ? '' : 'Please enter a valid email.';
-    return !this.firstnameError && !this.lastnameError && !this.emailError;
+    this.phoneError = this.phone.trim() ? '' : 'Phone number is required.';
+    return !this.firstnameError && !this.lastnameError && !this.emailError && !this.phoneError;
   }
 
   /**
@@ -68,7 +72,7 @@ export class EditContact implements OnInit {
     if (!this.validateForm() || this.isLoading) return;
     this.isLoading = true;
     const ok = await this.contactService.updateContact(
-      this.contact().id, this.firstname.trim(), this.lastname.trim(), this.email.trim()
+      this.contact().id, this.firstname.trim(), this.lastname.trim(), this.email.trim(), this.phone.trim()
     );
     this.isLoading = false;
     this.handleSaveResult(ok);

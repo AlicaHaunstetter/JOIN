@@ -25,12 +25,15 @@ export class ContactsService {
      * @param firstname Updated first name.
      * @param lastname Updated last name.
      * @param email Updated email address.
+     * @param phone Updated phone number.
      * @returns True if the update succeeded, false otherwise.
      */
-    async updateContact(id: number, firstname: string, lastname: string, email: string): Promise<boolean> {
+    async updateContact(
+        id: number, firstname: string, lastname: string, email: string, phone: string
+    ): Promise<boolean> {
         const { error } = await this.supabase
             .from('users')
-            .update({ firstname, lastname, email })
+            .update({ firstname, lastname, email, phone })
             .eq('id', id);
 
         return !error;

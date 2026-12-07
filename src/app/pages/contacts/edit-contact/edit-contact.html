@@ -30,6 +30,14 @@
         }
       </div>
 
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" [(ngModel)]="phone" placeholder="Phone" />
+        @if (phoneError) {
+          <p class="error-text">{{ phoneError }}</p>
+        }
+      </div>
+
       <div class="form-actions">
         <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="isLoading">
           Delete
