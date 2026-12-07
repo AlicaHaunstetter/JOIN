@@ -98,3 +98,20 @@
     display: block;
   }
 }
+
+.contact-panel__header h1 {
+  font-size: var(--fs-headline);
+  color: black;
+
+  @media (min-width: 1024px) {
+    font-size: var(--fs-headline-large);
+  }
+}
+
+.contact-panel__header span {
+  font-size: var(--fs-large);
+
+  @media (min-width: 1024px) {
+    font-size: var(--fs-xlarge);
+  }
+}

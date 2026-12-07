@@ -44,12 +44,16 @@
   border: 3px solid #ffffff;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
   color: #ffffff;
-  font-size: 20px;
+  font-size: var(--fs-large);
 }
 
 .detail-name {
-  font-size: 28px;
+  font-size: var(--fs-xxlarge);
   font-weight: var(--inter-700);
+
+  @media (min-width: 1024px) {
+    font-size: var(--fs-headline);
+  }
 }
 
 .detail-subtitle {
