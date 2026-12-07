@@ -13,4 +13,8 @@ export class ContactDetail {
   id = input<string>();
 
   contact = computed(() => this.contactService.contacts().find((c) => c.id === Number(this.id())));
+  contactList = computed(() => {
+    const contact = this.contact();
+    return contact ? [contact] : [];
+  });
 }

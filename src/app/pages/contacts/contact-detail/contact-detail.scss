@@ -97,3 +97,17 @@
 .detail-phone {
   font-size: var(--fs-normal);
 }
+
+.detail-content {
+  animation: slide-in 300ms ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100vw);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
