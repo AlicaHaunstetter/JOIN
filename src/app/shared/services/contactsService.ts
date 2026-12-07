@@ -1,5 +1,6 @@
 import { Service } from '@angular/core';
 import { createClient } from '@supabase/supabase-js';
+import { NewContact } from '../interfaces/contact';
 
 @Service()
 export class ContactsService {
@@ -16,5 +17,12 @@ export class ContactsService {
             console.log('data:', users);
             console.log('error:', error);
             return users ?? [];
+    }
+
+     async addContact(contact: NewContact) {
+        const { data, error } = await this.supabase
+            .from('users')
+            .insert(contact)
+            .select();
     }
 }

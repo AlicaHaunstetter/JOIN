@@ -1,0 +1,64 @@
+<div class="add-user-form">
+    <div class="add-user-header-wrapper">
+        <button type="button" class="close-form" (click)="open.set(false)">x</button>
+        <div class="header-text">
+            <h1>Add contact</h1>
+            <p>Tasks are better with a team!</p>
+            <span class="underlined"></span>
+        </div>
+    </div>
+
+    <div class="profile-pic-wrapper">
+        <div class="profile-pic">
+            <i class="fa-solid fa-user"></i>
+        </div>
+    </div>
+
+    <div class="form-wrapper">
+        <form (submit)="onSubmit($event)">
+            <div class="form-field">
+                <div class="input-wrapper">
+                    <input [formField]="contactForm.firstname" placeholder="Firstname" />
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                @if (contactForm.firstname().touched() && contactForm.firstname().invalid()) {
+                <p class="form-error">{{ contactForm.firstname().errors()[0].message }}</p>
+                }
+            </div>
+
+            <div class="form-field">
+                <div class="input-wrapper">
+                    <input [formField]="contactForm.lastname" placeholder="Lastname" />
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                @if (contactForm.lastname().touched() && contactForm.lastname().invalid()) {
+                <p class="form-error">{{ contactForm.lastname().errors()[0].message }}</p>
+                }
+            </div>
+
+            <div class="form-field">
+                <div class="input-wrapper">
+                    <input [formField]="contactForm.email" placeholder="Email" />
+                    <i class="fa-regular fa-envelope"></i>
+                </div>
+                @if (contactForm.email().touched() && contactForm.email().invalid()) {
+                <p class="form-error">{{ contactForm.email().errors()[0].message }}</p>
+                }
+            </div>
+
+            <div class="form-field">
+                <div class="input-wrapper">
+                    <input [formField]="contactForm.phone" placeholder="Phone" />
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                @if (contactForm.phone().touched() && contactForm.phone().invalid()) {
+                <p class="form-error">{{ contactForm.phone().errors()[0].message }}</p>
+                }
+            </div>
+            <div class="btn-wrapper">
+                <button type="submit" [disabled]="contactForm().invalid()" class="btn-submit">Create contact <i
+                        class="fa-solid fa-check"></i></button>
+            </div>
+        </form>
+    </div>
+</div>

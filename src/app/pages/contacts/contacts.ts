@@ -1,23 +1,19 @@
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { ContactsService } from '../../shared/services/contactsService';
-
-export interface Contact {
-  id: number;
-  firstname: string;
-  lastname: string;
-  email: string;
-}
+import { Contact } from '../../shared/interfaces/contact';
+import { ContactForm } from './contact-form/contact-form';
 
 /**
  * Contacts page component displaying contacts grouped by starting letter.
  */
 @Component({
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet, ContactForm],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
 })
+
 export class Contacts implements OnInit {
   contactService = inject(ContactsService);
   cdr = inject(ChangeDetectorRef);
@@ -90,4 +86,6 @@ export class Contacts implements OnInit {
     const index = contact.id % this.avatarColors.length;
     return this.avatarColors[index];
   }
+
+  isFormOpen = signal(false);
 }
