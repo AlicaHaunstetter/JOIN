@@ -6,14 +6,18 @@
     inset: 80px 0 80px 0;
     background-color: var(--color-light-grey);
     z-index: 10;
-    padding: 24px 16px;
+    padding: 72px 16px 24px;
+    overflow-y: auto;
+  }
+  @media (min-width: 1024px) {
+    padding-top: 32px;
   }
 }
 
 .back-button {
   position: absolute;
   top: 24px;
-  right: 24px;
+  right: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,19 +41,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
-  min-width: 64px;
+  width: 80px;
+  height: 80px;
+  min-width: 80px;
   border-radius: 50%;
   border: 3px solid #ffffff;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
   color: #ffffff;
-  font-size: var(--fs-large);
+  font-size: var(--fs-xlarge);
+
+  @media (min-width: 1024px) {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+    font-size: var(--fs-headline);
+  }
 }
 
 .detail-name {
+  min-width: 0;
   font-size: var(--fs-xxlarge);
   font-weight: var(--inter-700);
+  overflow-wrap: anywhere;
 
   @media (min-width: 1024px) {
     font-size: var(--fs-headline);
@@ -57,9 +70,13 @@
 }
 
 .detail-subtitle {
-  font-size: var(--fs-normal);
+  font-size: var(--fs-large);
   font-weight: var(--inter-400);
-  margin-bottom: 16px;
+  margin-bottom: 24px;
+
+  @media (min-width: 1024px) {
+    margin-bottom: 40px;
+  }
 }
 
 .detail-info {
@@ -69,16 +86,21 @@
 }
 
 .detail-label {
-  font-size: var(--fs-small);
+  font-size: var(--fs-normal);
   font-weight: var(--inter-700);
+
+  &:not(:first-child) {
+    margin-top: 10px;
+  }
 }
 
 .detail-email {
-  font-size: var(--fs-small);
-  color: #007cee;
+  font-size: var(--fs-normal);
+  color: var(--color-hyperlink);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .detail-phone {
-  font-size: var(--fs-small);
+  font-size: var(--fs-normal);
 }

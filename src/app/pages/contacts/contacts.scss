@@ -89,6 +89,11 @@
 
 .contact-panel {
   flex: 1;
+
+  @media (min-width: 1024px) {
+    background-color: var(--color-light-grey);
+    padding: 64px 48px;
+  }
 }
 
 .contact-panel__header {
