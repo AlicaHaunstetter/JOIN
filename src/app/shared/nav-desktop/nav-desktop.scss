@@ -41,6 +41,10 @@
   text-decoration: none;
   color: var(--color-nav-inactive);
 
+  &:hover {
+    background-color: var(--color-hover1);
+  }
+
   &.active {
     background-color: var(--color-nav-active-bg);
     color: var(--color-nav-active);
@@ -58,4 +62,8 @@
 .legal a {
   color: var(--color-nav-inactive);
   text-decoration: none;
+
+  &:hover {
+    color: var(--color-hover2);
+  }
 }
