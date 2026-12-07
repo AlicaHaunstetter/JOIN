@@ -1,0 +1,130 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    color: #2a3647;
+  }
+}
+
+.close-btn {
+  border: unset;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: #2a3647;
+  padding: 4px 8px;
+  transition: opacity 100ms ease-in-out;
+
+  &:hover:not(:disabled) {
+    opacity: 0.7;
+  }
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2a3647;
+  }
+
+  input {
+    border: unset;
+    background-color: #f6f7f8;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 16px;
+    outline: none;
+    transition: background-color 100ms ease-in-out;
+
+    &:focus {
+      background-color: #eceef0;
+    }
+  }
+}
+
+.error-text {
+  margin: 0;
+  font-size: 12px;
+  color: #ff4646;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+
+  button {
+    border: unset;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 100ms ease-in-out;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.btn-delete {
+  background-color: #ff4646;
+  color: #ffffff;
+}
+
+.btn-save {
+  background-color: #2a3647;
+  color: #ffffff;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #2a3647;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 1100;
+}

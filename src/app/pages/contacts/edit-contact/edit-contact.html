@@ -1,0 +1,47 @@
+<div class="modal-backdrop" (click)="onClose()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Edit Contact</h2>
+      <button type="button" class="close-btn" (click)="onClose()" [disabled]="isLoading">✕</button>
+    </div>
+
+    <form class="edit-form" (ngSubmit)="onSave()" novalidate>
+      <div class="form-group">
+        <label for="firstname">First Name</label>
+        <input id="firstname" name="firstname" type="text" [(ngModel)]="firstname" placeholder="First name" />
+        @if (firstnameError) {
+          <p class="error-text">{{ firstnameError }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="lastname">Last Name</label>
+        <input id="lastname" name="lastname" type="text" [(ngModel)]="lastname" placeholder="Last name" />
+        @if (lastnameError) {
+          <p class="error-text">{{ lastnameError }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" [(ngModel)]="email" placeholder="Email" />
+        @if (emailError) {
+          <p class="error-text">{{ emailError }}</p>
+        }
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-delete" (click)="onDelete()" [disabled]="isLoading">
+          Delete
+        </button>
+        <button type="submit" class="btn-save" [disabled]="isLoading">
+          {{ isLoading ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+@if (toastMessage) {
+  <div class="toast">{{ toastMessage }}</div>
+}

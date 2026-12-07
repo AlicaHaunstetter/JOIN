@@ -6,15 +6,47 @@ export class ContactsService {
 
     supabase = createClient('https://skhybraqiipslqrmlsbb.supabase.co', 'sb_publishable_fDF5jGWHCCGVBMLtnw0UNQ_BAWa81qw');
 
+    /**
+     * Fetches all contacts from Supabase ordered by first name.
+     * @returns Array of contact records.
+     */
     async readRows() {
-        let { data: users, error } = await this.supabase
-        .from('users')
-        .select('*')
-        .order('firstname', {ascending: true})
-          
+        const { data: users } = await this.supabase
+            .from('users')
+            .select('*')
+            .order('firstname', { ascending: true });
 
-            console.log('data:', users);
-            console.log('error:', error);
-            return users ?? [];
+        return users ?? [];
+    }
+
+    /**
+     * Updates an existing contact in Supabase by ID.
+     * @param id Contact ID.
+     * @param firstname Updated first name.
+     * @param lastname Updated last name.
+     * @param email Updated email address.
+     * @returns True if the update succeeded, false otherwise.
+     */
+    async updateContact(id: number, firstname: string, lastname: string, email: string): Promise<boolean> {
+        const { error } = await this.supabase
+            .from('users')
+            .update({ firstname, lastname, email })
+            .eq('id', id);
+
+        return !error;
+    }
+
+    /**
+     * Deletes a contact from Supabase by ID.
+     * @param id Contact ID.
+     * @returns True if the deletion succeeded, false otherwise.
+     */
+    async deleteContact(id: number): Promise<boolean> {
+        const { error } = await this.supabase
+            .from('users')
+            .delete()
+            .eq('id', id);
+
+        return !error;
     }
 }
