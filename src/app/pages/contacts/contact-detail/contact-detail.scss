@@ -1,14 +1,7 @@
 :host {
   display: block;
+  padding-top: 24px;
 
-  @media (max-width: 1023px) {
-    position: fixed;
-    inset: 80px 0 80px 0;
-    background-color: var(--color-light-grey);
-    z-index: 10;
-    padding: 72px 16px 24px;
-    overflow-y: auto;
-  }
   @media (min-width: 1024px) {
     padding-top: 32px;
   }
@@ -16,7 +9,7 @@
 
 .back-button {
   position: absolute;
-  top: 24px;
+  top: 36px;
   right: 16px;
   display: flex;
   align-items: center;

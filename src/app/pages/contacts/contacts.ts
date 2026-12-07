@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ContactsService } from '../../shared/services/contactsService';
 
 export interface Contact {
@@ -14,7 +14,7 @@ export interface Contact {
  * Contacts page component displaying contacts grouped by starting letter.
  */
 @Component({
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
@@ -25,6 +25,7 @@ export class Contacts implements OnInit {
 
   contacts: Contact[] = [];
   letters: string[] = [];
+  detailOpen = signal(false);
 
   /**
    * Loads contacts from Supabase and builds the alphabetical letter sections.
