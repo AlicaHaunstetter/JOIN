@@ -13,13 +13,17 @@
 :root {
   --color-primary: #2a3647;
   --color-primary-light-blue: #29abe2;
+  --color-background: #ffffff;
   --color-light-grey: #f6f7f8;
+  --color-light-grey2: #686868;
   --color-nav-active-bg: #091931;
   --color-nav-inactive: #e7e7e7;
   --color-nav-active: #ffffff;
   --color-hover1: #2a3d59;
   --color-hover2: #124658;
   --color-hyperlink: #007cee;
+  --color-warning: #ff0000;
+  --color-blank-profile: #D1D1D1;
 
   --font-inter: 'Inter', sans-serif;
   --inter-400: 400;
@@ -38,4 +42,9 @@
 body {
   font-family: var(--font-inter);
   font-size: var(--fs-normal);
+}
+
+// No page scrolling while the contact form is open
+body:has(app-contact-form.open) {
+  overflow: hidden;
 }

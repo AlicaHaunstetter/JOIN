@@ -1,7 +1,7 @@
 import { Component, inject, input, OnInit, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ContactsService } from '../../../shared/services/contactsService';
-import { Contact } from '../contacts';
+import { Contact } from '../../../shared/interfaces/contact';
 
 /**
  * Modal component for editing or deleting an existing contact.
@@ -20,13 +20,11 @@ export class EditContact implements OnInit {
   saved = output<void>();
   deleted = output<void>();
 
-  firstname = '';
-  lastname = '';
+  name = '';
   email = '';
   phone = '';
 
-  firstnameError = '';
-  lastnameError = '';
+  nameError = '';
   emailError = '';
   phoneError = '';
   isLoading = false;
@@ -37,8 +35,7 @@ export class EditContact implements OnInit {
    */
   ngOnInit(): void {
     const current = this.contact();
-    this.firstname = current.firstname;
-    this.lastname = current.lastname;
+    this.name = current.name;
     this.email = current.email;
     this.phone = current.phone ?? '';
   }
@@ -48,16 +45,15 @@ export class EditContact implements OnInit {
    * @returns True if all fields are valid, false otherwise.
    */
   validateForm(): boolean {
-    this.firstnameError = this.firstname.trim() ? '' : 'First name is required.';
-    this.lastnameError = this.lastname.trim() ? '' : 'Last name is required.';
+    this.nameError = this.name.trim() ? '' : 'Name is required.';
     this.emailError = this.isValidEmail(this.email) ? '' : 'Please enter a valid email.';
     this.phoneError = this.phone.trim() ? '' : 'Phone number is required.';
-    return !this.firstnameError && !this.lastnameError && !this.emailError && !this.phoneError;
+    return !this.nameError && !this.emailError && !this.phoneError;
   }
 
   /**
    * Checks whether an email string has a basic valid format.
-   * @param value Email string to check.
+   * @param value - Email string to check.
    * @returns True if valid, false otherwise.
    */
   isValidEmail(value: string): boolean {
@@ -72,7 +68,7 @@ export class EditContact implements OnInit {
     if (!this.validateForm() || this.isLoading) return;
     this.isLoading = true;
     const ok = await this.contactService.updateContact(
-      this.contact().id, this.firstname.trim(), this.lastname.trim(), this.email.trim(), this.phone.trim()
+      this.contact().id, this.name.trim(), this.email.trim(), this.phone.trim()
     );
     this.isLoading = false;
     this.handleSaveResult(ok);
@@ -80,7 +76,7 @@ export class EditContact implements OnInit {
 
   /**
    * Handles the result of the update request.
-   * @param ok Whether the update succeeded.
+   * @param ok - Whether the update succeeded.
    */
   handleSaveResult(ok: boolean): void {
     if (ok) {
@@ -104,7 +100,7 @@ export class EditContact implements OnInit {
 
   /**
    * Handles the result of the delete request.
-   * @param ok Whether the deletion succeeded.
+   * @param ok - Whether the deletion succeeded.
    */
   handleDeleteResult(ok: boolean): void {
     if (ok) {
@@ -117,7 +113,7 @@ export class EditContact implements OnInit {
 
   /**
    * Displays a temporary toast message for 2 seconds.
-   * @param message Text to display in the toast.
+   * @param message - Text to display in the toast.
    */
   showToast(message: string): void {
     this.toastMessage = message;

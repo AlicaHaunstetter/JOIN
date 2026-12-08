@@ -53,12 +53,12 @@ export class ContactDetail {
    */
   async onSaved(): Promise<void> {
     this.isEditOpen = false;
-    const updated = await this.contactService.readRows();
-    this.contactService.contacts.set(updated);
+    await this.contactService.loadContacts();
   }
 
   /**
    * Deletes the current contact and navigates back to the contacts list.
+   * @param id - Contact ID to delete.
    */
   async onDeleteClick(id: number): Promise<void> {
     this.isMenuOpen = false;
@@ -73,8 +73,7 @@ export class ContactDetail {
    */
   async onDeleted(): Promise<void> {
     this.isEditOpen = false;
-    const updated = await this.contactService.readRows();
-    this.contactService.contacts.set(updated);
+    await this.contactService.loadContacts();
     this.router.navigate(['/contacts']);
   }
 }
