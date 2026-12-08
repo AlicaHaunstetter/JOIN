@@ -1,14 +1,14 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { ContactsService } from '../../../shared/services/contactsService';
 import { Router, RouterLink } from '@angular/router';
-import { EditContact } from '../edit-contact/edit-contact';
+import { ContactForm } from '../contact-form/contact-form';
 import { ToastService } from '../../../shared/services/toast-service';
 
 /**
  * Displays detailed information for a selected contact with edit and delete actions.
  */
 @Component({
-  imports: [RouterLink, EditContact],
+  imports: [RouterLink, ContactForm],
   selector: 'app-contact-detail',
   styleUrl: './contact-detail.scss',
   templateUrl: './contact-detail.html',

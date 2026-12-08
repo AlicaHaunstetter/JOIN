@@ -3,16 +3,26 @@
         <button type="button" class="close-form" (click)="open.set(false)">x</button>
         <div class="header-text">
             <img class="form-logo" src="/img/JOIN-Logo-white.png" alt="Join logo" />
+            @if (isEdit()) {
+            <h1>Edit contact</h1>
+            } @else {
             <h1>Add contact</h1>
             <p>Tasks are better with a team!</p>
+            }
             <span class="underlined"></span>
         </div>
     </div>
 
     <div class="profile-pic-wrapper">
+        @if (contact(); as contact) {
+        <div class="profile-pic" [style.background-color]="contactService.getAvatarColor(contact)">
+            {{ contactService.getInitials(contact) }}
+        </div>
+        } @else {
         <div class="profile-pic">
             <img src="/assets/icons/person.svg" alt="">
         </div>
+        }
     </div>
 
     <div class="form-wrapper">
@@ -53,9 +63,14 @@
                 </p>
             </div>
             <div class="btn-wrapper">
+                @if (isEdit()) {
+                <button type="button" class="btn-cancel" (click)="deleteClicked.emit()">Delete</button>
+                <button type="submit" [disabled]="contactForm().invalid() || isSaving()" class="btn-submit">Save <img src="/assets/icons/check.svg" alt=""></button>
+                } @else {
                 <button type="button" class="btn-cancel" (click)="open.set(false)">Cancel <i
                         class="fa-solid fa-xmark"></i></button>
                 <button type="submit" [disabled]="contactForm().invalid() || isSaving()" class="btn-submit">Create contact <img src="/assets/icons/check.svg" alt=""></button>
+                }
             </div>
         </form>
     </div>
