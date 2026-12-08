@@ -23,7 +23,7 @@
   }
 </section>
 
-@if (!isFormOpen()) {
+@if (!isFormOpen() && !detailOpen()) {
   <button type="button" class="add-user" (click)="isFormOpen.set(true)">
     <img src="/assets/icons/person-add.svg" alt="Add new contact">
   </button>

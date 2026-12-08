@@ -288,6 +288,7 @@
     font-size: var(--fs-large);
     font-weight: var(--inter-700);
     cursor: pointer;
+    transition: background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
 
     img {
       width: 32px;
@@ -295,6 +296,7 @@
 
     &:hover {
       background-color: var(--color-primary-light-blue);
+      box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
     }
   }
 }
@@ -318,7 +320,7 @@
   position: fixed;
   left: 50%;
   bottom: 170px;
-  z-index: 101;
+  z-index: 1100;
 
   padding: 24px 36px;
   border-radius: 20px;

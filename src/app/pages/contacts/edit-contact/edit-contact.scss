@@ -1,0 +1,17 @@
+// Base styles come from contact-form.scss, only the differences are here
+
+:host {
+    z-index: 101;
+}
+
+.profile-pic {
+    font-size: 2.5rem;
+}
+
+.btn-wrapper {
+    gap: 16px;
+}
+
+.btn-cancel {
+    display: flex;
+}

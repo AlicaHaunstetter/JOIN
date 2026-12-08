@@ -44,7 +44,7 @@ body {
   font-size: var(--fs-normal);
 }
 
-// No page scrolling while the contact form is open
-body:has(app-contact-form.open) {
+// No page scrolling while a contact modal is open
+body:has(app-contact-form.open, app-edit-contact.open) {
   overflow: hidden;
 }
