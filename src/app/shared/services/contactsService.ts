@@ -88,33 +88,43 @@ export class ContactsService {
     }
 
     /**
-     * Updates an existing contact in Supabase by ID.
-     * @param id - Contact ID.
-     * @param name - Updated full name.
-     * @param email - Updated email address.
-     * @param phone - Updated phone number.
-     * @returns True if the update succeeded, false otherwise.
+     * Saves the changed values of a contact and updates it in the contacts signal.
+     * @param id - Id of the contact.
+     * @param contact - New values without id.
+     * @returns Array with the updated contact or null on error.
      */
-    async updateContact(id: number, name: string, email: string, phone: string): Promise<boolean> {
-        const { error } = await this.supabase
+    async updateContact(id: number, contact: NewContact) {
+        const { data, error } = await this.supabase
             .from('users')
-            .update({ name, email, phone })
-            .eq('id', id);
+            .update(contact)
+            .eq('id', id)
+            .select();
 
-        return !error;
+        if (error) console.error(error);
+        if (data && data.length > 0) {
+            this.contacts.update(list => list.map(c => c.id === id ? data[0] : c));
+        }
+
+        return data;
     }
 
     /**
-     * Deletes a contact from Supabase by ID.
-     * @param id - Contact ID.
-     * @returns True if the deletion succeeded, false otherwise.
+     * Deletes a contact and removes it from the contacts signal.
+     * @param id - Id of the contact.
+     * @returns Array with the deleted contact or null on error.
      */
-    async deleteContact(id: number): Promise<boolean> {
-        const { error } = await this.supabase
+    async deleteContact(id: number) {
+        const { data, error } = await this.supabase
             .from('users')
             .delete()
-            .eq('id', id);
+            .eq('id', id)
+            .select();
 
-        return !error;
+        if (error) console.error(error);
+        if (data && data.length > 0) {
+            this.contacts.update(list => list.filter(c => c.id !== id));
+        }
+
+        return data;
     }
 }

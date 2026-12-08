@@ -1,7 +1,8 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { ContactsService } from '../../../shared/services/contactsService';
 import { Router, RouterLink } from '@angular/router';
 import { EditContact } from '../edit-contact/edit-contact';
+import { ToastService } from '../../../shared/services/toast-service';
 
 /**
  * Displays detailed information for a selected contact with edit and delete actions.
@@ -14,11 +15,15 @@ import { EditContact } from '../edit-contact/edit-contact';
 })
 export class ContactDetail {
   contactService = inject(ContactsService);
+  toastService = inject(ToastService);
   router = inject(Router);
   id = input<string>();
 
-  isEditOpen = false;
-  isMenuOpen = false;
+  /** Whether the edit modal is open. */
+  isEditOpen = signal(false);
+
+  /** Whether the mobile action menu is open. */
+  isMenuOpen = signal(false);
 
   contact = computed(() => this.contactService.contacts().find((c) => c.id === Number(this.id())));
   contactList = computed(() => {
@@ -30,50 +35,33 @@ export class ContactDetail {
    * Opens the edit contact modal and closes the mobile menu.
    */
   openEdit(): void {
-    this.isMenuOpen = false;
-    this.isEditOpen = true;
-  }
-
-  /**
-   * Closes the edit contact modal.
-   */
-  closeEdit(): void {
-    this.isEditOpen = false;
+    this.isMenuOpen.set(false);
+    this.isEditOpen.set(true);
   }
 
   /**
    * Toggles the mobile action menu.
    */
   toggleMenu(): void {
-    this.isMenuOpen = !this.isMenuOpen;
+    this.isMenuOpen.update((open) => !open);
   }
 
   /**
-   * Reloads contacts from Supabase after a contact is updated.
-   */
-  async onSaved(): Promise<void> {
-    this.isEditOpen = false;
-    await this.contactService.loadContacts();
-  }
-
-  /**
-   * Deletes the current contact and navigates back to the contacts list.
-   * @param id - Contact ID to delete.
+   * Deletes the contact, returns to the contacts list and shows a toast.
+   * @param id - Id of the contact.
    */
   async onDeleteClick(id: number): Promise<void> {
-    this.isMenuOpen = false;
-    const ok = await this.contactService.deleteContact(id);
-    if (ok) {
-      await this.onDeleted();
-    }
-  }
+    this.isMenuOpen.set(false);
 
-  /**
-   * Reloads contacts and returns to the contacts list after deletion.
-   */
-  async onDeleted(): Promise<void> {
-    this.isEditOpen = false;
-    await this.contactService.loadContacts();
+    const deleted = await this.contactService.deleteContact(id);
+
+    if (!deleted || deleted.length === 0) {
+      this.toastService.show('Failed to delete contact');
+      return;
+    }
+
+    this.isEditOpen.set(false);
     this.router.navigate(['/contacts']);
+    this.toastService.show('Contact deleted');
   }
 }

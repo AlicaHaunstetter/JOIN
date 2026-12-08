@@ -1,133 +1,85 @@
-import { Component, inject, input, OnInit, output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, effect, inject, input, model, output, signal } from '@angular/core';
+import { form, FormField } from '@angular/forms/signals';
+import { Contact, NewContact } from '../../../shared/interfaces/contact';
 import { ContactsService } from '../../../shared/services/contactsService';
-import { Contact } from '../../../shared/interfaces/contact';
+import { ToastService } from '../../../shared/services/toast-service';
+import { contactSchema, normalizeContact } from '../../../shared/validators/contact-schema';
 
 /**
- * Modal component for editing or deleting an existing contact.
+ * Modal form for editing an existing contact.
  */
 @Component({
-  imports: [FormsModule],
+  imports: [FormField],
   selector: 'app-edit-contact',
-  styleUrl: './edit-contact.scss',
+  styleUrls: ['../contact-form/contact-form.scss', './edit-contact.scss'],
   templateUrl: './edit-contact.html',
 })
-export class EditContact implements OnInit {
+export class EditContact {
   contactService = inject(ContactsService);
+  toastService = inject(ToastService);
 
+  /** Contact that is edited. */
   contact = input.required<Contact>();
-  closed = output<void>();
-  saved = output<void>();
-  deleted = output<void>();
 
-  name = '';
-  email = '';
-  phone = '';
+  /** Whether the modal is open (two-way bound with the parent). */
+  open = model(false);
 
-  nameError = '';
-  emailError = '';
-  phoneError = '';
-  isLoading = false;
-  toastMessage = '';
+  /** Emitted when the delete button is clicked. */
+  deleteClicked = output<void>();
+
+  /** Current values of the form fields. */
+  contactModel = signal<NewContact>({
+    name: "",
+    email: "",
+    phone: ""
+  });
+
+  /** Signal form with the same validation rules as the add form. */
+  contactForm = form(this.contactModel, contactSchema);
+
+  /** Whether the contact is being saved. */
+  isSaving = signal(false);
 
   /**
-   * Initializes form fields with the selected contact's current values.
+   * Fills the form whenever the modal is opened.
    */
-  ngOnInit(): void {
-    const current = this.contact();
-    this.name = current.name;
-    this.email = current.email;
-    this.phone = current.phone ?? '';
+  constructor() {
+    effect(() => {
+      if (this.open()) {
+        this.fillForm();
+      }
+    });
   }
 
   /**
-   * Validates all form fields and sets error messages if invalid.
-   * @returns True if all fields are valid, false otherwise.
+   * Sets the current values of the contact and clears the touched/dirty state.
    */
-  validateForm(): boolean {
-    this.nameError = this.name.trim() ? '' : 'Name is required.';
-    this.emailError = this.isValidEmail(this.email) ? '' : 'Please enter a valid email.';
-    this.phoneError = this.phone.trim() ? '' : 'Phone number is required.';
-    return !this.nameError && !this.emailError && !this.phoneError;
+  fillForm() {
+    const { name, email, phone } = this.contact();
+    this.contactModel.set({ name, email, phone });
+
+    this.contactForm().reset();
   }
 
   /**
-   * Checks whether an email string has a basic valid format.
-   * @param value - Email string to check.
-   * @returns True if valid, false otherwise.
+   * Saves the changed contact, closes the modal and shows a toast.
+   * @param event - Submit event of the form.
    */
-  isValidEmail(value: string): boolean {
-    const trimmed = value.trim();
-    return trimmed.includes('@') && trimmed.includes('.');
-  }
+  async onSubmit(event: Event) {
+    event.preventDefault();
 
-  /**
-   * Saves the updated contact to Supabase if validation passes.
-   */
-  async onSave(): Promise<void> {
-    if (!this.validateForm() || this.isLoading) return;
-    this.isLoading = true;
-    const ok = await this.contactService.updateContact(
-      this.contact().id, this.name.trim(), this.email.trim(), this.phone.trim()
-    );
-    this.isLoading = false;
-    this.handleSaveResult(ok);
-  }
+    if (this.contactForm().invalid() || this.isSaving()) return;
 
-  /**
-   * Handles the result of the update request.
-   * @param ok - Whether the update succeeded.
-   */
-  handleSaveResult(ok: boolean): void {
-    if (ok) {
-      this.showToast('Contact updated successfully');
-      this.saved.emit();
-    } else {
-      this.showToast('Failed to update contact');
+    this.isSaving.set(true);
+    const saved = await this.contactService.updateContact(this.contact().id, normalizeContact(this.contactModel()));
+    this.isSaving.set(false);
+
+    if (!saved || saved.length === 0) {
+      this.toastService.show("Failed to update contact");
+      return;
     }
-  }
 
-  /**
-   * Deletes the current contact from Supabase.
-   */
-  async onDelete(): Promise<void> {
-    if (this.isLoading) return;
-    this.isLoading = true;
-    const ok = await this.contactService.deleteContact(this.contact().id);
-    this.isLoading = false;
-    this.handleDeleteResult(ok);
-  }
-
-  /**
-   * Handles the result of the delete request.
-   * @param ok - Whether the deletion succeeded.
-   */
-  handleDeleteResult(ok: boolean): void {
-    if (ok) {
-      this.showToast('Contact deleted');
-      this.deleted.emit();
-    } else {
-      this.showToast('Failed to delete contact');
-    }
-  }
-
-  /**
-   * Displays a temporary toast message for 2 seconds.
-   * @param message - Text to display in the toast.
-   */
-  showToast(message: string): void {
-    this.toastMessage = message;
-    setTimeout(() => {
-      this.toastMessage = '';
-    }, 2000);
-  }
-
-  /**
-   * Closes the edit contact modal.
-   */
-  onClose(): void {
-    if (!this.isLoading) {
-      this.closed.emit();
-    }
+    this.open.set(false);
+    this.toastService.show("Contact successfully updated");
   }
 }
