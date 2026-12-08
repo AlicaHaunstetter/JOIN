@@ -12,11 +12,14 @@
 
 :root {
   --color-primary: #2a3647;
+  --color-primary-light-blue: #29abe2;
+  --color-light-grey: #f6f7f8;
   --color-nav-active-bg: #091931;
   --color-nav-inactive: #e7e7e7;
   --color-nav-active: #ffffff;
   --color-hover1: #2a3d59;
   --color-hover2: #124658;
+  --color-hyperlink: #007cee;
 
   --font-inter: 'Inter', sans-serif;
   --inter-400: 400;
@@ -26,7 +29,10 @@
   --fs-small: 14px;
   --fs-normal: 16px;
   --fs-large: 20px;
+  --fs-xlarge: 27px;
+  --fs-xxlarge: 36px;
   --fs-headline: 47px;
+  --fs-headline-large: 61px;
 }
 
 body {
