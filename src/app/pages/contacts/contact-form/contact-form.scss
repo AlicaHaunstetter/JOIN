@@ -47,7 +47,6 @@
     font-size: var(--fs-large);
     font-weight: 300;
     color: var(--color-background);
-
 }
 
 .header-text {
@@ -140,7 +139,6 @@ form {
     border: 1px solid var(--color-light-grey2);
     font-family: inherit;
     font-size: var(--fs-large);
-    
 
     &::placeholder {
         color: var(--color-light-grey2);
@@ -219,6 +217,23 @@ form {
 .form-logo,
 .btn-cancel {
     display: none;
+}
+
+// Edit mode (contact is passed in)
+:host(.edit) {
+    z-index: 101;
+
+    .profile-pic {
+        font-size: 2.5rem;
+    }
+
+    .btn-wrapper {
+        gap: 16px;
+    }
+
+    .btn-cancel {
+        display: flex;
+    }
 }
 
 // Small phones (e.g. iPhone SE)
