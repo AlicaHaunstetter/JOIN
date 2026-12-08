@@ -1,14 +1,27 @@
 <div class="modal-backdrop" (click)="onClose()">
   <div class="modal-card" (click)="$event.stopPropagation()">
     <div class="modal-header">
-      <h2>Edit Contact</h2>
       <button type="button" class="close-btn" (click)="onClose()" [disabled]="isLoading">✕</button>
+      <h2>Edit contact</h2>
+      <div class="header-divider"></div>
+    </div>
+
+    <div class="avatar-wrapper">
+      <div class="modal-avatar" [style.background-color]="contactService.getAvatarColor(contact())">
+        {{ contactService.getInitials(contact()) }}
+      </div>
     </div>
 
     <form class="edit-form" (ngSubmit)="onSave()" novalidate>
       <div class="form-group">
         <label for="firstname">First Name</label>
-        <input id="firstname" name="firstname" type="text" [(ngModel)]="firstname" placeholder="First name" />
+        <div class="input-wrapper">
+          <input id="firstname" name="firstname" type="text" [(ngModel)]="firstname" placeholder="First name" />
+          <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+          </svg>
+        </div>
         @if (firstnameError) {
           <p class="error-text">{{ firstnameError }}</p>
         }
@@ -16,7 +29,13 @@
 
       <div class="form-group">
         <label for="lastname">Last Name</label>
-        <input id="lastname" name="lastname" type="text" [(ngModel)]="lastname" placeholder="Last name" />
+        <div class="input-wrapper">
+          <input id="lastname" name="lastname" type="text" [(ngModel)]="lastname" placeholder="Last name" />
+          <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+          </svg>
+        </div>
         @if (lastnameError) {
           <p class="error-text">{{ lastnameError }}</p>
         }
@@ -32,7 +51,12 @@
 
       <div class="form-group">
         <label for="phone">Phone</label>
-        <input id="phone" name="phone" type="tel" [(ngModel)]="phone" placeholder="Phone" />
+        <div class="input-wrapper">
+          <input id="phone" name="phone" type="tel" [(ngModel)]="phone" placeholder="Phone" />
+          <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.7 2.6a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 2.1-.5c.8.4 1.7.6 2.6.7a2 2 0 0 1 1.7 2z" />
+          </svg>
+        </div>
         @if (phoneError) {
           <p class="error-text">{{ phoneError }}</p>
         }

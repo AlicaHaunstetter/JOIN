@@ -13,7 +13,6 @@
             <span class="contact-name">{{ contact.firstname }} {{ contact.lastname }}</span>
             <span class="contact-email">{{ contact.email }}</span>
           </div>
-          <button type="button" class="temp-edit-btn" (click)="openEdit(contact, $event)">Edit</button>
         </a>
       }
     </div>
@@ -28,12 +27,3 @@
   </header>
   <router-outlet (activate)="detailOpen.set(true)" (deactivate)="detailOpen.set(false)" />
 </section>
-
-@if (selectedContact) {
-  <app-edit-contact
-    [contact]="selectedContact"
-    (closed)="closeEdit()"
-    (saved)="refreshContacts()"
-    (deleted)="refreshContacts()"
-  />
-}

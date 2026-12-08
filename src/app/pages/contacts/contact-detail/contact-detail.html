@@ -8,7 +8,26 @@
       <div class="detail-avatar" [style.background-color]="contactService.getAvatarColor(contact)">
         {{ contactService.getInitials(contact) }}
       </div>
-      <h2 class="detail-name">{{ contact.firstname }} {{ contact.lastname }}</h2>
+      <div class="detail-head-text">
+        <h2 class="detail-name">{{ contact.firstname }} {{ contact.lastname }}</h2>
+        <div class="detail-actions">
+          <button type="button" class="action-btn" (click)="openEdit()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            Edit
+          </button>
+          <button type="button" class="action-btn" (click)="onDeleteClick(contact.id)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="M19 6l-1 14H6L5 6" />
+            </svg>
+            Delete
+          </button>
+        </div>
+      </div>
     </div>
 
     <h3 class="detail-subtitle">Contact Information</h3>
@@ -21,4 +40,37 @@
       <span class="detail-phone">{{ contact.phone }}</span>
     </div>
   </div>
+
+  <button type="button" class="mobile-menu-btn" (click)="toggleMenu()" aria-label="More options">
+    ⋮
+  </button>
+
+  @if (isMenuOpen) {
+    <div class="mobile-menu">
+      <button type="button" class="action-btn" (click)="openEdit()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+        Edit
+      </button>
+      <button type="button" class="action-btn" (click)="onDeleteClick(contact.id)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18" />
+          <path d="M8 6V4h8v2" />
+          <path d="M19 6l-1 14H6L5 6" />
+        </svg>
+        Delete
+      </button>
+    </div>
+  }
+
+  @if (isEditOpen) {
+    <app-edit-contact
+      [contact]="contact"
+      (closed)="closeEdit()"
+      (saved)="onSaved()"
+      (deleted)="onDeleted()"
+    />
+  }
 }

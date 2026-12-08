@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ContactsService } from '../../shared/services/contactsService';
-import { EditContact } from './edit-contact/edit-contact';
 
 export interface Contact {
   id: number;
@@ -15,7 +14,7 @@ export interface Contact {
  * Contacts page component displaying contacts grouped by starting letter.
  */
 @Component({
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, EditContact],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
@@ -26,7 +25,6 @@ export class Contacts implements OnInit {
 
   contacts: Contact[] = [];
   letters: string[] = [];
-  selectedContact: Contact | null = null;
   detailOpen = signal(false);
 
   /**
@@ -88,31 +86,5 @@ export class Contacts implements OnInit {
    */
   getAvatarColor(contact: Contact): string {
     return this.contactService.getAvatarColor(contact);
-  }
-
-  /**
-   * Opens the edit modal for the selected contact.
-   * @param contact Target contact to edit.
-   * @param event Click event to stop link navigation.
-   */
-  openEdit(contact: Contact, event: Event): void {
-    event.preventDefault();
-    event.stopPropagation();
-    this.selectedContact = contact;
-  }
-
-  /**
-   * Closes the edit modal.
-   */
-  closeEdit(): void {
-    this.selectedContact = null;
-  }
-
-  /**
-   * Reloads contacts after an update or deletion and closes the modal.
-   */
-  async refreshContacts(): Promise<void> {
-    this.selectedContact = null;
-    await this.ngOnInit();
   }
 }
