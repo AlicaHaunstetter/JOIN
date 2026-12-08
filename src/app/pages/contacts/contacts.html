@@ -1,5 +1,9 @@
 <section class="contacts-list">
-  @for (letter of letters; track letter) {
+  <button type="button" class="add-contact-btn" (click)="isFormOpen.set(true)">
+    Add new contact <img src="/assets/icons/person-add.svg" alt="">
+  </button>
+
+  @for (letter of letters(); track letter) {
   <div class="letter-section">
     <div class="letter-header">{{ letter }}</div>
     <div class="letter-divider"></div>
@@ -10,7 +14,7 @@
             {{ getInitials(contact) }}
           </div>
           <div class="contact-info">
-            <span class="contact-name">{{ contact.firstname }} {{ contact.lastname }}</span>
+            <span class="contact-name">{{ contact.name }}</span>
             <span class="contact-email">{{ contact.email }}</span>
           </div>
         </a>
@@ -21,7 +25,7 @@
 
 @if (!isFormOpen()) {
   <button type="button" class="add-user" (click)="isFormOpen.set(true)">
-    <i class="fa-solid fa-user-plus"></i>
+    <img src="/assets/icons/person-add.svg" alt="Add new contact">
   </button>
 }
 
@@ -37,3 +41,7 @@
   </header>
   <router-outlet (activate)="detailOpen.set(true)" (deactivate)="detailOpen.set(false)" />
 </section>
+
+<div class="success-toast" [class.show]="toastService.visible()">
+  {{ toastService.message() }}
+</div>
