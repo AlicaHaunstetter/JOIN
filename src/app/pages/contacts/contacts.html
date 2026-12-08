@@ -4,18 +4,18 @@
     <div class="letter-header">{{ letter }}</div>
     <div class="letter-divider"></div>
 
-    @for (contact of getContactsByLetter(letter); track contact.id) {
-    <a class="contact-item" [routerLink]="['/contacts', contact.id]">
-      <div class="contact-avatar" [style.background-color]="getAvatarColor(contact)">
-        {{ getInitials(contact) }}
-      </div>
-      <div class="contact-info">
-        <span class="contact-name">{{ contact.firstname }} {{ contact.lastname }}</span>
-        <span class="contact-email">{{ contact.email }}</span>
-      </div>
-    </a>
-    }
-  </div>
+      @for (contact of getContactsByLetter(letter); track contact.id) {
+        <a class="contact-item" [routerLink]="['/contacts', contact.id]" routerLinkActive="active">
+          <div class="contact-avatar" [style.background-color]="getAvatarColor(contact)">
+            {{ getInitials(contact) }}
+          </div>
+          <div class="contact-info">
+            <span class="contact-name">{{ contact.firstname }} {{ contact.lastname }}</span>
+            <span class="contact-email">{{ contact.email }}</span>
+          </div>
+        </a>
+      }
+    </div>
   }
 </section>
 
@@ -29,4 +29,11 @@
 
 <app-contact-form [(open)]="isFormOpen" [class.open]="isFormOpen()" />
 
-<router-outlet />
+<section class="contact-panel" [class.contact-panel--open]="detailOpen()">
+  <header class="contact-panel__header">
+    <h1>Contacts</h1>
+    <span>Better with a team</span>
+    <div class="contact-panel__divider"></div>
+  </header>
+  <router-outlet (activate)="detailOpen.set(true)" (deactivate)="detailOpen.set(false)" />
+</section>
