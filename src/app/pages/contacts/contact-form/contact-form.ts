@@ -1,6 +1,8 @@
-import { Component, effect, model, signal } from '@angular/core';
+import { Component, effect, inject, model, signal } from '@angular/core';
 import { form, FormField, required, email, minLength, pattern } from '@angular/forms/signals';
 import { NewContact } from '../../../shared/interfaces/contact';
+import { ContactsService } from '../../../shared/services/contactsService';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -10,6 +12,9 @@ import { NewContact } from '../../../shared/interfaces/contact';
   templateUrl: './contact-form.html',
 })
 export class ContactForm {
+
+  contactService = inject(ContactsService);
+  router = inject(Router);
 
   open = model(false);
 
@@ -56,18 +61,19 @@ export class ContactForm {
   }
 
   async onSubmit(event: Event) {
-    const formData = this.contactModel();
-
-    const contactToSave = {
-      ...formData,
-      email: formData.email.trim().toLowerCase(),
-    }
-    console.log(contactToSave);
-    console.log(contactToSave.firstname, contactToSave.lastname, contactToSave.email, contactToSave.phone);
-
     event.preventDefault();
 
-    // Send to server
-    // this.contactService.addUser(formData);
+    if (this.contactForm().invalid()) return;
+
+      const formData = this.contactModel();
+
+      const contactToSave = {
+        ...formData,
+        email: formData.email.trim().toLowerCase(),
+      }
+      
+      await this.contactService.addContact(contactToSave);
+      this.router.navigate([""]);
+    
   }
 }

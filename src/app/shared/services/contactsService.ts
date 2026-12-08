@@ -24,5 +24,7 @@ export class ContactsService {
             .from('users')
             .insert(contact)
             .select();
+
+            return data;
     }
 }
