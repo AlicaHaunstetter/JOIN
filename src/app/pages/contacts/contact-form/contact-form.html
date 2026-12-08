@@ -55,8 +55,7 @@
             <div class="btn-wrapper">
                 <button type="button" class="btn-cancel" (click)="open.set(false)">Cancel <i
                         class="fa-solid fa-xmark"></i></button>
-                <button type="submit" [disabled]="contactForm().invalid()" class="btn-submit">Create contact <i
-                        class="fa-solid fa-check"></i></button>
+                <button type="submit" [disabled]="contactForm().invalid() || isSaving()" class="btn-submit">Create contact <img src="/assets/icons/check.svg" alt=""></button>
             </div>
         </form>
     </div>

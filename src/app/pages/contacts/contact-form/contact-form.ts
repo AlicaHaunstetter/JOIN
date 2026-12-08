@@ -1,9 +1,10 @@
 import { Component, effect, inject, model, signal } from '@angular/core';
-import { form, FormField, required, pattern } from '@angular/forms/signals';
+import { form, FormField } from '@angular/forms/signals';
 import { NewContact } from '../../../shared/interfaces/contact';
 import { ContactsService } from '../../../shared/services/contactsService';
 import { Router } from '@angular/router';
 import { ToastService } from '../../../shared/services/toast-service';
+import { contactSchema, normalizeContact } from '../../../shared/validators/contact-schema';
 
 /**
  * Modal form for creating a new contact.
@@ -31,16 +32,10 @@ export class ContactForm {
   });
 
   /** Signal form with the validation rules for all fields. */
-  contactForm = form(this.contactModel, (schemaPath) => {
-    required(schemaPath.name, { message: 'Name is required' });
-    pattern(schemaPath.name, /^\s*[\p{L}'-]+(\s+[\p{L}'-]+)+\s*$/u, { message: 'Please enter first and last name (letters only)' });
+  contactForm = form(this.contactModel, contactSchema);
 
-    required(schemaPath.email, { message: 'Email is required' });
-    pattern(schemaPath.email, /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/, { message: 'Please enter a valid email address' });
-
-    required(schemaPath.phone, { message: 'Phone is required' });
-    pattern(schemaPath.phone, /^\+?[0-9]+$/, { message: 'Phone may only contain numbers (optionally starting with +)' });
-  });
+  /** Whether the contact is being saved. */
+  isSaving = signal(false);
 
   /**
    * Resets the form whenever the modal is closed.
@@ -73,17 +68,11 @@ export class ContactForm {
   async onSubmit(event: Event) {
     event.preventDefault();
 
-    if (this.contactForm().invalid()) return;
+    if (this.contactForm().invalid() || this.isSaving()) return;
 
-    const formData = this.contactModel();
-
-    const contactToSave = {
-      ...formData,
-      name: formData.name.trim().replace(/\s+/g, ' '),
-      email: formData.email.trim().toLowerCase(),
-    }
-
-    const saved = await this.contactService.addContact(contactToSave);
+    this.isSaving.set(true);
+    const saved = await this.contactService.addContact(normalizeContact(this.contactModel()));
+    this.isSaving.set(false);
 
     if (!saved || saved.length === 0) {
       console.error("Contact could not be saved");
