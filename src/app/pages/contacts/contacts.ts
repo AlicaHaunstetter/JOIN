@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ContactsService } from '../../shared/services/contactsService';
 
 export interface Contact {
@@ -7,13 +7,14 @@ export interface Contact {
   firstname: string;
   lastname: string;
   email: string;
+  phone: string;
 }
 
 /**
  * Contacts page component displaying contacts grouped by starting letter.
  */
 @Component({
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
@@ -24,16 +25,14 @@ export class Contacts implements OnInit {
 
   contacts: Contact[] = [];
   letters: string[] = [];
-  avatarColors: string[] = [
-    '#FF7A00', '#9327FF', '#6E52FF', '#FC71FF', '#FFBB2B',
-    '#1FD7C1', '#462F8A', '#FF4646', '#00BEE8', '#29ABE2',
-  ];
+  detailOpen = signal(false);
 
   /**
    * Loads contacts from Supabase and builds the alphabetical letter sections.
    */
   async ngOnInit(): Promise<void> {
     this.contacts = await this.contactService.readRows();
+    this.contactService.contacts.set(this.contacts);
     this.letters = this.getSectionLetters(this.contacts);
     this.cdr.detectChanges();
   }
@@ -75,10 +74,9 @@ export class Contacts implements OnInit {
    * @param contact Target contact object.
    * @returns Two-letter uppercase initials.
    */
+
   getInitials(contact: Contact): string {
-    const first = contact.firstname.charAt(0).toUpperCase();
-    const last = contact.lastname.charAt(0).toUpperCase();
-    return first + last;
+    return this.contactService.getInitials(contact);
   }
 
   /**
@@ -87,7 +85,6 @@ export class Contacts implements OnInit {
    * @returns Hex color string.
    */
   getAvatarColor(contact: Contact): string {
-    const index = contact.id % this.avatarColors.length;
-    return this.avatarColors[index];
+    return this.contactService.getAvatarColor(contact);
   }
 }

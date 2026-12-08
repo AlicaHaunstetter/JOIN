@@ -1,1 +1,24 @@
-<p>contact-detail works!</p>
+<a class="back-button" routerLink="/contacts" aria-label="Back to contact list">
+  <img src="assets/icons/arrow-left.svg" alt="" />
+</a>
+
+@for (contact of contactList(); track contact.id) {
+  <div class="detail-content">
+    <div class="detail-head">
+      <div class="detail-avatar" [style.background-color]="contactService.getAvatarColor(contact)">
+        {{ contactService.getInitials(contact) }}
+      </div>
+      <h2 class="detail-name">{{ contact.firstname }} {{ contact.lastname }}</h2>
+    </div>
+
+    <h3 class="detail-subtitle">Contact Information</h3>
+
+    <div class="detail-info">
+      <span class="detail-label">Email</span>
+      <a class="detail-email" href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+
+      <span class="detail-label">Phone</span>
+      <span class="detail-phone">{{ contact.phone }}</span>
+    </div>
+  </div>
+}
