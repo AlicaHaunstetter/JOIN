@@ -81,7 +81,7 @@ export class ContactsService {
 
         if (error) console.error(error);
         if (data) {
-            this.contacts.update(list => [...list, ...data]);
+            this.loadContacts();
         }
 
         return data;

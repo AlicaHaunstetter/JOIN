@@ -123,17 +123,17 @@
 
   @media (min-width: 1024px) {
     display: flex;
-    gap: 4px;
   }
 }
 
 .action-btn {
+  width: 80px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   border: unset;
   background: transparent;
-  padding: 4px 8px;
+  padding: 4px 0;
   font-size: var(--fs-normal);
   color: #2a3647;
   cursor: pointer;
