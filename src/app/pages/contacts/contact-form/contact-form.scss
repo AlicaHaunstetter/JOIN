@@ -6,11 +6,14 @@
     right: 0;
     z-index: 100;
     transform: translateY(calc(100% + 80px));
-    transition: transform 400ms ease-in-out;
+    visibility: hidden;
+    transition: transform 400ms ease-in-out, visibility 0s 400ms;
 }
 
 :host(.open) {
     transform: translateY(0);
+    visibility: visible;
+    transition: transform 400ms ease-in-out;
 }
 
 .add-user-form {

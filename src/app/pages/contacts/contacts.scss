@@ -331,7 +331,8 @@
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
 
   transform: translate(-50%, calc(100% + 170px));
-  transition: transform 300ms ease-in-out;
+  visibility: hidden;
+  transition: transform 300ms ease-in-out, visibility 0s 300ms;
 
   @media (min-width: 1024px) {
     transform: translate(100vw, 0);
@@ -340,4 +341,6 @@
 
 .success-toast.show {
   transform: translate(-50%, 0);
+  visibility: visible;
+  transition: transform 300ms ease-in-out;
 }
