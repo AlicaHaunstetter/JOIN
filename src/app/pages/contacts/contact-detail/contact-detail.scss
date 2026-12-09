@@ -131,22 +131,26 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-width: 84px;
   border: unset;
+  border-radius: 8px;
   background: transparent;
   padding: 4px 8px;
   font-size: var(--fs-normal);
   color: #2a3647;
   cursor: pointer;
-  transition: color 100ms ease-in-out;
+  transition: color 100ms ease-in-out, background-color 100ms ease-in-out;
 
   &:hover {
     color: #29abe2;
+    background-color: #eeeeee;
   }
 
   @media (min-width: 1024px) {
     &:hover {
       color: var(--color-hover1);
       font-weight: var(--inter-700);
+      background-color: #eeeeee;
     }
   }
 }
