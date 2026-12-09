@@ -43,7 +43,14 @@
   color: #ffffff;
   font-size: var(--fs-xlarge);
 
-  @media (min-width: 1024px) {
+  @media (min-width: 1140px) {
+    width: 96px;
+    height: 96px;
+    min-width: 96px;
+    font-size: var(--fs-xxlarge);
+  }
+
+  @media (min-width: 1330px) {
     width: 120px;
     height: 120px;
     min-width: 120px;
@@ -58,6 +65,14 @@
   overflow-wrap: anywhere;
 
   @media (min-width: 1024px) {
+    font-size: var(--fs-xlarge);
+  }
+
+  @media (min-width: 1140px) {
+    font-size: var(--fs-xxlarge);
+  }
+
+  @media (min-width: 1330px) {
     font-size: var(--fs-headline);
   }
 }
