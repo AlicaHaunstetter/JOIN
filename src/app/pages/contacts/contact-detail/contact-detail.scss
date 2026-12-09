@@ -75,6 +75,14 @@
   @media (min-width: 1330px) {
     font-size: var(--fs-headline);
   }
+
+  @media (max-width: 380px) {
+    font-size: var(--fs-xlarge);
+  }
+
+  @media (max-width: 340px) {
+    font-size: var(--fs-large);
+  }
 }
 
 .detail-subtitle {
