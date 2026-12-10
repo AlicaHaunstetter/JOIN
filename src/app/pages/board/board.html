@@ -1,1 +1,6 @@
-<p>board works!</p>
+Kickoff test: shows that tasks load. Jin replaces this with the board layout.
+<ul>
+  @for (task of tasks(); track task.id) {
+    <li>{{ task.title }} ({{ task.status }})</li>
+  }
+</ul>
