@@ -127,10 +127,11 @@
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 100ms ease-in-out;
+  transition: background-color 100ms ease-in-out, box-shadow 100ms ease-in-out;
 
   &:hover {
     background-color: #29abe2;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   }
 
   &.mobile-only {
