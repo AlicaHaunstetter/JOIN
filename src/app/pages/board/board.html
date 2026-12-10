@@ -2,7 +2,9 @@
   <header class="board-header">
     <div class="board-title-row">
       <h1>Board</h1>
-      <button type="button" class="add-task-btn mobile-only" aria-label="Add task">+</button>
+      <button type="button" class="add-task-btn mobile-only" aria-label="Add task">
+        <img src="assets/icons/plus-add-task-mobile.svg" alt="" />
+      </button>
     </div>
 
     <div class="board-controls">
@@ -18,7 +20,10 @@
       </div>
 
       <button type="button" class="add-task-btn desktop-only">
-        Add task <span>+</span>
+        Add task
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 4v16M4 12h16" />
+        </svg>
       </button>
     </div>
   </header>
@@ -29,7 +34,10 @@
         <div class="column-header">
           <h2>{{ col.title }}</h2>
           @if (col.status !== 'done') {
-            <button type="button" class="column-add-btn" aria-label="Add task to {{ col.title }}">+</button>
+            <button type="button" class="column-add-btn" aria-label="Add task to {{ col.title }}">
+              <img class="col-icon-mobile" src="assets/icons/plus-button-mobile.svg" alt="" />
+              <img class="col-icon-desktop" src="assets/icons/plus-button.svg" alt="" />
+            </button>
           }
         </div>
 
