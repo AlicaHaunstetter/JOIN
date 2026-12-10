@@ -54,6 +54,9 @@
 .legal {
   display: flex;
   flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  padding-left: 48px;
   margin-top: auto;
   margin-bottom: 64px;
   gap: 16px;
@@ -65,5 +68,6 @@
 
   &:hover {
     color: var(--color-primary-light-blue);
+    font-weight: var(--inter-700);
   }
 }
