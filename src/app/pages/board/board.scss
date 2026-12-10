@@ -101,12 +101,22 @@
 
 .search-btn {
   border: unset;
+  border-radius: 50%;
   background: transparent;
-  padding: 4px;
+  padding: 6px;
   display: flex;
   align-items: center;
+  justify-content: center;
   color: #2a3647;
   cursor: pointer;
+  transition: background-color 100ms ease-in-out, color 100ms ease-in-out;
+
+  @media (min-width: 1024px) {
+    &:hover {
+      background-color: #eeeeee;
+      color: #29abe2;
+    }
+  }
 }
 
 .add-task-btn {
