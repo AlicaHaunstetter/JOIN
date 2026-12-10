@@ -6,6 +6,10 @@
   box-sizing: border-box;
 
   @media (min-width: 1024px) {
+    padding: 80px 32px 48px;
+  }
+
+  @media (min-width: 1280px) {
     padding: 80px 64px 48px;
   }
 }
@@ -174,16 +178,23 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
+  min-height: 28px;
 
   h2 {
     margin: 0;
     font-size: 27px;
     font-weight: 700;
     color: #2a3647;
+    white-space: nowrap;
 
     @media (min-width: 1024px) {
-      font-size: 20px;
+      font-size: 18px;
       color: #42526e;
+    }
+
+    @media (min-width: 1280px) {
+      font-size: 20px;
     }
   }
 }
