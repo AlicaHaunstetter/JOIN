@@ -18,11 +18,14 @@ export class TaskService {
   async loadTasks() {
     const { data, error } = await this.supabase
       .from('tasks')
-      .select('*')
-      .order('id', { ascending: true });
+      .select(`*,
+    users (*)
+  `)
+  .order('id', { ascending: true });
 
-    if (error) console.error(error);
-    this.tasks.set(data ?? []);
+  if (error) console.error(error);
+  this.tasks.set(data ?? []);
+  console.log(data);
   }
 
   /**

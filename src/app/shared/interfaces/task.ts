@@ -1,3 +1,5 @@
+import { Contact } from "./contact";
+
 /** Column on the board. Same values as the enum task_status in Supabase. */
 export type TaskStatus = 'todo' | 'in-progress' | 'await-feedback' | 'done';
 
@@ -27,11 +29,11 @@ export interface Task {
   priority: TaskPriority;
   category: TaskCategory;
   status: TaskStatus;
-  assigned_to: number[];
+  users: Contact[];
   subtasks: Subtask[];
 }
 
 /**
  * A task without the fields the database fills in itself, used for creating new tasks.
  */
-export type NewTask = Omit<Task, 'id' | 'created_at'>;
+export type NewTask = Omit<Task, 'id' | 'created_at' | 'users'>;
