@@ -1,1 +1,23 @@
-<p>task-form works!</p>
+<form class="task-form" novalidate>
+  <div class="form-columns">
+    <div class="form-column">
+      <p>Linke Spalte</p>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="form-column">
+      <p>Rechte Spalte</p>
+    </div>
+  </div>
+
+  <div class="form-footer">
+    <p class="required-hint"><span class="required">*</span>This field is required</p>
+    <div class="btn-wrapper">
+      <button type="button" class="btn-cancel">Cancel <i class="fa-solid fa-xmark"></i></button>
+      <button type="submit" class="btn-submit">
+        Create Task <img src="/assets/icons/check.svg" alt="" />
+      </button>
+    </div>
+  </div>
+</form>
