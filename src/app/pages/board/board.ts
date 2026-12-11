@@ -48,13 +48,6 @@ export class Board implements OnInit {
    * @returns Array of matching tasks.
    */
   getTasksByStatus(status: TaskStatus): Task[] {
-    const result: Task[] = [];
-    const allTasks = this.tasks();
-    for (let i = 0; i < allTasks.length; i++) {
-      if (allTasks[i].status === status) {
-        result.push(allTasks[i]);
-      }
-    }
-    return result;
+    return this.tasks().filter((task) => task.status === status)
   }
 }
