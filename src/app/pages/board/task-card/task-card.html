@@ -1,13 +1,20 @@
 <article class="task-wrapper">
-    <div class="category">User Story</div>
-    <div class="task-headline">TASK ÜBERSCHRIFT</div>
-    <div class="task-desc">TASK DESC</div>
+    <div class="category" [class.technical-task]="checkCategory(task().category)">{{ checkCategory(task().category) ?
+        "Technical Task" : "User Story" }}</div>
+    <div class="task-headline">{{ task().title }}</div>
+    <div class="task-desc">{{ task().description | slice:0:60 }}...</div>
+    @if (task().subtasks.length > 0) {
     <div class="progress-wrapper">
-        <div class="progress-bar"></div>
-        <div class="progress-count">1/2 Subtasks</div>
-        <div class="assigned-priority-wrapper">
-            <div class="assigned-members">1, 2, 3</div>
-            <div class="priority">hoch</div>
+        <div class="progress-bar-wrapper">
+            <div class="progress-bar" [style.width]="setCurrentProgress(task().subtasks.length)"></div>
+        </div>
+        <div class="progress-count">{{countFinishedSubtasks()}}/{{task().subtasks.length}} Subtasks</div>
+    </div>
+    }
+    <div class="assigned-priority-wrapper">
+        <div class="assigned-members">1, 2, 3</div>
+        <div class="priority">
+            <img src="assets/icons/priority-{{task().priority}}.svg" alt="priority {{task().priority}}">
         </div>
     </div>
 </article>
