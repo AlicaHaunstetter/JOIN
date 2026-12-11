@@ -1,0 +1,9 @@
+<div class="backdrop" (click)="closed.emit()"></div>
+
+<div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="add-task-title">
+  <button type="button" class="close-btn" aria-label="Close" (click)="closed.emit()">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <h1 id="add-task-title">Add Task</h1>
+  <app-task-form />
+</div>
