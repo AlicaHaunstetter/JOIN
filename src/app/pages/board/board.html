@@ -2,7 +2,12 @@
   <header class="board-header">
     <div class="board-title-row">
       <h1>Board</h1>
-      <button type="button" class="add-task-btn mobile-only" aria-label="Add task">
+      <button
+        type="button"
+        class="add-task-btn mobile-only"
+        aria-label="Add task"
+        routerLink="/add-task"
+      >
         <img src="assets/icons/plus-add-task-mobile.svg" alt="" />
       </button>
     </div>
@@ -12,16 +17,30 @@
         <input type="text" placeholder="Find Task" aria-label="Find Task" />
         <span class="search-divider"></span>
         <button type="button" class="search-btn" aria-label="Search tasks">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
             <circle cx="11" cy="11" r="7" />
             <path d="M21 21l-4.3-4.3" />
           </svg>
         </button>
       </div>
 
-      <button type="button" class="add-task-btn desktop-only">
+      <button type="button" class="add-task-btn desktop-only" (click)="isAddTaskOpen.set(true)">
         Add task
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <path d="M12 4v16M4 12h16" />
         </svg>
       </button>
@@ -34,7 +53,12 @@
         <div class="column-header">
           <h2>{{ col.title }}</h2>
           @if (col.status !== 'done') {
-            <button type="button" class="column-add-btn" aria-label="Add task to {{ col.title }}">
+            <button
+              type="button"
+              class="column-add-btn"
+              aria-label="Add task to {{ col.title }}"
+              (click)="openAddTask()"
+            >
               <img class="col-icon-mobile" src="assets/icons/plus-button-mobile.svg" alt="" />
               <img class="col-icon-desktop" src="assets/icons/plus-button.svg" alt="" />
             </button>
@@ -51,4 +75,7 @@
       </div>
     }
   </div>
+  @if (isAddTaskOpen()) {
+    <app-add-task-overlay (closed)="isAddTaskOpen.set(false)" />
+  }
 </section>
