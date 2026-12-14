@@ -3,6 +3,8 @@ import { TaskService } from '../../shared/services/task-service';
 import { ContactsService } from '../../shared/services/contactsService';
 import { Task, TaskStatus } from '../../shared/interfaces/task';
 import { TaskCard } from './task-card/task-card';
+import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';
+
 
 /**
  * Represents a single column configuration on the board.
@@ -16,7 +18,7 @@ interface BoardColumn {
  * Board page showing all tasks in their columns.
  */
 @Component({
-  imports: [TaskCard],
+  imports: [TaskCard, CdkDrag, CdkDropList],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
@@ -37,9 +39,14 @@ export class Board implements OnInit {
   /**
    * Loads tasks and contacts from Supabase.
    */
-  ngOnInit(): void {
-    this.taskService.loadTasks();
-    this.contactsService.loadContacts();
+async ngOnInit() {
+  this.contactsService.loadContacts();
+  await this.taskService.loadTasks();
+  console.log(this.tasks());
+}
+
+  async test() {
+    await console.log(this.tasks());
   }
 
   /**
@@ -50,4 +57,15 @@ export class Board implements OnInit {
   getTasksByStatus(status: TaskStatus): Task[] {
     return this.tasks().filter((task) => task.status === status)
   }
+
+drop(event: CdkDragDrop<Task[]>) {
+  const columnTasks = event.container.data;
+  const allTasks = [...this.tasks()];
+
+  const from = allTasks.indexOf(columnTasks[event.previousIndex]);
+  const to = allTasks.indexOf(columnTasks[event.currentIndex]);
+
+  moveItemInArray(allTasks, from, to);
+  this.tasks.set(allTasks);
+}
 }

@@ -30,25 +30,28 @@
 
   <div class="board-columns">
     @for (col of columns; track col.status) {
-      <div class="board-column">
-        <div class="column-header">
-          <h2>{{ col.title }}</h2>
-          @if (col.status !== 'done') {
-            <button type="button" class="column-add-btn" aria-label="Add task to {{ col.title }}">
-              <img class="col-icon-mobile" src="assets/icons/plus-button-mobile.svg" alt="" />
-              <img class="col-icon-desktop" src="assets/icons/plus-button.svg" alt="" />
-            </button>
-          }
-        </div>
-
-        <div class="column-cards">
-          @for (task of getTasksByStatus(col.status); track task.id) {
-            <app-task-card [task]="task" />
-          } @empty {
-            <div class="empty-column">No tasks {{ col.title }}</div>
-          }
-        </div>
+    <div class="board-column">
+      <div class="column-header">
+        <h2>{{ col.title }}</h2>
+        @if (col.status !== 'done') {
+        <button type="button" class="column-add-btn" aria-label="Add task to {{ col.title }}">
+          <img class="col-icon-mobile" src="assets/icons/plus-button-mobile.svg" alt="" />
+          <img class="col-icon-desktop" src="assets/icons/plus-button.svg" alt="" />
+        </button>
+        }
       </div>
+
+      <div cdkDropList cdkDropListOrientation="mixed" [cdkDropListData]="getTasksByStatus(col.status)"
+        class="column-cards" (cdkDropListDropped)="drop($event)"> 
+        
+        @for (task of getTasksByStatus(col.status); track task.id) {
+        <app-task-card [task]="task" cdkDrag />
+        } @empty {
+        <div class="empty-column">No tasks {{ col.title }}</div>
+        }
+        
+      </div>
+    </div>
     }
   </div>
 </section>
