@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ContactsService } from '../services/contactsService';
 import { form, FormField } from '@angular/forms/signals';
 import { TaskFormValues, TaskPriority } from '../interfaces/task';
 import { taskSchema } from '../validators/task-schema';
@@ -9,6 +10,7 @@ const EMPTY_TASK: TaskFormValues = {
   description: '',
   due_date: '',
   priority: 'medium',
+  user_ids: [],
 };
 
 /**
@@ -19,8 +21,10 @@ const EMPTY_TASK: TaskFormValues = {
   selector: 'app-task-form',
   styleUrl: './task-form.scss',
   templateUrl: './task-form.html',
+  host: { '(document:click)': 'onDocumentClick($event)' },
 })
-export class TaskForm {
+export class TaskForm implements OnInit {
+  contactsService = inject(ContactsService);
   /** Current values of the form fields. */
   taskModel = signal<TaskFormValues>(EMPTY_TASK);
 
@@ -33,4 +37,64 @@ export class TaskForm {
     { value: 'medium', label: 'Medium' },
     { value: 'low', label: 'Low' },
   ];
+
+  /** Dropdown that is currently open, null if both are closed. */
+  openDropdown = signal<'assigned' | 'category' | null>(null);
+
+  /** Contacts that are assigned to the task. */
+  selectedContacts = computed(() =>
+    this.contactsService.contacts().filter((contact) => this.isAssigned(contact.id)),
+  );
+
+  /**
+   * Loads the contacts for the dropdown.
+   */
+  ngOnInit(): void {
+    this.contactsService.loadContacts();
+  }
+
+  /**
+   * Opens a dropdown, or closes it if it is already open.
+   * @param name - Dropdown that was clicked.
+   */
+  toggleDropdown(name: 'assigned' | 'category'): void {
+    const isOpen = this.openDropdown() === name;
+    this.closeDropdown();
+    if (!isOpen) this.openDropdown.set(name);
+  }
+
+  /**
+   * Closes the open dropdown.
+   */
+  closeDropdown(): void {
+    this.openDropdown.set(null);
+  }
+
+  /**
+   * Closes the open dropdown when the click was outside of a dropdown.
+   * @param event - Click anywhere on the page.
+   */
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.dropdown')) this.closeDropdown();
+  }
+
+  /**
+   * Checks whether a contact is assigned to the task.
+   * @param id - Id of the contact.
+   * @returns True if the contact is assigned.
+   */
+  isAssigned(id: number): boolean {
+    return this.taskModel().user_ids.includes(id);
+  }
+
+  /**
+   * Assigns a contact to the task, or removes it if it is already assigned.
+   * @param id - Id of the contact.
+   */
+  toggleContact(id: number): void {
+    this.taskForm
+      .user_ids()
+      .value.update((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
+  }
 }
