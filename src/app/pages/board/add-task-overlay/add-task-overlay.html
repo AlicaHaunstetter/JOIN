@@ -5,5 +5,5 @@
     <i class="fa-solid fa-xmark"></i>
   </button>
   <h1 id="add-task-title">Add Task</h1>
-  <app-task-form />
+  <app-task-form [isOverlay]="true" (cancelled)="closed.emit()" />
 </div>

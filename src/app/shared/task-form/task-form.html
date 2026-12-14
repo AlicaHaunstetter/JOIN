@@ -152,8 +152,10 @@
   <div class="form-footer">
     <p class="required-hint"><span class="required">*</span>This field is required</p>
     <div class="btn-wrapper">
-      <button type="button" class="btn-cancel">Cancel <i class="fa-solid fa-xmark"></i></button>
-      <button type="submit" class="btn-submit">
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        {{ isOverlay() ? 'Cancel' : 'Clear' }} <i class="fa-solid fa-xmark"></i>
+      </button>
+      <button type="submit" class="btn-submit" [disabled]="taskForm().invalid()">
         Create Task <img src="/assets/icons/check.svg" alt="" />
       </button>
     </div>

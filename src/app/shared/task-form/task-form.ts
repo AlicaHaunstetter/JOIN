@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
 import { ContactsService } from '../services/contactsService';
 import { form, FormField } from '@angular/forms/signals';
 import { TaskCategory, TaskFormValues, TaskPriority } from '../interfaces/task';
@@ -118,5 +118,29 @@ export class TaskForm implements OnInit {
   selectCategory(category: TaskCategory): void {
     this.taskForm.category().value.set(category);
     this.closeDropdown();
+  }
+  /** Whether the form is shown in the board overlay (Cancel instead of Clear). */
+  isOverlay = input(false);
+
+  /** Emitted when the cancel button is clicked (overlay only). */
+  cancelled = output<void>();
+
+  /**
+   * Closes the overlay, or clears the form on the add-task page.
+   */
+  onCancel(): void {
+    if (this.isOverlay()) {
+      this.cancelled.emit();
+    } else {
+      this.resetForm();
+    }
+  }
+
+  /**
+   * Clears all field values and the touched/dirty state.
+   */
+  resetForm(): void {
+    this.taskModel.set(EMPTY_TASK);
+    this.taskForm().reset();
   }
 }
