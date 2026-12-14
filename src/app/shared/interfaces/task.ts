@@ -47,4 +47,5 @@ export interface TaskFormValues {
   title: string;
   description: string;
   due_date: string;
+  priority: TaskPriority;
 }

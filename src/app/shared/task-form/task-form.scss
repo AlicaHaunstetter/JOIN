@@ -133,6 +133,50 @@ textarea.text-input {
   color: var(--color-warning);
 }
 
+// Priority
+.priority-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.priority-btn {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--color-background);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--fs-normal);
+  cursor: pointer;
+
+  &.active {
+    color: var(--color-background);
+    font-weight: var(--inter-700);
+
+    img {
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  &.urgent.active {
+    background-color: #ff3d00;
+  }
+
+  &.medium.active {
+    background-color: #ffa800;
+  }
+
+  &.low.active {
+    background-color: #7ae229;
+  }
+}
+
 @media (min-width: 1024px) {
   .form-columns {
     grid-template-columns: 1fr 1px 1fr;

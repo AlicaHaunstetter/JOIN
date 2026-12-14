@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
-import { TaskFormValues } from '../interfaces/task';
+import { TaskFormValues, TaskPriority } from '../interfaces/task';
 import { taskSchema } from '../validators/task-schema';
 
 /** Start values of an empty form. */
@@ -8,6 +8,7 @@ const EMPTY_TASK: TaskFormValues = {
   title: '',
   description: '',
   due_date: '',
+  priority: 'medium',
 };
 
 /**
@@ -25,4 +26,11 @@ export class TaskForm {
 
   /** Signal form with the validation rules for all fields. */
   taskForm = form(this.taskModel, taskSchema);
+
+  /** Options of the priority buttons. */
+  priorities: { value: TaskPriority; label: string }[] = [
+    { value: 'urgent', label: 'Urgent' },
+    { value: 'medium', label: 'Medium' },
+    { value: 'low', label: 'Low' },
+  ];
 }

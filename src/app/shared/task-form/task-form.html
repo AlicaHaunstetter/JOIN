@@ -41,7 +41,23 @@
     <div class="divider" aria-hidden="true"></div>
 
     <div class="form-column">
-      <p>Rechte Spalte</p>
+      <div class="form-field">
+        <span id="priority-label">Priority</span>
+        <div class="priority-buttons" role="group" aria-labelledby="priority-label">
+          @for (priority of priorities; track priority.value) {
+            <button
+              type="button"
+              class="priority-btn {{ priority.value }}"
+              [class.active]="taskModel().priority === priority.value"
+              [attr.aria-pressed]="taskModel().priority === priority.value"
+              (click)="taskForm.priority().value.set(priority.value)"
+            >
+              {{ priority.label }}
+              <img src="/assets/icons/priority-{{ priority.value }}.svg" alt="" />
+            </button>
+          }
+        </div>
+      </div>
     </div>
   </div>
 
