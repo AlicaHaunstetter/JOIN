@@ -113,10 +113,21 @@ export class TaskForm implements OnInit {
     { value: 'user-story', label: 'User Story' },
   ];
 
-  /** Label of the selected category, undefined if none is selected. */
-  selectedCategoryLabel = computed(
-    () => this.categories.find((category) => category.value === this.taskModel().category)?.label,
-  );
+  /**
+   * Returns the text shown on the category dropdown.
+   * @returns Label of the selected category, or a placeholder.
+   */
+  getCategoryLabel(): string {
+    const category = this.taskModel().category;
+
+    if (category === 'technical-task') {
+      return 'Technical Task';
+    } else if (category === 'user-story') {
+      return 'User Story';
+    } else {
+      return 'Select task category';
+    }
+  }
 
   /**
    * Sets the category and closes the dropdown.

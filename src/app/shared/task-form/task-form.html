@@ -123,7 +123,7 @@
             [attr.aria-expanded]="openDropdown() === 'category'"
             (click)="toggleDropdown('category')"
           >
-            {{ selectedCategoryLabel() ?? 'Select task category' }}
+            {{ getCategoryLabel() }}
             <i class="fa-solid fa-caret-down"></i>
           </button>
 
