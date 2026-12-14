@@ -6,7 +6,7 @@
     @if (task().subtasks.length > 0) {
     <div class="progress-wrapper">
         <div class="progress-bar-wrapper">
-            <div class="progress-bar" [style.width]="setCurrentProgress(task().subtasks.length)"></div>
+            <div class="progress-bar" title="{{countFinishedSubtasks()}}/{{task().subtasks.length}} Subtasks" [style.width]="setCurrentProgress(task().subtasks.length)"></div>
         </div>
         <div class="progress-count">{{countFinishedSubtasks()}}/{{task().subtasks.length}} Subtasks</div>
     </div>
