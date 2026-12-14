@@ -12,7 +12,13 @@
     </div>
     }
     <div class="assigned-priority-wrapper">
-        <div class="assigned-members">1, 2, 3</div>
+        <div class="assigned-members">
+            @for (user of task().users; track user.id) {
+                <div class="contact-avatar" [style.background-color]="getAvatarColor(user)">
+                    {{ getInitials(user) }}
+                </div>
+            }
+        </div>
         <div class="priority">
             <img src="assets/icons/priority-{{task().priority}}.svg" alt="priority {{task().priority}}">
         </div>
