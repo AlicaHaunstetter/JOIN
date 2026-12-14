@@ -13,10 +13,13 @@
     }
     <div class="assigned-priority-wrapper">
         <div class="assigned-members">
-            @for (user of task().users; track user.id) {
+            @for (user of task().users.slice(0, 3); track user.id) {
                 <div class="contact-avatar" [style.background-color]="getAvatarColor(user)">
-                    {{ getInitials(user) }}
+                    {{ getInitials(user) }} 
                 </div>
+            }
+            @if (task().users.length > 3) {
+                <p>+ {{ (task().users.length - 3) }}</p>
             }
         </div>
         <div class="priority">
