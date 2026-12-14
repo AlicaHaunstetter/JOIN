@@ -1,7 +1,41 @@
-<form class="task-form" novalidate>
+<form class="task-form" novalidate (submit)="$event.preventDefault()">
   <div class="form-columns">
     <div class="form-column">
-      <p>Linke Spalte</p>
+      <div class="form-field">
+        <label for="task-title">Title<span class="required">*</span></label>
+        <input
+          id="task-title"
+          class="text-input"
+          type="text"
+          placeholder="Enter a title"
+          [formField]="taskForm.title"
+        />
+        <p class="form-error">
+          @if (taskForm.title().touched() && taskForm.title().invalid()) {
+            {{ taskForm.title().errors()[0].message }}
+          }
+        </p>
+      </div>
+
+      <div class="form-field">
+        <label for="task-description">Description</label>
+        <textarea
+          id="task-description"
+          class="text-input"
+          placeholder="Enter a Description"
+          [formField]="taskForm.description"
+        ></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="task-due-date">Due date<span class="required">*</span></label>
+        <input id="task-due-date" class="text-input" type="date" [formField]="taskForm.due_date" />
+        <p class="form-error">
+          @if (taskForm.due_date().touched() && taskForm.due_date().invalid()) {
+            {{ taskForm.due_date().errors()[0].message }}
+          }
+        </p>
+      </div>
     </div>
 
     <div class="divider" aria-hidden="true"></div>

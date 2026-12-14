@@ -1,4 +1,4 @@
-import { Contact } from "./contact";
+import { Contact } from './contact';
 
 /** Column on the board. Same values as the enum task_status in Supabase. */
 export type TaskStatus = 'todo' | 'in-progress' | 'await-feedback' | 'done';
@@ -39,3 +39,12 @@ export interface Task {
  * Users are left out because they are saved separately in the task_assignees table.
  */
 export type NewTask = Omit<Task, 'id' | 'created_at' | 'users'>;
+
+/**
+ * Values of the add-task form.
+ */
+export interface TaskFormValues {
+  title: string;
+  description: string;
+  due_date: string;
+}
