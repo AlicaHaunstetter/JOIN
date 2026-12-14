@@ -171,15 +171,15 @@ textarea.text-input {
   }
 
   &.urgent.active {
-    background-color: #ff3d00;
+    background-color: var(--color-priority-urgent);
   }
 
   &.medium.active {
-    background-color: #ffa800;
+    background-color: var(--color-priority-medium);
   }
 
   &.low.active {
-    background-color: #7ae229;
+    background-color: var(--color-priority-low);
   }
 }
 
