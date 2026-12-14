@@ -1,14 +1,13 @@
 import { Component, inject, input } from '@angular/core';
 import { ContactsService } from '../../../shared/services/contactsService';
 import { Task, TaskCategory } from '../../../shared/interfaces/task';
-import { SlicePipe } from '@angular/common';
 import { Contact } from '../../../shared/interfaces/contact';
 
 /**
  * Card showing a single task on the board.
  */
 @Component({
-  imports: [SlicePipe],
+  imports: [],
   selector: 'app-task-card',
   styleUrl: './task-card.scss',
   templateUrl: './task-card.html',

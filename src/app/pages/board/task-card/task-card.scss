@@ -28,6 +28,12 @@
 .task-desc {
     color: var(--color-light-grey2);
     margin-bottom: 16px;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
 .progress-wrapper {
