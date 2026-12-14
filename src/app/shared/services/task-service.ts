@@ -13,59 +13,102 @@ export class TaskService {
   tasks = signal<Task[]>([]);
 
   /**
-   * Loads all tasks into the tasks signal.
+   * Loads all tasks with their assigned users into the tasks signal.
    */
   async loadTasks() {
     const { data, error } = await this.supabase
       .from('tasks')
-      .select(`*,
-    users (*)
-  `)
-  .order('id', { ascending: true });
+      .select(`*, users (*)`)
+      .order('id', { ascending: true });
 
-  if (error) console.error(error);
-  this.tasks.set(data ?? []);
-  console.log(data);
+    if (error) console.error(error);
+    this.tasks.set(data ?? []);
   }
 
   /**
-   * Saves a new task and adds it to the tasks signal.
-   * @param task - Task data without id and created_at.
-   * @returns Array with the saved task or null on error.
+   * Saves a new task, assigns the users to it and reloads all tasks.
+   * @param task - Task data without id, created_at and users.
+   * @param userIds - Ids of the users assigned to the task.
+   * @returns Array with the saved task (without users) or null on error.
    */
-  async addTask(task: NewTask) {
-    const { data, error } = await this.supabase.from('tasks').insert(task).select();
+  async addTask(task: NewTask, userIds: number[]) {
+
+    const { data, error } = await this.supabase
+      .from('tasks')
+      .insert(task)
+      .select();
 
     if (error) console.error(error);
+
     if (data && data.length > 0) {
-      this.tasks.update((list) => [...list, data[0]]);
+      await this.assignUsers(data[0].id, userIds);
+      await this.loadTasks();
     }
 
     return data;
   }
 
   /**
-   * Saves changed values of a task and updates it in the tasks signal.
+   * Assigns users to a task by saving them in the task_assignees table.
+   * @param taskId - Id of the task.
+   * @param userIds - Ids of the users to assign.
+   */
+  async assignUsers(taskId: number, userIds: number[]) {
+    const taskAssignees = userIds.map((userId) => ({
+      task_id: taskId, user_id: userId
+    }));
+
+    const { error } = await this.supabase
+      .from('task_assignees')
+      .insert(taskAssignees)
+
+    if (error) console.error(error);
+  }
+
+  /**
+   * Saves changed values of a task and reloads all tasks.
    * @param id - Id of the task.
    * @param changes - Only the fields that changed.
-   * @returns Array with the updated task or null on error.
+   * @param userIds - Ids of all users assigned from now on. Leave out to keep the current users.
+   * @returns Array with the updated task (without users) or null on error.
    */
-  async updateTask(id: number, changes: Partial<NewTask>) {
-    const { data, error } = await this.supabase.from('tasks').update(changes).eq('id', id).select();
+  async updateTask(id: number, changes: Partial<NewTask>, userIds?: number[]) {
+    const { data, error } = await this.supabase
+      .from('tasks')
+      .update(changes)
+      .eq('id', id)
+      .select();
 
     if (error) console.error(error);
     if (data && data.length > 0) {
-      this.tasks.update((list) => list.map((t) => (t.id === id ? data[0] : t)));
+      if (userIds) {
+        await this.removeUsers(data[0].id);
+        await this.assignUsers(data[0].id, userIds);
+      }
+      await this.loadTasks();
     }
 
     return data;
+  }
+
+  /**
+   * Removes all assigned users from a task.
+   * @param taskId - Id of the task.
+   */
+  async removeUsers(taskId: number) {
+    const { error } = await this.supabase
+    .from('task_assignees')
+    .delete()
+    .eq('task_id', taskId)
+
+    if (error) console.error(error);
   }
 
   /**
    * Moves a task to another column.
    * @param id - Id of the task.
    * @param status - New column.
-   * @returns Array with the updated task or null on error.
+   * @returns Array with the updated task (without users) or null on error.
    */
   async updateStatus(id: number, status: TaskStatus) {
     return this.updateTask(id, { status });
