@@ -12,22 +12,31 @@
     color: white;
     margin-bottom: 16px;
     text-align: center;
-    padding: 2px;
+    padding: 4px;
     border-radius: 8px;
 
     &.technical-task {
         background-color: var(--color-category-tt);
+        width: 70%;
     }
 }
 
 .task-headline {
     font-weight: var(--inter-700);
     margin-bottom: 8px;
+    min-height: 39px;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
 .task-desc {
     color: var(--color-light-grey2);
     margin-bottom: 16px;
+    min-height: 39px;
 
     display: -webkit-box;
     -webkit-box-orient: vertical;
