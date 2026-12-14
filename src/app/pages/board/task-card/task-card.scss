@@ -28,6 +28,12 @@
 .task-desc {
     color: var(--color-light-grey2);
     margin-bottom: 16px;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
 }
 
 .progress-wrapper {
@@ -54,4 +60,34 @@
 .assigned-priority-wrapper {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+}
+
+.assigned-members {
+    display: flex;
+
+    p {
+        display: flex;
+        align-self: center;
+        margin-left: 8px;
+        color: var(--color-light-grey2);
+    }
+}
+
+.contact-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+
+  &:not(:first-child) {
+    margin-left: -10px;
+  }
 }
