@@ -95,6 +95,41 @@
             }
           </div>
 
+          <div class="form-field">
+            <span id="category-label">Category<span class="required">*</span></span>
+            <div class="dropdown">
+              <button
+                type="button"
+                class="dropdown-toggle"
+                aria-describedby="category-label"
+                [attr.aria-expanded]="openDropdown() === 'category'"
+                (click)="toggleDropdown('category')"
+              >
+                {{ selectedCategoryLabel() ?? 'Select task category' }}
+                <i class="fa-solid fa-caret-down"></i>
+              </button>
+
+              @if (openDropdown() === 'category') {
+                <div class="dropdown-list">
+                  @for (category of categories; track category.value) {
+                    <button
+                      type="button"
+                      class="dropdown-option"
+                      (click)="selectCategory(category.value)"
+                    >
+                      {{ category.label }}
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+            <p class="form-error">
+              @if (taskForm.category().touched() && taskForm.category().invalid()) {
+                {{ taskForm.category().errors()[0].message }}
+              }
+            </p>
+          </div>
+
           @if (selectedContacts().length > 0) {
             <div class="selected-contacts">
               @for (contact of selectedContacts(); track contact.id) {

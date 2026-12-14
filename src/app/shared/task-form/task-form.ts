@@ -1,7 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ContactsService } from '../services/contactsService';
 import { form, FormField } from '@angular/forms/signals';
-import { TaskFormValues, TaskPriority } from '../interfaces/task';
+import { TaskCategory, TaskFormValues, TaskPriority } from '../interfaces/task';
 import { taskSchema } from '../validators/task-schema';
 
 /** Start values of an empty form. */
@@ -11,6 +11,7 @@ const EMPTY_TASK: TaskFormValues = {
   due_date: '',
   priority: 'medium',
   user_ids: [],
+  category: '',
 };
 
 /**
@@ -64,9 +65,10 @@ export class TaskForm implements OnInit {
   }
 
   /**
-   * Closes the open dropdown.
+   * Closes the open dropdown. The category counts as touched afterwards, so its error can show.
    */
   closeDropdown(): void {
+    if (this.openDropdown() === 'category') this.taskForm.category().markAsTouched();
     this.openDropdown.set(null);
   }
 
@@ -96,5 +98,25 @@ export class TaskForm implements OnInit {
     this.taskForm
       .user_ids()
       .value.update((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
+  }
+
+  /** Options of the category dropdown. */
+  categories: { value: TaskCategory; label: string }[] = [
+    { value: 'technical-task', label: 'Technical Task' },
+    { value: 'user-story', label: 'User Story' },
+  ];
+
+  /** Label of the selected category, undefined if none is selected. */
+  selectedCategoryLabel = computed(
+    () => this.categories.find((category) => category.value === this.taskModel().category)?.label,
+  );
+
+  /**
+   * Sets the category and closes the dropdown.
+   * @param category - Selected category.
+   */
+  selectCategory(category: TaskCategory): void {
+    this.taskForm.category().value.set(category);
+    this.closeDropdown();
   }
 }

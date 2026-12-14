@@ -7,4 +7,5 @@ import { TaskFormValues } from '../interfaces/task';
 export const taskSchema = schema<TaskFormValues>((schemaPath) => {
   required(schemaPath.title, { message: 'This field is required' });
   required(schemaPath.due_date, { message: 'This field is required' });
+  required(schemaPath.category, { message: 'This field is required' });
 });

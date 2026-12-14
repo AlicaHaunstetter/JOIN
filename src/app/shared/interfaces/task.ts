@@ -49,4 +49,5 @@ export interface TaskFormValues {
   due_date: string;
   priority: TaskPriority;
   user_ids: number[];
+  category: TaskCategory | '';
 }
