@@ -95,9 +95,16 @@ export class TaskForm implements OnInit {
    * @param id - Id of the contact.
    */
   toggleContact(id: number): void {
-    this.taskForm
-      .user_ids()
-      .value.update((ids) => (ids.includes(id) ? ids.filter((i) => i !== id) : [...ids, id]));
+    const assignedIds = this.taskModel().user_ids;
+    let newIds: number[];
+
+    if (this.isAssigned(id)) {
+      newIds = assignedIds.filter((assignedId) => assignedId !== id);
+    } else {
+      newIds = [...assignedIds, id];
+    }
+
+    this.taskForm.user_ids().value.set(newIds);
   }
 
   /** Options of the category dropdown. */
