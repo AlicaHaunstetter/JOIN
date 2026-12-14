@@ -1,13 +1,13 @@
 import { Component, inject, input } from '@angular/core';
 import { ContactsService } from '../../../shared/services/contactsService';
 import { Task, TaskCategory } from '../../../shared/interfaces/task';
-import { SlicePipe } from '@angular/common';
+import { Contact } from '../../../shared/interfaces/contact';
 
 /**
  * Card showing a single task on the board.
  */
 @Component({
-  imports: [SlicePipe],
+  imports: [],
   selector: 'app-task-card',
   styleUrl: './task-card.scss',
   templateUrl: './task-card.html',
@@ -48,5 +48,23 @@ export class TaskCard {
     let current = (finishedTasks * max) / subtasks;
 
     return current + "%";
+  }
+
+  /**
+   * Returns the initials shown in the avatar of an assigned user.
+   * @param user - Assigned user.
+   * @returns One or two uppercase letters.
+   */
+  getInitials(user: Contact): string {
+    return this.contactService.getInitials(user);
+  }
+
+  /**
+   * Returns the avatar color of an assigned user.
+   * @param user - Assigned user.
+   * @returns Hex color string.
+   */
+  getAvatarColor(user: Contact): string {
+    return this.contactService.getAvatarColor(user);
   }
 }
