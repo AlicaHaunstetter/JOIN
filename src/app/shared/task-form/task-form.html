@@ -57,95 +57,98 @@
             </button>
           }
         </div>
-        <div class="form-field">
-          <span id="assigned-label">Assigned to</span>
-          <div class="dropdown">
-            <button
-              type="button"
-              class="dropdown-toggle"
-              aria-describedby="assigned-label"
-              [attr.aria-expanded]="openDropdown() === 'assigned'"
-              (click)="toggleDropdown('assigned')"
-            >
-              Select contacts to assign
-              <i class="fa-solid fa-caret-down"></i>
-            </button>
+      </div>
 
-            @if (openDropdown() === 'assigned') {
-              <div class="dropdown-list">
-                @for (contact of contactsService.contacts(); track contact.id) {
-                  <label class="dropdown-option">
-                    <span
-                      class="avatar"
-                      [style.background-color]="contactsService.getAvatarColor(contact)"
-                      aria-hidden="true"
-                      >{{ contactsService.getInitials(contact) }}</span
-                    >
-                    <span class="contact-name">{{ contact.name }}</span>
-                    <input
-                      type="checkbox"
-                      [checked]="isAssigned(contact.id)"
-                      (change)="toggleContact(contact.id)"
-                    />
-                  </label>
-                } @empty {
-                  <p class="dropdown-option">No contacts found</p>
-                }
-              </div>
-            }
-          </div>
+      <div class="form-field">
+        <span id="assigned-label">Assigned to</span>
+        <div class="dropdown">
+          <button
+            type="button"
+            class="dropdown-toggle"
+            aria-describedby="assigned-label"
+            [attr.aria-expanded]="openDropdown() === 'assigned'"
+            (click)="toggleDropdown('assigned')"
+          >
+            Select contacts to assign
+            <i class="fa-solid fa-caret-down"></i>
+          </button>
 
-          <div class="form-field">
-            <span id="category-label">Category<span class="required">*</span></span>
-            <div class="dropdown">
-              <button
-                type="button"
-                class="dropdown-toggle"
-                aria-describedby="category-label"
-                [attr.aria-expanded]="openDropdown() === 'category'"
-                (click)="toggleDropdown('category')"
-              >
-                {{ selectedCategoryLabel() ?? 'Select task category' }}
-                <i class="fa-solid fa-caret-down"></i>
-              </button>
-
-              @if (openDropdown() === 'category') {
-                <div class="dropdown-list">
-                  @for (category of categories; track category.value) {
-                    <button
-                      type="button"
-                      class="dropdown-option"
-                      (click)="selectCategory(category.value)"
-                    >
-                      {{ category.label }}
-                    </button>
-                  }
-                </div>
-              }
-            </div>
-            <p class="form-error">
-              @if (taskForm.category().touched() && taskForm.category().invalid()) {
-                {{ taskForm.category().errors()[0].message }}
-              }
-            </p>
-          </div>
-
-          @if (selectedContacts().length > 0) {
-            <div class="selected-contacts">
-              @for (contact of selectedContacts(); track contact.id) {
-                <span
-                  class="avatar"
-                  role="img"
-                  [attr.aria-label]="contact.name"
-                  [title]="contact.name"
-                  [style.background-color]="contactsService.getAvatarColor(contact)"
-                  >{{ contactsService.getInitials(contact) }}</span
-                >
+          @if (openDropdown() === 'assigned') {
+            <div class="dropdown-list">
+              @for (contact of contactsService.contacts(); track contact.id) {
+                <label class="dropdown-option">
+                  <span
+                    class="avatar"
+                    [style.background-color]="contactsService.getAvatarColor(contact)"
+                    aria-hidden="true"
+                    >{{ contactsService.getInitials(contact) }}</span
+                  >
+                  <span class="contact-name">{{ contact.name }}</span>
+                  <input
+                    type="checkbox"
+                    [checked]="isAssigned(contact.id)"
+                    (change)="toggleContact(contact.id)"
+                  />
+                </label>
+              } @empty {
+                <p class="dropdown-option">No contacts found</p>
               }
             </div>
           }
         </div>
+
+        @if (selectedContacts().length > 0) {
+          <div class="selected-contacts">
+            @for (contact of selectedContacts(); track contact.id) {
+              <span
+                class="avatar"
+                role="img"
+                [attr.aria-label]="contact.name"
+                [title]="contact.name"
+                [style.background-color]="contactsService.getAvatarColor(contact)"
+                >{{ contactsService.getInitials(contact) }}</span
+              >
+            }
+          </div>
+        }
       </div>
+
+      <div class="form-field">
+        <span id="category-label">Category<span class="required">*</span></span>
+        <div class="dropdown">
+          <button
+            type="button"
+            class="dropdown-toggle"
+            aria-describedby="category-label"
+            [attr.aria-expanded]="openDropdown() === 'category'"
+            (click)="toggleDropdown('category')"
+          >
+            {{ selectedCategoryLabel() ?? 'Select task category' }}
+            <i class="fa-solid fa-caret-down"></i>
+          </button>
+
+          @if (openDropdown() === 'category') {
+            <div class="dropdown-list">
+              @for (category of categories; track category.value) {
+                <button
+                  type="button"
+                  class="dropdown-option"
+                  (click)="selectCategory(category.value)"
+                >
+                  {{ category.label }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+        <p class="form-error">
+          @if (taskForm.category().touched() && taskForm.category().invalid()) {
+            {{ taskForm.category().errors()[0].message }}
+          }
+        </p>
+      </div>
+
+      <!-- Subtasks kommen hier hin -->
     </div>
   </div>
 
