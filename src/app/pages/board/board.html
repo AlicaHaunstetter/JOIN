@@ -43,7 +43,7 @@
 
         <div class="column-cards">
           @for (task of getTasksByStatus(col.status); track task.id) {
-            <app-task-card />
+            <app-task-card [task]="task" />
           } @empty {
             <div class="empty-column">No tasks {{ col.title }}</div>
           }
