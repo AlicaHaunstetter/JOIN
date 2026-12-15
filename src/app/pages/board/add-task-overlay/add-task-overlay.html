@@ -14,5 +14,5 @@
       <i class="fa-solid fa-xmark"></i>
     </button>
   </div>
-  <app-task-form [isOverlay]="true" (cancelled)="close()" (saved)="close()" />
+  <app-task-form [isOverlay]="true" [status]="status()" (cancelled)="close()" (saved)="close()" />
 </div>

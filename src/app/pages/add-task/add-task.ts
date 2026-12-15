@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { TaskForm } from '../../shared/task-form/task-form';
+import { TaskStatus } from '../../shared/interfaces/task';
 
 @Component({
   imports: [TaskForm],
@@ -9,6 +10,9 @@ import { TaskForm } from '../../shared/task-form/task-form';
   templateUrl: './add-task.html',
 })
 export class AddTask {
+  /** Column from the ?status= part of the URL, empty when opened via the nav. */
+  status = input<TaskStatus>();
+
   private router = inject(Router);
 
   /**

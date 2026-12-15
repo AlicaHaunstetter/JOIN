@@ -1,4 +1,4 @@
 <section class="add-task">
   <h1>Add Task</h1>
-  <app-task-form (saved)="goToBoard()" />
+  <app-task-form [status]="status() ?? 'todo'" (saved)="goToBoard()" />
 </section>

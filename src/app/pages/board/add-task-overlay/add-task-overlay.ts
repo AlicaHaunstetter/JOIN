@@ -1,5 +1,6 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { TaskForm } from '../../../shared/task-form/task-form';
+import { TaskStatus } from '../../../shared/interfaces/task';
 
 @Component({
   imports: [TaskForm],
@@ -8,6 +9,9 @@ import { TaskForm } from '../../../shared/task-form/task-form';
   templateUrl: './add-task-overlay.html',
 })
 export class AddTaskOverlay {
+  /** Column the new task is created in. */
+  status = input<TaskStatus>('todo');
+
   closed = output<void>();
 
   /** True while the slide-out animation runs. */

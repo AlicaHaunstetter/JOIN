@@ -31,7 +31,7 @@
         </button>
       </div>
 
-      <button type="button" class="add-task-btn desktop-only" (click)="isAddTaskOpen.set(true)">
+      <button type="button" class="add-task-btn desktop-only" (click)="openAddTask()">
         Add task
         <img src="assets/icons/plus-white.svg" alt="" width="20" height="20" />
       </button>
@@ -48,7 +48,7 @@
               type="button"
               class="column-add-btn"
               aria-label="Add task to {{ col.title }}"
-              (click)="openAddTask()"
+              (click)="openAddTask(col.status)"
             >
               <img class="col-icon-mobile" src="assets/icons/plus-button-mobile.svg" alt="" />
               <img class="col-icon-desktop" src="assets/icons/plus-button.svg" alt="" />
@@ -67,7 +67,7 @@
     }
   </div>
   @if (isAddTaskOpen()) {
-    <app-add-task-overlay (closed)="isAddTaskOpen.set(false)" />
+    <app-add-task-overlay [status]="newTaskStatus()" (closed)="isAddTaskOpen.set(false)" />
   }
 
   <div class="board-toast" [class.show]="toastService.visible()">

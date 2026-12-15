@@ -61,16 +61,22 @@ export class Board implements OnInit {
   /** Whether the add-task overlay is open (desktop only). */
   isAddTaskOpen = signal(false);
 
+  /** Column a new task is created in. */
+  newTaskStatus = signal<TaskStatus>('todo');
+
   /**
    * Opens the add-task overlay on desktop, navigates to the add-task page on mobile.
+   * @param status - Column the new task is created in.
    */
-  openAddTask(): void {
+  openAddTask(status: TaskStatus = 'todo'): void {
+    this.newTaskStatus.set(status);
     if (window.matchMedia('(min-width: 1024px)').matches) {
       this.isAddTaskOpen.set(true);
     } else {
-      this.router.navigate(['/add-task']);
+      this.router.navigate(['/add-task'], { queryParams: { status: status } });
     }
   }
+
   /**
    * Closes the add-task overlay when the window gets smaller than desktop.
    */
