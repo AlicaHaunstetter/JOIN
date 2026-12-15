@@ -13,20 +13,26 @@
     border-radius: 15%;
     width: 250px;
     height: auto;
+
+    @media (min-width: 1024px) {
+        width: 100%;
+    }
 }
 
 .category {
     background-color: var(--color-category-us);
-    width: 50%;
+    width: fit-content;
+    max-width: 100%;
     color: white;
     margin-bottom: 16px;
-    text-align: center;
-    padding: 4px;
+    padding: 4px 16px;
     border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 
     &.technical-task {
         background-color: var(--color-category-tt);
-        width: 70%;
     }
 }
 
@@ -62,10 +68,14 @@
 }
 
 .progress-bar-wrapper {
-    width: 50%;
+    flex: 1;
     height: 8px;
     background-color: var(--color-progress-bar-outter);
     border-radius: 8px;
+}
+
+.progress-count {
+    white-space: nowrap;
 }
 
 .progress-bar {
