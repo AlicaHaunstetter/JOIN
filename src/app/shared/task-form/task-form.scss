@@ -161,6 +161,12 @@ textarea.text-input {
   font-size: var(--fs-normal);
   cursor: pointer;
 
+  transition: box-shadow 200ms ease-in-out;
+
+  &:hover:not(.active) {
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  }
+
   &.active {
     color: var(--color-background);
     font-weight: var(--inter-700);
