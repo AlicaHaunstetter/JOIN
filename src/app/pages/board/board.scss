@@ -169,7 +169,7 @@
 
   @media (min-width: 1024px) {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
   }
 }
 
@@ -250,6 +250,8 @@
     flex-direction: column;
     overflow-x: visible;
     padding-bottom: 0;
+    flex: 1;
+    min-height: 260px;
   }
 }
 
