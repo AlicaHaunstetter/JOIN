@@ -83,7 +83,7 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 
     .task-menu-title {
-        font-weight: var(--inter-700);
+        font-weight: var(--inter-600);
         margin: 4px 0 8px 2px;
     }
 
@@ -94,6 +94,7 @@
         padding: 4px 0 4px 12px;
         text-align: left;
         font-size: var(--fs-small);
+        color: var(--color-light-grey2);
         cursor: pointer;
 
         &:hover,
