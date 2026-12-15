@@ -1,5 +1,18 @@
-import { required, schema } from '@angular/forms/signals';
+import { required, schema, validate } from '@angular/forms/signals';
 import { TaskFormValues } from '../interfaces/task';
+
+/**
+ * Returns today's date in the same format as a date input, e.g. "2026-12-15".
+ * Uses the local date, not UTC, so it stays correct shortly after midnight.
+ * @returns Today as "yyyy-mm-dd".
+ */
+function getToday(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
 
 /**
  * Validation rules for the add-task form.
@@ -8,4 +21,11 @@ export const taskSchema = schema<TaskFormValues>((schemaPath) => {
   required(schemaPath.title, { message: 'This field is required' });
   required(schemaPath.due_date, { message: 'This field is required' });
   required(schemaPath.category, { message: 'This field is required' });
+
+  validate(schemaPath.due_date, ({ value }) => {
+    if (value() === '' || value() >= getToday()) {
+      return null;
+    }
+    return { kind: 'past-date', message: 'The due date cannot be in the past' };
+  });
 });
