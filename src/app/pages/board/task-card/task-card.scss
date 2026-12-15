@@ -1,3 +1,5 @@
+@import '@angular/cdk/overlay-prebuilt.css';
+
 :host(.cdk-drag-placeholder) .task-wrapper {
     background-color: transparent;
     border: 2px dashed #a8a8a8;
@@ -24,12 +26,37 @@
     }
 }
 
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.card-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-light-grey2);
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+}
+
 .category {
     background-color: var(--color-category-us);
     width: fit-content;
     max-width: 100%;
+    min-width: 0;
     color: white;
-    margin-bottom: 16px;
     padding: 4px 16px;
     border-radius: 8px;
     white-space: nowrap;
@@ -38,6 +65,38 @@
 
     &.technical-task {
         background-color: var(--color-category-tt);
+    }
+}
+
+.task-menu {
+    display: flex;
+    flex-direction: column;
+    width: 120px;
+    padding: 4px;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+    .task-menu-title {
+        font-weight: var(--inter-700);
+        margin: 4px 0 8px 2px;
+    }
+
+    button {
+        background-color: transparent;
+        border: none;
+        border-radius: 6px;
+        padding: 4px 0 4px 12px;
+        text-align: left;
+        font-size: var(--fs-small);
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background-color: #f0f0f0;
+            outline: none;
+        }
     }
 }
 
