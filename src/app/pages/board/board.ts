@@ -22,6 +22,7 @@ interface BoardColumn {
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
+  host: { '(window:resize)': 'closeOverlayOnMobile()' },
 })
 export class Board implements OnInit {
   taskService = inject(TaskService);
@@ -50,7 +51,7 @@ export class Board implements OnInit {
    * @returns Array of matching tasks.
    */
   getTasksByStatus(status: TaskStatus): Task[] {
-    return this.tasks().filter((task) => task.status === status)
+    return this.tasks().filter((task) => task.status === status);
   }
 
   private router = inject(Router);
@@ -66,6 +67,14 @@ export class Board implements OnInit {
       this.isAddTaskOpen.set(true);
     } else {
       this.router.navigate(['/add-task']);
+    }
+  }
+  /**
+   * Closes the add-task overlay when the window gets smaller than desktop.
+   */
+  closeOverlayOnMobile() {
+    if (!window.matchMedia('(min-width: 1024px)').matches) {
+      this.isAddTaskOpen.set(false);
     }
   }
 }

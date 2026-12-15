@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
 import { ContactsService } from '../services/contactsService';
-import { form, FormField } from '@angular/forms/signals';
+import { form, FormField, submit } from '@angular/forms/signals';
 import { TaskCategory, TaskFormValues, TaskPriority } from '../interfaces/task';
 import { taskSchema } from '../validators/task-schema';
 
@@ -152,6 +152,11 @@ export class TaskForm implements OnInit {
     } else {
       this.resetForm();
     }
+  }
+
+  onSubmit(event: Event) {
+    event.preventDefault();
+    submit(this.taskForm, async () => {});
   }
 
   /**

@@ -23,17 +23,29 @@
   background-color: var(--color-background);
   border-radius: 30px;
   padding: 32px 16px;
+  animation: slide-in 300ms ease;
 }
 
 .close-btn {
   position: absolute;
   top: 24px;
   right: 24px;
-  background: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
   border: none;
+  border-radius: 50%;
+  background: none;
   font-size: var(--fs-large);
   color: var(--color-primary);
   cursor: pointer;
+  transition: background-color 100ms ease-in-out;
+
+  &:hover {
+    background-color: var(--color-blank-profile);
+  }
 }
 
 h1 {
@@ -42,12 +54,8 @@ h1 {
   margin-bottom: 24px;
 }
 
-@media (min-width: 1024px) {
-  .overlay-card {
-    padding: 48px 64px;
-  }
-
-  h1 {
-    font-size: var(--fs-headline-large);
+@keyframes slide-in {
+  from {
+    transform: translateX(100vw);
   }
 }

@@ -71,21 +71,15 @@
     border-color 200ms ease-in-out,
     box-shadow 200ms ease-in-out;
 
-  &:hover:not(:disabled) {
+  &:hover {
     background-color: var(--color-hover2);
     border-color: var(--color-hover2);
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   }
 
-  &:active:not(:disabled) {
+  &:active {
     background-color: var(--color-pressed);
     border-color: var(--color-pressed);
-  }
-
-  &:disabled {
-    background-color: var(--color-blank-profile);
-    border-color: var(--color-blank-profile);
-    cursor: not-allowed;
   }
 }
 
@@ -137,6 +131,13 @@
     outline: none;
     border-color: var(--color-primary-light-blue);
   }
+}
+
+.text-input[type='date']::-webkit-calendar-picker-indicator {
+  width: 18px;
+  height: 20px;
+  background: url('/assets/icons/calendar.svg') no-repeat center;
+  cursor: pointer;
 }
 
 textarea.text-input {

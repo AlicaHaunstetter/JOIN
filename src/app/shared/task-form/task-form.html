@@ -1,4 +1,4 @@
-<form class="task-form" novalidate (submit)="$event.preventDefault()">
+<form class="task-form" novalidate (submit)="onSubmit($event)">
   <div class="form-columns">
     <div class="form-column">
       <div class="form-field">
@@ -158,7 +158,7 @@
       <button type="button" class="btn-cancel" (click)="onCancel()">
         {{ isOverlay() ? 'Cancel' : 'Clear' }} <i class="fa-solid fa-xmark"></i>
       </button>
-      <button type="submit" class="btn-submit" [disabled]="taskForm().invalid()">
+      <button type="submit" class="btn-submit">
         Create Task <img src="/assets/icons/check.svg" alt="" />
       </button>
     </div>
