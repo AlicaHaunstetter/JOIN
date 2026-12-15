@@ -1,3 +1,12 @@
+:host(.cdk-drag-placeholder) .task-wrapper {
+    background-color: transparent;
+    border: 2px dashed #a8a8a8;
+
+    > * {
+        visibility: hidden;
+    }
+}
+
 .task-wrapper {
     background-color: var(--color-background);
     padding: 16px;

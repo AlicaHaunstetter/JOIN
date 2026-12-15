@@ -28,7 +28,7 @@
     </div>
   </header>
 
-  <div class="board-columns">
+  <div cdkDropListGroup class="board-columns">
     @for (col of columns; track col.status) {
     <div class="board-column">
       <div class="column-header">
@@ -41,15 +41,27 @@
         }
       </div>
 
-      <div cdkDropList cdkDropListOrientation="mixed" [cdkDropListData]="getTasksByStatus(col.status)"
-        class="column-cards" (cdkDropListDropped)="drop($event)"> 
-        
+      <div
+        cdkDropList
+        [id]="col.status"
+        cdkDropListSortingDisabled
+        class="column-cards"
+        [class.is-hovered]="hoveredColumn() === col.status"
+        (cdkDropListEntered)="onEnter($event, col.status)"
+        (cdkDropListExited)="hoveredColumn.set(null)"
+        (cdkDropListDropped)="drop($event)"
+      >
         @for (task of getTasksByStatus(col.status); track task.id) {
-        <app-task-card [task]="task" cdkDrag />
+          <app-task-card [task]="task" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="isMobile()"/>
         } @empty {
-        <div class="empty-column">No tasks {{ col.title }}</div>
+          @if (hoveredColumn() !== col.status) {
+            <div class="empty-column">No tasks {{ col.title }}</div>
+          }
         }
-        
+
+        @if (hoveredColumn() === col.status) {
+          <div class="drop-slot"></div>
+        }
       </div>
     </div>
     }

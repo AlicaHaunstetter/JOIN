@@ -32,10 +32,13 @@ export interface Task {
   /** Assigned users, linked through the task_assignees table. */
   users: Contact[];
   subtasks: Subtask[];
+  /** Time of the last move to another column, used to sort tasks within a column. */
+  moved_at: string;
 }
 
 /**
  * A task without the fields the database fills in itself, used for creating new tasks.
  * Users are left out because they are saved separately in the task_assignees table.
+ * moved_at is left out because the database sets it when a task is created.
  */
-export type NewTask = Omit<Task, 'id' | 'created_at' | 'users'>;
+export type NewTask = Omit<Task, 'id' | 'created_at' | 'users' | 'moved_at'>;

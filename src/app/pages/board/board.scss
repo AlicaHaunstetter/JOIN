@@ -265,3 +265,15 @@
   border-radius: 10px;
   font-size: 16px;
 }
+
+.drop-slot {
+  width: 250px;
+  min-height: 244px;
+  border: 2px dashed #a8a8a8;
+  border-radius: 24px;
+  flex-shrink: 0;
+}
+
+.column-cards.is-hovered .cdk-drag-placeholder {
+  display: none;
+}

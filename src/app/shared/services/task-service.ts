@@ -14,11 +14,13 @@ export class TaskService {
 
   /**
    * Loads all tasks with their assigned users into the tasks signal.
+   * Tasks are sorted by their last move, so moved tasks appear at the end of their column.
    */
   async loadTasks() {
     const { data, error } = await this.supabase
       .from('tasks')
       .select(`*, users (*)`)
+      .order('moved_at', { ascending: true })
       .order('id', { ascending: true });
 
     if (error) console.error(error);
@@ -97,21 +99,26 @@ export class TaskService {
    */
   async removeUsers(taskId: number) {
     const { error } = await this.supabase
-    .from('task_assignees')
-    .delete()
-    .eq('task_id', taskId)
+      .from('task_assignees')
+      .delete()
+      .eq('task_id', taskId)
 
     if (error) console.error(error);
   }
 
   /**
-   * Moves a task to another column.
+   * Moves a task to another column, saves the time of the move and reloads all tasks.
    * @param id - Id of the task.
    * @param status - New column.
-   * @returns Array with the updated task (without users) or null on error.
    */
   async updateStatus(id: number, status: TaskStatus) {
-    return this.updateTask(id, { status });
+    const { error } = await this.supabase
+      .from('tasks')
+      .update({ status, moved_at: new Date().toISOString() })
+      .eq('id', id);
+
+    if (error) console.error(error);
+    await this.loadTasks();
   }
 
   /**
