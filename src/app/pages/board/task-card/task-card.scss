@@ -144,6 +144,10 @@
 
 .progress-count {
     white-space: nowrap;
+
+    @media (min-width: 1024px) and (max-width: 1279px) {
+        font-size: var(--fs-xsmall);
+    }
 }
 
 .progress-bar {
