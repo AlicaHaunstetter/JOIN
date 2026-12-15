@@ -14,7 +14,14 @@
 
     <div class="board-controls">
       <div class="search-box">
-        <input type="text" placeholder="Find Task" aria-label="Find Task" />
+        <input
+          #searchInput
+          type="text"
+          placeholder="Find Task"
+          aria-label="Find Task"
+          [value]="searchTerm()"
+          (input)="searchTerm.set(searchInput.value)"
+        />
         <span class="search-divider"></span>
         <button type="button" class="search-btn" aria-label="Search tasks">
           <svg
@@ -37,6 +44,10 @@
       </button>
     </div>
   </header>
+
+  @if (hasNoResults()) {
+    <p class="no-results">No results found</p>
+  }
 
   <div class="board-columns">
     @for (col of columns; track col.status) {
