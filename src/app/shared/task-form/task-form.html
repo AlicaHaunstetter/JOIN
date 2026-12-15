@@ -186,7 +186,61 @@
 
         <ul class="subtask-list">
           @for (subtask of taskForm.subtasks().value(); track $index) {
-            <li>{{ subtask.title }}</li>
+            @if (editingIndex() === $index) {
+              <li class="subtask-item editing">
+                <input
+                  #editInput
+                  class="subtask-edit-input"
+                  type="text"
+                  aria-label="Edit subtask"
+                  [value]="editText()"
+                  (input)="editText.set(editInput.value)"
+                  (keydown.enter)="onEditEnter($event)"
+                />
+                <div class="subtask-actions">
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    aria-label="Delete subtask"
+                    (click)="deleteSubtask($index)"
+                  >
+                    <img src="/assets/icons/delete.svg" alt="" />
+                  </button>
+                  <span class="icon-divider"></span>
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    aria-label="Save subtask"
+                    (click)="saveSubtask()"
+                  >
+                    <img src="/assets/icons/check-blue.svg" alt="" />
+                  </button>
+                </div>
+              </li>
+            } @else {
+              <li class="subtask-item" (dblclick)="startEditSubtask($index)">
+                <span class="subtask-title">• {{ subtask.title }}</span>
+                <div class="subtask-actions">
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    aria-label="Edit subtask"
+                    (click)="startEditSubtask($index)"
+                  >
+                    <img src="/assets/icons/edit.svg" alt="" />
+                  </button>
+                  <span class="icon-divider"></span>
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    aria-label="Delete subtask"
+                    (click)="deleteSubtask($index)"
+                  >
+                    <img src="/assets/icons/delete.svg" alt="" />
+                  </button>
+                </div>
+              </li>
+            }
           }
         </ul>
       </div>

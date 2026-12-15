@@ -1,4 +1,15 @@
-import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { ContactsService } from '../services/contactsService';
 import { form, FormField, submit } from '@angular/forms/signals';
 import { Subtask, TaskCategory, TaskFormValues, TaskPriority } from '../interfaces/task';
@@ -35,6 +46,20 @@ export class TaskForm implements OnInit {
 
   /** Text that is currently typed into the subtask field. */
   newSubtask = signal('');
+
+  /** Position of the subtask that is currently edited, or null if none. */
+  editingIndex = signal<number | null>(null);
+
+  /** Text of the subtask that is currently edited. */
+  editText = signal('');
+
+  /** The edit field, only exists while a subtask is edited. */
+  editInput = viewChild<ElementRef<HTMLInputElement>>('editInput');
+
+  /** Puts the cursor into the edit field as soon as it appears. */
+  private focusEditInput = effect(() => {
+    this.editInput()?.nativeElement.focus();
+  });
 
   /** Options of the priority buttons. */
   priorities: { value: TaskPriority; label: string }[] = [
@@ -169,6 +194,51 @@ export class TaskForm implements OnInit {
   }
 
   /**
+   * Removes the subtask at the given position from the list.
+   */
+  deleteSubtask(index: number): void {
+    this.taskForm.subtasks().value.update((list) => list.filter((subtask, i) => i !== index));
+    this.editingIndex.set(null);
+  }
+
+  /**
+   * Switches a subtask into edit mode.
+   */
+  startEditSubtask(index: number): void {
+    this.editingIndex.set(index);
+    this.editText.set(this.taskForm.subtasks().value()[index].title);
+  }
+
+  /**
+   * Saves the edited title. An empty title deletes the subtask.
+   */
+  saveSubtask(): void {
+    const index = this.editingIndex();
+    const title = this.editText().trim();
+    if (index === null) {
+      return;
+    }
+    if (title === '') {
+      this.deleteSubtask(index);
+      return;
+    }
+    this.taskForm
+      .subtasks()
+      .value.update((list) =>
+        list.map((subtask, i) => (i === index ? { ...subtask, title: title } : subtask)),
+      );
+    this.editingIndex.set(null);
+  }
+
+  /**
+   * Prevents Enter from submitting the form and saves the edited subtask instead.
+   */
+  onEditEnter(event: Event): void {
+    event.preventDefault();
+    this.saveSubtask();
+  }
+
+  /**
    * Closes the overlay, or clears the form on the add-task page.
    */
   onCancel(): void {
@@ -191,5 +261,6 @@ export class TaskForm implements OnInit {
     this.taskModel.set(EMPTY_TASK);
     this.taskForm().reset();
     this.newSubtask.set('');
+    this.editingIndex.set(null);
   }
 }

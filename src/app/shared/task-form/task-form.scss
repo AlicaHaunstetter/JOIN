@@ -208,11 +208,78 @@ textarea.text-input {
 }
 
 .subtask-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 160px;
   margin: 8px 0 0;
-  padding-left: 24px;
-  list-style: disc;
-  max-height: 120px;
+  padding: 0;
+  list-style: none;
   overflow-y: auto;
+}
+
+.subtask-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 2px 8px 2px 16px;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: #eeeeee;
+  }
+}
+
+.subtask-title {
+  overflow-wrap: anywhere;
+}
+
+.subtask-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  visibility: hidden;
+
+  .icon-btn {
+    transition: transform 100ms ease-in-out;
+
+    &:hover {
+      background: none;
+      transform: scale(1.15);
+    }
+  }
+}
+
+.subtask-item:hover .subtask-actions {
+  visibility: visible;
+}
+
+.subtask-item.editing {
+  border-bottom: 1px solid var(--color-primary-light-blue);
+  border-radius: 0;
+  background-color: var(--color-background);
+
+  .subtask-actions {
+    visibility: visible;
+  }
+}
+
+.subtask-edit-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font: inherit;
+}
+
+// Touch screens have no hover, so the icons are always visible there
+@media (hover: none) {
+  .subtask-actions {
+    visibility: visible;
+  }
 }
 
 // Priority
