@@ -24,6 +24,10 @@
   border-radius: 30px;
   padding: 48px 64px;
   animation: slide-in 300ms ease;
+
+  &.closing {
+    animation: slide-out 300ms ease forwards;
+  }
 }
 
 .close-btn {
@@ -59,6 +63,12 @@ h1 {
 
 @keyframes slide-in {
   from {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes slide-out {
+  to {
     transform: translateX(100vw);
   }
 }

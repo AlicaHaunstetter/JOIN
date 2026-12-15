@@ -69,4 +69,9 @@
   @if (isAddTaskOpen()) {
     <app-add-task-overlay (closed)="isAddTaskOpen.set(false)" />
   }
+
+  <div class="board-toast" [class.show]="toastService.visible()">
+    {{ toastService.message() }}
+    <img src="assets/icons/nav-board.svg" alt="" />
+  </div>
 </section>

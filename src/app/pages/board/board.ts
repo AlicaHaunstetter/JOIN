@@ -5,6 +5,7 @@ import { ContactsService } from '../../shared/services/contactsService';
 import { Task, TaskStatus } from '../../shared/interfaces/task';
 import { TaskCard } from './task-card/task-card';
 import { AddTaskOverlay } from './add-task-overlay/add-task-overlay';
+import { ToastService } from '../../shared/services/toast-service';
 
 /**
  * Represents a single column configuration on the board.
@@ -27,6 +28,7 @@ interface BoardColumn {
 export class Board implements OnInit {
   taskService = inject(TaskService);
   contactsService = inject(ContactsService);
+  toastService = inject(ToastService);
 
   tasks = this.taskService.tasks;
 

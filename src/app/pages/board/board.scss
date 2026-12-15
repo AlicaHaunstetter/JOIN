@@ -273,3 +273,35 @@
   border-radius: 10px;
   font-size: 16px;
 }
+
+.board-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 170px;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 36px;
+  border-radius: 20px;
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  font-size: var(--fs-large);
+  white-space: nowrap;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+  transform: translate(-50%, calc(100% + 170px));
+  visibility: hidden;
+  transition:
+    transform 300ms ease-in-out,
+    visibility 0s 300ms;
+
+  @media (min-width: 1024px) {
+    transform: translate(100vw, 0);
+  }
+}
+
+.board-toast.show {
+  transform: translate(-50%, 0);
+  visibility: visible;
+  transition: transform 300ms ease-in-out;
+}

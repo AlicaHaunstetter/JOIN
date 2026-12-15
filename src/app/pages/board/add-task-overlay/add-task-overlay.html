@@ -1,11 +1,18 @@
-<div class="backdrop" (click)="closed.emit()"></div>
+<div class="backdrop" (click)="close()"></div>
 
-<div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="add-task-title">
+<div
+  class="overlay-card"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="add-task-title"
+  [class.closing]="isClosing()"
+  (animationend)="onAnimationEnd($event)"
+>
   <div class="overlay-header">
     <h1 id="add-task-title">Add Task</h1>
-    <button type="button" class="close-btn" aria-label="Close" (click)="closed.emit()">
+    <button type="button" class="close-btn" aria-label="Close" (click)="close()">
       <i class="fa-solid fa-xmark"></i>
     </button>
   </div>
-  <app-task-form [isOverlay]="true" (cancelled)="closed.emit()" />
+  <app-task-form [isOverlay]="true" (cancelled)="close()" (saved)="close()" />
 </div>

@@ -12,7 +12,16 @@ import {
 } from '@angular/core';
 import { ContactsService } from '../services/contactsService';
 import { form, FormField, submit } from '@angular/forms/signals';
-import { Subtask, TaskCategory, TaskFormValues, TaskPriority } from '../interfaces/task';
+import {
+  NewTask,
+  Subtask,
+  TaskCategory,
+  TaskFormValues,
+  TaskPriority,
+  TaskStatus,
+} from '../interfaces/task';
+import { TaskService } from '../services/task-service';
+import { ToastService } from '../services/toast-service';
 import { taskSchema } from '../validators/task-schema';
 
 /** Start values of an empty form. */
@@ -38,6 +47,15 @@ const EMPTY_TASK: TaskFormValues = {
 })
 export class TaskForm implements OnInit {
   contactsService = inject(ContactsService);
+  taskService = inject(TaskService);
+  toastService = inject(ToastService);
+
+  /** Column the new task is created in. */
+  status = input<TaskStatus>('todo');
+
+  /** Emitted after the task was saved. */
+  saved = output<void>();
+
   /** Current values of the form fields. */
   taskModel = signal<TaskFormValues>(EMPTY_TASK);
 
@@ -248,10 +266,39 @@ export class TaskForm implements OnInit {
       this.resetForm();
     }
   }
-
+  /**
+   * Shows all errors if the form is invalid, otherwise saves the task.
+   */
   onSubmit(event: Event) {
     event.preventDefault();
-    submit(this.taskForm, async () => {});
+    submit(this.taskForm, async () => {
+      await this.createTask();
+    });
+  }
+
+  /**
+   * Saves the form values as a new task, shows a toast and tells the parent.
+   */
+  async createTask(): Promise<void> {
+    const values = this.taskModel();
+    const newTask: NewTask = {
+      title: values.title,
+      description: values.description,
+      due_date: values.due_date,
+      priority: values.priority,
+      category: values.category as TaskCategory,
+      status: this.status(),
+      subtasks: values.subtasks,
+    };
+
+    const result = await this.taskService.addTask(newTask, values.user_ids);
+    if (!result) {
+      return;
+    }
+
+    this.resetForm();
+    this.toastService.show('Task added to board');
+    this.saved.emit();
   }
 
   /**
