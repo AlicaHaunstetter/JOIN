@@ -7,14 +7,7 @@ import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup, CdkDragEnter } fro
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-
-/**
- * Represents a single column configuration on the board.
- */
-interface BoardColumn {
-  title: string;
-  status: TaskStatus;
-}
+import { BOARD_COLUMNS } from './board-columns';
 
 /**
  * Board page showing all tasks in their columns.
@@ -33,12 +26,7 @@ export class Board implements OnInit {
   tasks = this.taskService.tasks;
 
   /** Columns of the board in display order. */
-  columns: BoardColumn[] = [
-    { title: 'To do', status: 'todo' },
-    { title: 'In progress', status: 'in-progress' },
-    { title: 'Await feedback', status: 'await-feedback' },
-    { title: 'Done', status: 'done' },
-  ];
+  columns = BOARD_COLUMNS;
 
   /** True on screens narrower than 1024px. */
   isMobile = toSignal(
