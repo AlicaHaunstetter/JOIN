@@ -49,6 +49,10 @@
     &:hover {
         background-color: rgba(0, 0, 0, 0.05);
     }
+
+    @media (min-width: 1024px) {
+        display: none;
+    }
 }
 
 .category {

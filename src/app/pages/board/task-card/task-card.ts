@@ -22,6 +22,7 @@ export class TaskCard {
   /** Task shown on the card, passed in by the board. */
   task = input.required<Task>();
 
+  /** Columns of the board, used for the move menu. */
   columns = BOARD_COLUMNS;
 
   /**
@@ -74,7 +75,11 @@ export class TaskCard {
     return this.contactService.getAvatarColor(user);
   }
 
-  moveTo( status: TaskStatus) {
+  /**
+   * Moves the task of this card to another column.
+   * @param status - Status of the target column.
+   */
+  moveTo(status: TaskStatus) {
     this.taskService.updateStatus(this.task(), status);
   }
 }
