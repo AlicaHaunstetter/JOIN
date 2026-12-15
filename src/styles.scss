@@ -56,3 +56,8 @@ body {
 body:has(app-contact-form.open) {
   overflow: hidden;
 }
+
+html,
+body {
+  overscroll-behavior: none;
+}

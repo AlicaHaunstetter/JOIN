@@ -244,6 +244,7 @@
   flex-direction: row;
   gap: 16px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding-bottom: 8px;
 
   @media (min-width: 1024px) {
