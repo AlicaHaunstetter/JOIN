@@ -89,6 +89,6 @@ export class Board implements OnInit {
     if (event.previousContainer === event.container) return;
 
     const newStatus = event.container.id as TaskStatus;
-    await this.taskService.updateStatus(event.item.data.id, newStatus);
+    await this.taskService.updateStatus(event.item.data, newStatus);
   }
 }
