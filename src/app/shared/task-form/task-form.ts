@@ -1,7 +1,7 @@
 import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
 import { ContactsService } from '../services/contactsService';
 import { form, FormField, submit } from '@angular/forms/signals';
-import { TaskCategory, TaskFormValues, TaskPriority } from '../interfaces/task';
+import { Subtask, TaskCategory, TaskFormValues, TaskPriority } from '../interfaces/task';
 import { taskSchema } from '../validators/task-schema';
 
 /** Start values of an empty form. */
@@ -12,6 +12,7 @@ const EMPTY_TASK: TaskFormValues = {
   priority: 'medium',
   user_ids: [],
   category: '',
+  subtasks: [],
 };
 
 /**
@@ -31,6 +32,9 @@ export class TaskForm implements OnInit {
 
   /** Signal form with the validation rules for all fields. */
   taskForm = form(this.taskModel, taskSchema);
+
+  /** Text that is currently typed into the subtask field. */
+  newSubtask = signal('');
 
   /** Options of the priority buttons. */
   priorities: { value: TaskPriority; label: string }[] = [
@@ -144,6 +148,27 @@ export class TaskForm implements OnInit {
   cancelled = output<void>();
 
   /**
+   * Adds the typed subtask to the list. Empty input is ignored.
+   */
+  addSubtask(): void {
+    const title = this.newSubtask().trim();
+    if (title === '') {
+      return;
+    }
+    const newItem: Subtask = { title: title, done: false };
+    this.taskForm.subtasks().value.update((list) => [...list, newItem]);
+    this.newSubtask.set('');
+  }
+
+  /**
+   * Prevents Enter from submitting the whole form and adds the subtask instead.
+   */
+  onSubtaskEnter(event: Event): void {
+    event.preventDefault();
+    this.addSubtask();
+  }
+
+  /**
    * Closes the overlay, or clears the form on the add-task page.
    */
   onCancel(): void {
@@ -165,5 +190,6 @@ export class TaskForm implements OnInit {
   resetForm(): void {
     this.taskModel.set(EMPTY_TASK);
     this.taskForm().reset();
+    this.newSubtask.set('');
   }
 }

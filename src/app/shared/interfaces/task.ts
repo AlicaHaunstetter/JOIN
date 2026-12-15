@@ -50,4 +50,5 @@ export interface TaskFormValues {
   priority: TaskPriority;
   user_ids: number[];
   category: TaskCategory | '';
+  subtasks: Subtask[];
 }

@@ -11,13 +11,13 @@
 .form-columns {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 24px;
 }
 
 .form-column {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
   min-width: 0;
 }
 
@@ -108,6 +108,7 @@
 
 // Fields
 .form-field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -146,9 +147,72 @@ textarea.text-input {
 }
 
 .form-error {
-  min-height: 1.2em;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin: 4px 0 0;
   font-size: var(--fs-xsmall);
   color: var(--color-error);
+}
+
+// Subtasks
+.subtask-input {
+  position: relative;
+
+  .text-input {
+    padding-right: 88px;
+  }
+}
+
+.subtask-input-actions {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.subtask-input:focus-within .subtask-input-actions {
+  display: flex;
+}
+
+.icon-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background-color 100ms ease-in-out;
+
+  &:hover {
+    background-color: var(--color-blank-profile);
+  }
+
+  img {
+    display: block;
+    max-width: 16px;
+    max-height: 16px;
+  }
+}
+
+.icon-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--color-blank-profile);
+}
+
+.subtask-list {
+  margin: 8px 0 0;
+  padding-left: 24px;
+  list-style: disc;
+  max-height: 120px;
+  overflow-y: auto;
 }
 
 // Priority
