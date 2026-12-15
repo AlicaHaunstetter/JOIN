@@ -22,14 +22,11 @@
   overflow-y: auto;
   background-color: var(--color-background);
   border-radius: 30px;
-  padding: 32px 16px;
+  padding: 48px 64px;
   animation: slide-in 300ms ease;
 }
 
 .close-btn {
-  position: absolute;
-  top: 24px;
-  right: 24px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -48,10 +45,16 @@
   }
 }
 
-h1 {
-  font-size: var(--fs-xxlarge);
-  font-weight: var(--inter-700);
+.overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 24px;
+}
+
+h1 {
+  font-size: var(--fs-headline-large);
+  font-weight: var(--inter-700);
 }
 
 @keyframes slide-in {
