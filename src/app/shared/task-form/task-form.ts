@@ -15,6 +15,7 @@ import { form, FormField, submit } from '@angular/forms/signals';
 import {
   NewTask,
   Subtask,
+  Task,
   TaskCategory,
   TaskFormValues,
   TaskPriority,
@@ -52,6 +53,9 @@ export class TaskForm implements OnInit {
 
   /** Column the new task is created in. */
   status = input<TaskStatus>('todo');
+
+  /** Task to edit. If set, the form is prefilled and saves changes instead of creating a task. */
+  task = input<Task | null>(null);
 
   /** Emitted after the task was saved. */
   saved = output<void>();
@@ -99,6 +103,25 @@ export class TaskForm implements OnInit {
    */
   ngOnInit(): void {
     this.contactsService.loadContacts();
+    const task = this.task();
+    if (task) {
+      this.fillForm(task);
+    }
+  }
+
+  /**
+   * Puts the values of an existing task into the form fields.
+   */
+  fillForm(task: Task): void {
+    this.taskModel.set({
+      title: task.title,
+      description: task.description ?? '',
+      due_date: task.due_date,
+      priority: task.priority,
+      user_ids: task.users.map((user) => user.id),
+      category: task.category,
+      subtasks: task.subtasks,
+    });
   }
 
   /**
@@ -267,37 +290,61 @@ export class TaskForm implements OnInit {
     }
   }
   /**
-   * Shows all errors if the form is invalid, otherwise saves the task.
+   * Shows all errors if the form is invalid, otherwise creates or updates the task.
    */
   onSubmit(event: Event) {
     event.preventDefault();
     submit(this.taskForm, async () => {
-      await this.createTask();
+      const task = this.task();
+      if (task) {
+        await this.updateTask(task);
+      } else {
+        await this.createTask();
+      }
     });
+  }
+
+  /**
+   * Converts the form values into the format of the database.
+   * @param status - Column of the task.
+   */
+  getTaskData(status: TaskStatus): NewTask {
+    const values = this.taskModel();
+    return {
+      title: values.title,
+      description: values.description,
+      due_date: values.due_date,
+      priority: values.priority,
+      category: values.category as TaskCategory,
+      status: status,
+      subtasks: values.subtasks,
+    };
   }
 
   /**
    * Saves the form values as a new task, shows a toast and tells the parent.
    */
   async createTask(): Promise<void> {
-    const values = this.taskModel();
-    const newTask: NewTask = {
-      title: values.title,
-      description: values.description,
-      due_date: values.due_date,
-      priority: values.priority,
-      category: values.category as TaskCategory,
-      status: this.status(),
-      subtasks: values.subtasks,
-    };
-
-    const result = await this.taskService.addTask(newTask, values.user_ids);
+    const newTask = this.getTaskData(this.status());
+    const result = await this.taskService.addTask(newTask, this.taskModel().user_ids);
     if (!result) {
       return;
     }
-
     this.resetForm();
     this.toastService.show('Task added to board');
+    this.saved.emit();
+  }
+
+  /**
+   * Saves the changed values of an existing task and tells the parent.
+   * @param task - The task that is edited.
+   */
+  async updateTask(task: Task): Promise<void> {
+    const changes = this.getTaskData(task.status);
+    const result = await this.taskService.updateTask(task.id, changes, this.taskModel().user_ids);
+    if (!result) {
+      return;
+    }
     this.saved.emit();
   }
 

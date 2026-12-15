@@ -254,7 +254,7 @@
         {{ isOverlay() ? 'Cancel' : 'Clear' }} <i class="fa-solid fa-xmark"></i>
       </button>
       <button type="submit" class="btn-submit">
-        Create Task <img src="/assets/icons/check.svg" alt="" />
+        {{ task() ? 'Ok' : 'Create Task' }} <img src="/assets/icons/check.svg" alt="" />
       </button>
     </div>
   </div>
