@@ -1,8 +1,11 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { TaskService } from '../../shared/services/task-service';
 import { ContactsService } from '../../shared/services/contactsService';
 import { Task, TaskStatus } from '../../shared/interfaces/task';
 import { TaskCard } from './task-card/task-card';
+import { AddTaskOverlay } from './add-task-overlay/add-task-overlay';
+import { ToastService } from '../../shared/services/toast-service';
 
 /**
  * Represents a single column configuration on the board.
@@ -16,14 +19,16 @@ interface BoardColumn {
  * Board page showing all tasks in their columns.
  */
 @Component({
-  imports: [TaskCard],
+  imports: [TaskCard, AddTaskOverlay, RouterLink],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
+  host: { '(window:resize)': 'closeOverlayOnMobile()' },
 })
 export class Board implements OnInit {
   taskService = inject(TaskService);
   contactsService = inject(ContactsService);
+  toastService = inject(ToastService);
 
   tasks = this.taskService.tasks;
 
@@ -48,6 +53,36 @@ export class Board implements OnInit {
    * @returns Array of matching tasks.
    */
   getTasksByStatus(status: TaskStatus): Task[] {
-    return this.tasks().filter((task) => task.status === status)
+    return this.tasks().filter((task) => task.status === status);
+  }
+
+  private router = inject(Router);
+
+  /** Whether the add-task overlay is open (desktop only). */
+  isAddTaskOpen = signal(false);
+
+  /** Column a new task is created in. */
+  newTaskStatus = signal<TaskStatus>('todo');
+
+  /**
+   * Opens the add-task overlay on desktop, navigates to the add-task page on mobile.
+   * @param status - Column the new task is created in.
+   */
+  openAddTask(status: TaskStatus = 'todo'): void {
+    this.newTaskStatus.set(status);
+    if (window.matchMedia('(min-width: 1024px)').matches) {
+      this.isAddTaskOpen.set(true);
+    } else {
+      this.router.navigate(['/add-task'], { queryParams: { status: status } });
+    }
+  }
+
+  /**
+   * Closes the add-task overlay when the window gets smaller than desktop.
+   */
+  closeOverlayOnMobile() {
+    if (!window.matchMedia('(min-width: 1024px)').matches) {
+      this.isAddTaskOpen.set(false);
+    }
   }
 }
