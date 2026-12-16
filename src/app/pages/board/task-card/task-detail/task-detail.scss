@@ -1,7 +1,7 @@
 :host {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 1000; /* above the mobile header (999), below the toasts (1100) */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -14,24 +14,106 @@
   background-color: rgba(0, 0, 0, 0.3);
 }
 
+/*
+ * Sizes follow the Figma design (desktop 1440px, mobile 396px).
+ * On low screens (max-height: 900px) only the spacing and the headline
+ * get smaller, so the overlay fits without scrolling. Font sizes stay the same.
+ */
+
 .overlay-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   width: 100%;
-  max-width: 1116px;
+  max-width: 525px;
   max-height: 100%;
   overflow-y: auto;
   background-color: var(--color-background);
   border-radius: 30px;
-  padding: 48px 64px;
+  padding: 48px 40px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
   animation: slide-in 300ms ease;
 
   &.closing {
     animation: slide-out 300ms ease forwards;
   }
+
+  @media (max-height: 900px) {
+    gap: 16px;
+    padding: 32px 40px;
+  }
+
+  @media (max-width: 600px) {
+    gap: 16px;
+    padding: 32px 20px;
+  }
+}
+
+/* ---------- Header ---------- */
+
+.overlay-header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (max-height: 900px), (max-width: 600px) {
+    gap: 16px;
+  }
+}
+
+.category-closebtn-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.category {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  padding: 4px 24px;
+  border-radius: 8px;
+  background-color: var(--color-category-us);
+  color: white;
+  font-size: 23px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.technical-task {
+    background-color: var(--color-category-tt);
+  }
+
+  @media (max-width: 600px) {
+    padding: 4px 16px;
+    font-size: var(--fs-normal);
+  }
+}
+
+/*
+ * Edit mode: the card itself doesn't scroll. The close button stays at the top,
+ * the form fills the rest and only its fields scroll (see task-form.scss).
+ */
+.overlay-card.editing {
+  overflow: hidden;
+
+  app-task-form {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+/* Edit mode: only the close button at the top right. */
+.edit-header {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .close-btn {
   display: flex;
+  flex-shrink: 0;
   justify-content: center;
   align-items: center;
   width: 40px;
@@ -49,11 +131,266 @@
   }
 }
 
-.overlay-header {
+.headline {
+  margin: 0;
+  font-size: var(--fs-headline-large);
+  font-weight: var(--inter-700);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+
+  @media (max-height: 900px) {
+    font-size: var(--fs-headline);
+  }
+
+  @media (max-width: 600px) {
+    font-size: var(--fs-xxlarge);
+  }
+}
+
+/* ---------- Body ---------- */
+
+.overlay-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (max-height: 900px), (max-width: 600px) {
+    gap: 16px;
+  }
+}
+
+/* Description, labels and values share the same font size. */
+.desc,
+.label,
+.info-row,
+.assigned-item {
+  font-size: var(--fs-large);
+
+  @media (max-width: 600px) {
+    font-size: var(--fs-normal);
+  }
+}
+
+.desc {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  color: #42526e;
+}
+
+/* Due date and priority: label on the left, value on the right. */
+.info-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: center;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 100px 1fr;
+  }
+}
+
+.priority {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: capitalize;
+
+  img {
+    width: 20px;
+    height: 16px;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Assigned To ---------- */
+
+.assigned-list,
+.subtask-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Shows at most 4 people, from the 5th on the list scrolls.
+   One row = avatar (42px) + padding top and bottom. */
+.assigned-list {
+  max-height: calc(4 * (42px + 16px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @media (max-height: 900px) {
+    max-height: calc(4 * (42px + 8px));
+  }
+}
+
+.assigned-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+
+  @media (max-height: 900px) {
+    padding: 4px 16px;
+  }
+}
+
+.contact-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background-color: var(--color-blank-profile);
+  color: white;
+  font-size: var(--fs-normal);
+
+}
+
+.assigned-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Subtasks ---------- */
+
+/* Shows at most 4 subtasks, from the 5th on the list scrolls.
+   One row = line height (20px) + padding top and bottom. */
+.subtask-list {
+  max-height: calc(4 * (20px + 12px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @media (max-height: 900px) {
+    max-height: calc(4 * (20px + 8px));
+  }
+}
+
+.subtask-item {
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  /* Only as wide as checkbox + text, so the hover ends right after the text. */
+  width: fit-content;
+  max-width: calc(100% - 8px);
+  margin-left: 8px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  font-family: inherit;
+  font-size: var(--fs-normal);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms ease-in-out;
+
+  &:hover {
+    background-color: var(--color-light-grey);
+  }
+
+  @media (max-height: 900px) {
+    padding: 4px 8px;
+  }
+}
+
+/*
+ * Slightly darker circle around the checkbox while the subtask is hovered.
+ * It sits on a wrapper, because border-radius on the svg itself would cut off its corners.
+ * box-shadow makes the circle bigger without moving the text.
+ */
+.checkbox-wrapper {
+  display: flex;
+  flex-shrink: 0;
+  border-radius: 50%;
+  transition: background-color 100ms ease-in-out, box-shadow 100ms ease-in-out;
+
+  .subtask-item:hover & {
+    background-color: var(--color-nav-inactive);
+    box-shadow: 0 0 0 6px var(--color-nav-inactive);
+  }
+}
+
+/* Checkbox like in Figma: empty square, or open square with a check mark. */
+.checkbox {
+  flex-shrink: 0;
+  width: 19px;
+  height: 18px;
+  color: var(--color-primary);
+
+  .box-checked {
+    display: none;
+  }
+
+  .done & .box-empty {
+    display: none;
+  }
+
+  .done & .box-checked {
+    display: inline;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.overlay-footer {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  margin-bottom: 24px;
+  gap: 8px;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--color-blank-profile);
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: var(--fs-normal);
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: color 100ms ease-in-out;
+
+  &:hover {
+    font-weight: var(--inter-700);
+  }
+}
+
+/*
+ * Invisible bold copy of the text (from data-text). It reserves the width
+ * of the bold text, so the buttons don't get wider and jump on hover.
+ */
+.action-text {
+  display: inline-flex;
+  flex-direction: column;
+
+  &::after {
+    content: attr(data-text);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: var(--inter-700);
+  }
 }
 
 @keyframes slide-in {
