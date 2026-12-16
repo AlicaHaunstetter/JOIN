@@ -1,0 +1,15 @@
+<div class="backdrop" (click)="close()"></div>
+
+<div
+  class="overlay-card"
+  role="dialog"
+  aria-modal="true"
+  [class.closing]="isClosing()"
+  (animationend)="onAnimationEnd($event)"
+>
+  <div class="overlay-header">
+    <button type="button" class="close-btn" aria-label="Close" (click)="close()">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+</div>

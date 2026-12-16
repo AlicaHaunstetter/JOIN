@@ -11,12 +11,13 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { BOARD_COLUMNS } from './board-columns';
+import { TaskDetail } from './task-card/task-detail/task-detail';
 
 /**
  * Board page showing all tasks in their columns.
  */
 @Component({
-  imports: [TaskCard, AddTaskOverlay, RouterLink, CdkDrag, CdkDropList, CdkDropListGroup],
+  imports: [TaskCard, AddTaskOverlay, RouterLink, CdkDrag, CdkDropList, CdkDropListGroup, TaskDetail],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
@@ -61,6 +62,8 @@ export class Board implements OnInit {
       .pipe(map((result) => result.matches)),
     { initialValue: false }
   );
+
+  selectedTask = signal<Task | null>(null);
 
   /**
    * Loads tasks and contacts from Supabase.
