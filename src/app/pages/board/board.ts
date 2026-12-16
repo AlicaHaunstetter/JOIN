@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TaskService } from '../../shared/services/task-service';
 import { ContactsService } from '../../shared/services/contactsService';
@@ -32,6 +32,27 @@ export class Board implements OnInit {
 
   tasks = this.taskService.tasks;
 
+  /** Text in the search field. */
+  searchTerm = signal('');
+
+  /** Tasks whose title or description contains the search term (all tasks if it is empty). */
+  filteredTasks = computed(() => {
+    const term = this.searchTerm().trim().toLowerCase();
+    if (term === '') {
+      return this.tasks();
+    }
+    return this.tasks().filter((task) => {
+      const title = task.title.toLowerCase();
+      const description = (task.description ?? '').toLowerCase();
+      return title.includes(term) || description.includes(term);
+    });
+  });
+
+  /** True if something was searched but no task matches. */
+  hasNoResults = computed(
+    () => this.searchTerm().trim() !== '' && this.filteredTasks().length === 0,
+  );
+
   columns: BoardColumn[] = [
     { title: 'To do', status: 'todo' },
     { title: 'In progress', status: 'in-progress' },
@@ -53,7 +74,7 @@ export class Board implements OnInit {
    * @returns Array of matching tasks.
    */
   getTasksByStatus(status: TaskStatus): Task[] {
-    return this.tasks().filter((task) => task.status === status);
+    return this.filteredTasks().filter((task) => task.status === status);
   }
 
   private router = inject(Router);
