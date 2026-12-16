@@ -57,8 +57,10 @@ body {
   background-color: var(--color-light-grey);
 }
 
-// No page scrolling while a contact modal is open
-body:has(app-contact-form.open) {
+// No page scrolling while a contact modal or a board overlay is open
+body:has(app-contact-form.open),
+body:has(app-task-detail),
+body:has(app-add-task-overlay) {
   overflow: hidden;
 }
 
