@@ -1,0 +1,92 @@
+import { Component, inject, input, output, signal } from '@angular/core';
+import { Task } from '../../../../shared/interfaces/task';
+import { Contact } from '../../../../shared/interfaces/contact';
+import { ContactsService } from '../../../../shared/services/contactsService';
+import { TaskService } from '../../../../shared/services/task-service';
+import { TaskForm } from '../../../../shared/task-form/task-form';
+import { DatePipe } from '@angular/common';
+
+/**
+ * Overlay showing all details of a task.
+ */
+@Component({
+  imports: [TaskForm, DatePipe],
+  selector: 'app-task-detail',
+  styleUrl: './task-detail.scss',
+  templateUrl: './task-detail.html',
+})
+export class TaskDetail {
+
+  contactService = inject(ContactsService);
+  taskService = inject(TaskService);
+  task =  input.required<Task>();
+
+  /** Emitted when the overlay has finished closing. */
+  closed = output<void>();
+
+  /** True while the slide-out animation runs. */
+  isClosing = signal(false);
+
+  isEditing = signal(false);
+
+  /** True when the task should be deleted once the slide-out has finished. */
+  isDeleting = signal(false);
+
+  /**
+   * Starts the slide-out animation.
+   */
+  close(): void {
+    this.isClosing.set(true);
+  }
+
+  /**
+   * Tells the board to remove the overlay once the slide-out has finished.
+   * If delete was clicked, the task is deleted afterwards.
+   * @param event - Animation event of the overlay card.
+   */
+  onAnimationEnd(event: AnimationEvent): void {
+    if (event.target !== event.currentTarget) {
+      return;
+    }
+    if (this.isClosing()) {
+      const id = this.task().id;
+      this.closed.emit();
+      if (this.isDeleting()) {
+        this.taskService.deleteTask(id);
+      }
+    }
+  }
+
+    /**
+     * Returns the initials shown in the avatar of an assigned user.
+     * @param user - Assigned user.
+     * @returns One or two uppercase letters.
+     */
+    getInitials(user: Contact): string {
+      return this.contactService.getInitials(user);
+    }
+
+      /**
+   * Returns the avatar color of an assigned user.
+   * @param user - Assigned user.
+   * @returns Hex color string.
+   */
+  getAvatarColor(user: Contact): string {
+    return this.contactService.getAvatarColor(user);
+  }
+
+  updateSubtaskStatus(index: number) {
+    const subtasks = this.task().subtasks.map((subtask, i) =>
+    i === index ? { ...subtask, done: !subtask.done } : subtask);
+    this.taskService.updateTask(this.task().id, {subtasks});
+  }
+
+  /**
+   * Marks the task for deletion and starts the slide-out animation.
+   * The task is deleted in onAnimationEnd, so the animation can finish first.
+   */
+  closeAndDelete(): void {
+    this.isDeleting.set(true);
+    this.close();
+  }
+}

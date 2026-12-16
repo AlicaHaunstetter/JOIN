@@ -44,7 +44,11 @@ const EMPTY_TASK: TaskFormValues = {
   selector: 'app-task-form',
   styleUrl: './task-form.scss',
   templateUrl: './task-form.html',
-  host: { '(document:click)': 'onDocumentClick($event)' },
+  host: {
+    '(document:click)': 'onDocumentClick($event)',
+    '[class.single-column]': 'singleColumn()',
+    '[class.edit-mode]': 'task() !== null',
+  },
 })
 export class TaskForm implements OnInit {
   contactsService = inject(ContactsService);
@@ -209,6 +213,9 @@ export class TaskForm implements OnInit {
   }
   /** Whether the form is shown in the board overlay (Cancel instead of Clear). */
   isOverlay = input(false);
+
+  /** Keeps the mobile layout (one column) on desktop too, e.g. in the narrow task detail overlay. */
+  singleColumn = input(false);
 
   /** Emitted when the cancel button is clicked (overlay only). */
   cancelled = output<void>();

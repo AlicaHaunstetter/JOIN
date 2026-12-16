@@ -425,20 +425,67 @@ textarea.text-input {
   gap: 8px;
 }
 
+// Two columns on desktop, unless the form is set to single-column (task detail overlay)
 @media (min-width: 1024px) {
+  :host(:not(.single-column)) {
+    .form-columns {
+      grid-template-columns: 1fr 1px 1fr;
+      column-gap: 48px;
+    }
+
+    .divider {
+      display: block;
+      background-color: var(--color-blank-profile);
+    }
+
+    .form-footer {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+  }
+}
+
+// Edit mode (a task is passed in): looks like the edit view in the design.
+// No Cancel button, no required stars and hint, light grey calendar icon, bold priority label.
+// Only the fields scroll, the Ok button always stays visible at the bottom.
+:host(.edit-mode) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  .task-form {
+    flex: 1;
+    min-height: 0;
+  }
+
+  // Small padding so shadows and focus borders at the edges are not cut off by the scrolling.
+  // More space on the right, so the scrollbar sits next to the fields and not on top of them.
   .form-columns {
-    grid-template-columns: 1fr 1px 1fr;
-    column-gap: 48px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: -4px -16px -4px -4px;
+    padding: 4px 16px 4px 4px;
   }
 
-  .divider {
-    display: block;
-    background-color: var(--color-blank-profile);
+  .btn-cancel,
+  .required,
+  .required-hint {
+    display: none;
   }
 
-  .form-footer {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-end;
+  label,
+  #priority-label {
+    color: var(--color-primary);
+  }
+
+  #priority-label {
+    font-weight: var(--inter-700);
+  }
+
+  .text-input[type='date']::-webkit-calendar-picker-indicator {
+    filter: brightness(0) invert(0.66);
   }
 }

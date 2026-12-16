@@ -78,7 +78,7 @@
         (cdkDropListDropped)="drop($event)"
       >
         @for (task of getTasksByStatus(col.status); track task.id) {
-          <app-task-card [task]="task" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="isMobile()"/>
+          <app-task-card (click)="selectedTaskId.set(task.id)" [task]="task" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="isMobile()"/>
         } @empty {
           @if (hoveredColumn() !== col.status) {
             <div class="empty-column">No tasks {{ col.title }}</div>
@@ -92,6 +92,9 @@
     </div>
     }
   </div>
+  @if (selectedTask(); as task) {
+    <app-task-detail [task]="task" (closed)="selectedTaskId.set(null)" />
+  }
   @if (isAddTaskOpen()) {
     <app-add-task-overlay [status]="newTaskStatus()" (closed)="isAddTaskOpen.set(false)" />
   }
