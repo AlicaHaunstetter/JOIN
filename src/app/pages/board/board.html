@@ -2,36 +2,18 @@
   <header class="board-header">
     <div class="board-title-row">
       <h1>Board</h1>
-      <button
-        type="button"
-        class="add-task-btn mobile-only"
-        aria-label="Add task"
-        routerLink="/add-task"
-      >
+      <button type="button" class="add-task-btn mobile-only" aria-label="Add task" routerLink="/add-task">
         <img src="assets/icons/plus-add-task-mobile.svg" alt="" />
       </button>
     </div>
 
     <div class="board-controls">
       <div class="search-box">
-        <input
-          #searchInput
-          type="text"
-          placeholder="Find Task"
-          aria-label="Find Task"
-          [value]="searchTerm()"
-          (input)="searchTerm.set(searchInput.value)"
-        />
+        <input #searchInput type="text" placeholder="Find Task" aria-label="Find Task" [value]="searchTerm()"
+          (input)="searchTerm.set(searchInput.value)" />
         <span class="search-divider"></span>
         <button type="button" class="search-btn" aria-label="Search tasks">
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="7" />
             <path d="M21 21l-4.3-4.3" />
           </svg>
@@ -44,59 +26,49 @@
       </button>
     </div>
   </header>
-  
+
   @if (hasNoResults()) {
-    <p class="no-results">No results found</p>
+  <p class="no-results">No results found</p>
   }
 
   <div cdkDropListGroup class="board-columns">
     @for (col of columns; track col.status) {
-      <div class="board-column">
-        <div class="column-header">
-          <h2>{{ col.title }}</h2>
-          @if (col.status !== 'done') {
-            <button
-              type="button"
-              class="column-add-btn"
-              aria-label="Add task to {{ col.title }}"
-              (click)="openAddTask(col.status)"
-            >
-              <img class="col-icon-mobile" src="assets/icons/plus-button-mobile.svg" alt="" />
-              <img class="col-icon-desktop" src="assets/icons/plus-button.svg" alt="" />
-            </button>
-          }
-        </div>
+    <div class="board-column">
+      <div class="column-header">
+        <h2>{{ col.title }}</h2>
+        @if (col.status !== 'done') {
+        <button type="button" class="column-add-btn" aria-label="Add task to {{ col.title }}"
+          (click)="openAddTask(col.status)">
+          <img class="col-icon-mobile" src="assets/icons/plus-button-mobile.svg" alt="" />
+          <img class="col-icon-desktop" src="assets/icons/plus-button.svg" alt="" />
+        </button>
+        }
+      </div>
 
-      <div
-        cdkDropList
-        [id]="col.status"
-        cdkDropListSortingDisabled
-        class="column-cards"
-        [class.is-hovered]="hoveredColumn() === col.status"
-        (cdkDropListEntered)="onEnter($event, col.status)"
-        (cdkDropListExited)="hoveredColumn.set(null)"
-        (cdkDropListDropped)="drop($event)"
-      >
+      <div cdkDropList [id]="col.status" cdkDropListSortingDisabled class="column-cards"
+        [class.is-hovered]="hoveredColumn() === col.status" (cdkDropListEntered)="onEnter($event, col.status)"
+        (cdkDropListExited)="hoveredColumn.set(null)" (cdkDropListDropped)="drop($event)">
         @for (task of getTasksByStatus(col.status); track task.id) {
-          <app-task-card (click)="selectedTask.set(task)" [task]="task" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="isMobile()"/>
-          @if (selectedTask(); as task) {
-            <app-task-detail [task]="task" (closed)="selectedTask.set(null)" />
-          }
+        <app-task-card (click)="selectedTaskId.set(task.id)" [task]="task" cdkDrag [cdkDragData]="task"
+          [cdkDragDisabled]="isMobile()" />
         } @empty {
-          @if (hoveredColumn() !== col.status) {
-            <div class="empty-column">No tasks {{ col.title }}</div>
-          }
+        @if (hoveredColumn() !== col.status) {
+        <div class="empty-column">No tasks {{ col.title }}</div>
+        }
         }
 
         @if (hoveredColumn() === col.status) {
-          <div class="drop-slot"></div>
+        <div class="drop-slot"></div>
         }
       </div>
     </div>
     }
   </div>
+  @if (selectedTask(); as task) {
+  <app-task-detail [task]="task" (closed)="selectedTaskId.set(null)" />
+  }
   @if (isAddTaskOpen()) {
-    <app-add-task-overlay [status]="newTaskStatus()" (closed)="isAddTaskOpen.set(false)" />
+  <app-add-task-overlay [status]="newTaskStatus()" (closed)="isAddTaskOpen.set(false)" />
   }
 
   <div class="board-toast" [class.show]="toastService.visible()">

@@ -63,8 +63,11 @@ export class Board implements OnInit {
     { initialValue: false }
   );
 
-  selectedTask = signal<Task | null>(null);
+  /** Id of the task shown in the detail overlay, null when closed. */
+  selectedTaskId = signal<number | null>(null);
 
+  /** Task shown in the detail overlay, always the current version from the tasks signal. */
+  selectedTask = computed(() => this.tasks().find(task => task.id === this.selectedTaskId()) ?? null);
   /**
    * Loads tasks and contacts from Supabase.
    */
