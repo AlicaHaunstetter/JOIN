@@ -6,20 +6,17 @@ import { Task, TaskStatus } from '../../shared/interfaces/task';
 import { TaskCard } from './task-card/task-card';
 import { AddTaskOverlay } from './add-task-overlay/add-task-overlay';
 import { ToastService } from '../../shared/services/toast-service';
-
-/**
- * Represents a single column configuration on the board.
- */
-interface BoardColumn {
-  title: string;
-  status: TaskStatus;
-}
+import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup, CdkDragEnter } from '@angular/cdk/drag-drop';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
+import { BOARD_COLUMNS } from './board-columns';
 
 /**
  * Board page showing all tasks in their columns.
  */
 @Component({
-  imports: [TaskCard, AddTaskOverlay, RouterLink],
+  imports: [TaskCard, AddTaskOverlay, RouterLink, CdkDrag, CdkDropList, CdkDropListGroup],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
@@ -30,6 +27,7 @@ export class Board implements OnInit {
   contactsService = inject(ContactsService);
   toastService = inject(ToastService);
 
+  /** All loaded tasks, shared with the task service. */
   tasks = this.taskService.tasks;
 
   /** Text in the search field. */
@@ -53,19 +51,23 @@ export class Board implements OnInit {
     () => this.searchTerm().trim() !== '' && this.filteredTasks().length === 0,
   );
 
-  columns: BoardColumn[] = [
-    { title: 'To do', status: 'todo' },
-    { title: 'In progress', status: 'in-progress' },
-    { title: 'Await feedback', status: 'await-feedback' },
-    { title: 'Done', status: 'done' },
-  ];
+  /** Columns of the board in display order. */
+  columns = BOARD_COLUMNS;
+
+  /** True on screens narrower than 1024px. */
+  isMobile = toSignal(
+    inject(BreakpointObserver)
+      .observe('(max-width: 1023px)')
+      .pipe(map((result) => result.matches)),
+    { initialValue: false }
+  );
 
   /**
    * Loads tasks and contacts from Supabase.
    */
-  ngOnInit(): void {
-    this.taskService.loadTasks();
+  async ngOnInit() {
     this.contactsService.loadContacts();
+    await this.taskService.loadTasks();
   }
 
   /**
@@ -105,5 +107,32 @@ export class Board implements OnInit {
     if (!window.matchMedia('(min-width: 1024px)').matches) {
       this.isAddTaskOpen.set(false);
     }
+  }
+
+  /** Column the dragged task is currently over, or null. */
+  hoveredColumn = signal<TaskStatus | null>(null);
+
+  /**
+   * Shows the drop slot when a dragged task enters a column other than its own.
+   * @param event - Drag event with the dragged task as data.
+   * @param status - Status of the column that was entered.
+   */
+  onEnter(event: CdkDragEnter<any, Task>, status: TaskStatus) {
+    if (event.item.data.status !== status) {
+      this.hoveredColumn.set(status);
+    }
+  }
+
+  /**
+   * Saves the new status when a task is dropped into another column.
+   * Drops inside the same column are ignored.
+   * @param event - Drop event with the dragged task as data and the target column status as container id.
+   */
+  async drop(event: CdkDragDrop<any, any, Task>) {
+    this.hoveredColumn.set(null);
+    if (event.previousContainer === event.container) return;
+
+    const newStatus = event.container.id as TaskStatus;
+    await this.taskService.updateStatus(event.item.data, newStatus);
   }
 }

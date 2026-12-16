@@ -14,11 +14,13 @@ export class TaskService {
 
   /**
    * Loads all tasks with their assigned users into the tasks signal.
+   * Tasks are sorted by their last move, so moved tasks appear at the end of their column.
    */
   async loadTasks() {
     const { data, error } = await this.supabase
       .from('tasks')
       .select(`*, users (*)`)
+      .order('moved_at', { ascending: true })
       .order('id', { ascending: true });
 
     if (error) console.error(error);
@@ -97,21 +99,34 @@ export class TaskService {
    */
   async removeUsers(taskId: number) {
     const { error } = await this.supabase
-    .from('task_assignees')
-    .delete()
-    .eq('task_id', taskId)
+      .from('task_assignees')
+      .delete()
+      .eq('task_id', taskId)
 
     if (error) console.error(error);
   }
 
   /**
-   * Moves a task to another column.
-   * @param id - Id of the task.
+   * Moves a task to the end of another column.
+   * The tasks signal is updated right away, then the new status is saved.
+   * If saving fails, all tasks are reloaded to undo the change.
+   * @param task - Task to move.
    * @param status - New column.
-   * @returns Array with the updated task (without users) or null on error.
    */
-  async updateStatus(id: number, status: TaskStatus) {
-    return this.updateTask(id, { status });
+  async updateStatus(task: Task, status: TaskStatus) {
+    const movedTask = { ...task, status, moved_at: new Date().toISOString() };
+
+    this.tasks.update((list) => [...list.filter((t) => t.id !== task.id), movedTask]);
+
+    const { error } = await this.supabase
+      .from('tasks')
+      .update({ status, moved_at: movedTask.moved_at })
+      .eq('id', task.id);
+
+    if (error) {
+      console.error(error);
+      await this.loadTasks();
+    }
   }
 
   /**

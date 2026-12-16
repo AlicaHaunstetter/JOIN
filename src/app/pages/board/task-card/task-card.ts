@@ -1,22 +1,29 @@
 import { Component, inject, input } from '@angular/core';
 import { ContactsService } from '../../../shared/services/contactsService';
-import { Task, TaskCategory } from '../../../shared/interfaces/task';
+import { Task, TaskCategory, TaskStatus } from '../../../shared/interfaces/task';
 import { Contact } from '../../../shared/interfaces/contact';
+import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { BOARD_COLUMNS } from '../board-columns';
+import { TaskService } from '../../../shared/services/task-service';
 
 /**
  * Card showing a single task on the board.
  */
 @Component({
-  imports: [],
+  imports: [CdkMenu, CdkMenuItem, CdkMenuTrigger],
   selector: 'app-task-card',
   styleUrl: './task-card.scss',
   templateUrl: './task-card.html',
 })
 export class TaskCard {
   contactService = inject(ContactsService);
+  taskService = inject(TaskService);
   
   /** Task shown on the card, passed in by the board. */
   task = input.required<Task>();
+
+  /** Columns of the board, used for the move menu. */
+  columns = BOARD_COLUMNS;
 
   /**
    * Counts the finished subtasks of the task.
@@ -66,5 +73,13 @@ export class TaskCard {
    */
   getAvatarColor(user: Contact): string {
     return this.contactService.getAvatarColor(user);
+  }
+
+  /**
+   * Moves the task of this card to another column.
+   * @param status - Status of the target column.
+   */
+  moveTo(status: TaskStatus) {
+    this.taskService.updateStatus(this.task(), status);
   }
 }

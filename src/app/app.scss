@@ -5,7 +5,7 @@
 @media (min-width: 1024px) {
   :host {
     display: grid;
-    grid-template-columns: 232px 1fr;
+    grid-template-columns: 232px minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     grid-template-areas:
       'nav header'

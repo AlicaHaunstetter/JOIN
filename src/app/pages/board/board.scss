@@ -183,7 +183,7 @@
 
   @media (min-width: 1024px) {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: stretch;
   }
 }
 
@@ -258,12 +258,15 @@
   flex-direction: row;
   gap: 16px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding-bottom: 8px;
 
   @media (min-width: 1024px) {
     flex-direction: column;
     overflow-x: visible;
     padding-bottom: 0;
+    flex: 1;
+    min-height: 260px;
   }
 }
 
@@ -278,6 +281,22 @@
   border: 1px dashed #a8a8a8;
   border-radius: 10px;
   font-size: 16px;
+}
+
+.drop-slot {
+  width: 250px;
+  min-height: 244px;
+  border: 2px dashed #a8a8a8;
+  border-radius: 24px;
+  flex-shrink: 0;
+
+  @media (min-width: 1024px) {
+    width: 100%;
+  }
+}
+
+.column-cards.is-hovered .cdk-drag-placeholder {
+  display: none;
 }
 
 .board-toast {

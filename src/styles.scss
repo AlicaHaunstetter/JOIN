@@ -8,6 +8,7 @@
 * {
   margin: 0;
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :root {
@@ -59,4 +60,9 @@ body {
 // No page scrolling while a contact modal is open
 body:has(app-contact-form.open) {
   overflow: hidden;
+}
+
+html,
+body {
+  overscroll-behavior: none;
 }
