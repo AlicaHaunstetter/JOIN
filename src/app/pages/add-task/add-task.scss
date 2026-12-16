@@ -1,0 +1,27 @@
+.add-task {
+  padding: 80px 16px 112px;
+}
+
+// Mobile: headline stays below the fixed header while the form scrolls
+h1 {
+  position: sticky;
+  top: 80px;
+  z-index: 1;
+  padding: 40px 0 24px;
+  background-color: var(--color-light-grey);
+  font-size: var(--fs-xxlarge);
+  font-weight: var(--inter-700);
+}
+
+@media (min-width: 1024px) {
+  .add-task {
+    padding: 64px 96px;
+  }
+
+  h1 {
+    position: static;
+    padding: 0;
+    margin-bottom: 24px;
+    font-size: var(--fs-headline-large);
+  }
+}
