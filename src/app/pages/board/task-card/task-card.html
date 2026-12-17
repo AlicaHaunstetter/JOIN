@@ -3,7 +3,8 @@
         <div class="category" [class.technical-task]="checkCategory(task().category)">{{ checkCategory(task().category)
             ?
             "Technical Task" : "User Story" }}</div>
-        <button type="button" class="card-menu-btn" aria-label="Task options" [cdkMenuTriggerFor]="taskMenu">
+        <button type="button" class="card-menu-btn" aria-label="Task options" [cdkMenuTriggerFor]="taskMenu"
+            (click)="$event.stopPropagation()">
         <svg width="4" height="16" viewBox="0 0 4 16" fill="currentColor" aria-hidden="true">
             <circle cx="2" cy="2" r="2" />
             <circle cx="2" cy="8" r="2" />
