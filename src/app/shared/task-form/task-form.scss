@@ -5,7 +5,7 @@
 .task-form {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 16px;
 }
 
 .form-columns {
@@ -59,6 +59,10 @@
   i,
   img {
     margin-left: 8px;
+  }
+
+  @media (max-width: 380px) {
+    font-size: var(--fs-normal);
   }
 }
 
@@ -425,7 +429,16 @@ textarea.text-input {
   gap: 8px;
 }
 
-// Two columns on desktop, unless the form is set to single-column (task detail overlay)
+@media (max-width: 1023px) {
+  :host(:not(.edit-mode)) .form-footer {
+    position: sticky;
+    bottom: 80px;
+    z-index: 1;
+    padding: 16px 0;
+    background-color: var(--color-light-grey);
+  }
+}
+
 @media (min-width: 1024px) {
   :host(:not(.single-column)) {
     .form-columns {
