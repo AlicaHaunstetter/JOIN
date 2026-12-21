@@ -355,6 +355,7 @@ export class TaskForm implements OnInit {
     if (!result) {
       return;
     }
+    this.toastService.show('Task updated');
     this.saved.emit();
   }
 

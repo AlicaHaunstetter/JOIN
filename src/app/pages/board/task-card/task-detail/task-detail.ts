@@ -5,6 +5,7 @@ import { ContactsService } from '../../../../shared/services/contactsService';
 import { TaskService } from '../../../../shared/services/task-service';
 import { TaskForm } from '../../../../shared/task-form/task-form';
 import { DatePipe } from '@angular/common';
+import { ToastService } from '../../../../shared/services/toast-service';
 
 /**
  * Overlay showing all details of a task.
@@ -16,12 +17,12 @@ import { DatePipe } from '@angular/common';
   templateUrl: './task-detail.html',
 })
 export class TaskDetail {
-
   contactService = inject(ContactsService);
   taskService = inject(TaskService);
+  toastService = inject(ToastService);
 
   /** Task shown in the overlay. */
-  task =  input.required<Task>();
+  task = input.required<Task>();
 
   /** Emitted when the overlay has finished closing. */
   closed = output<void>();
@@ -55,21 +56,21 @@ export class TaskDetail {
       const id = this.task().id;
       this.closed.emit();
       if (this.isDeleting()) {
-        this.taskService.deleteTask(id);
+        this.deleteTask(id);
       }
     }
   }
 
-    /**
-     * Returns the initials shown in the avatar of an assigned user.
-     * @param user - Assigned user.
-     * @returns One or two uppercase letters.
-     */
-    getInitials(user: Contact): string {
-      return this.contactService.getInitials(user);
-    }
+  /**
+   * Returns the initials shown in the avatar of an assigned user.
+   * @param user - Assigned user.
+   * @returns One or two uppercase letters.
+   */
+  getInitials(user: Contact): string {
+    return this.contactService.getInitials(user);
+  }
 
-      /**
+  /**
    * Returns the avatar color of an assigned user.
    * @param user - Assigned user.
    * @returns Hex color string.
@@ -84,8 +85,9 @@ export class TaskDetail {
    */
   updateSubtaskStatus(index: number) {
     const subtasks = this.task().subtasks.map((subtask, i) =>
-    i === index ? { ...subtask, done: !subtask.done } : subtask);
-    this.taskService.updateTask(this.task().id, {subtasks});
+      i === index ? { ...subtask, done: !subtask.done } : subtask,
+    );
+    this.taskService.updateTask(this.task().id, { subtasks });
   }
 
   /**
@@ -95,5 +97,15 @@ export class TaskDetail {
   closeAndDelete(): void {
     this.isDeleting.set(true);
     this.close();
+  }
+  /**
+   * Deletes the task and shows a toast if it worked.
+   * @param id - Id of the task to delete.
+   */
+  async deleteTask(id: number): Promise<void> {
+    const result = await this.taskService.deleteTask(id);
+    if (result && result.length > 0) {
+      this.toastService.show('Task deleted');
+    }
   }
 }
