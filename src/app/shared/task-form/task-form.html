@@ -161,27 +161,29 @@
             (input)="newSubtask.set(subtaskInput.value)"
             (keydown.enter)="onSubtaskEnter($event)"
           />
-          <div class="subtask-input-actions">
-            <button
-              type="button"
-              class="icon-btn"
-              aria-label="Clear subtask"
-              (mousedown)="$event.preventDefault()"
-              (click)="newSubtask.set('')"
-            >
-              <img src="/assets/icons/close.svg" alt="" />
-            </button>
-            <span class="icon-divider"></span>
-            <button
-              type="button"
-              class="icon-btn"
-              aria-label="Add subtask"
-              (mousedown)="$event.preventDefault()"
-              (click)="addSubtask()"
-            >
-              <img src="/assets/icons/check-blue.svg" alt="" />
-            </button>
-          </div>
+          @if (newSubtask().trim() !== '') {
+            <div class="subtask-input-actions">
+              <button
+                type="button"
+                class="icon-btn"
+                aria-label="Clear subtask"
+                (mousedown)="$event.preventDefault()"
+                (click)="newSubtask.set('')"
+              >
+                <img src="/assets/icons/close.svg" alt="" />
+              </button>
+              <span class="icon-divider"></span>
+              <button
+                type="button"
+                class="icon-btn"
+                aria-label="Add subtask"
+                (mousedown)="$event.preventDefault()"
+                (click)="addSubtask()"
+              >
+                <img src="/assets/icons/check-blue.svg" alt="" />
+              </button>
+            </div>
+          }
         </div>
 
         <ul class="subtask-list">

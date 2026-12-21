@@ -19,7 +19,10 @@ export class Contacts implements OnInit {
   contactService = inject(ContactsService);
   toastService = inject(ToastService);
 
+  /** All loaded contacts, shared with the contacts service. */
   contacts = this.contactService.contacts;
+
+  /** Starting letters of all contacts in alphabetical order. */
   letters = computed(() => this.getSectionLetters(this.contacts()));
   detailOpen = signal(false);
 
