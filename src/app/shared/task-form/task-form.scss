@@ -441,7 +441,14 @@ textarea.text-input {
 
 @media (min-width: 1024px) {
   :host(:not(.single-column)) {
+    .task-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+
     .form-columns {
+      grid-column: 1 / -1;
       grid-template-columns: 1fr 1px 1fr;
       column-gap: 48px;
     }
@@ -449,12 +456,6 @@ textarea.text-input {
     .divider {
       display: block;
       background-color: var(--color-blank-profile);
-    }
-
-    .form-footer {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-end;
     }
   }
 }
