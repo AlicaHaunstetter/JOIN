@@ -19,6 +19,8 @@ export class TaskDetail {
 
   contactService = inject(ContactsService);
   taskService = inject(TaskService);
+
+  /** Task shown in the overlay. */
   task =  input.required<Task>();
 
   /** Emitted when the overlay has finished closing. */
@@ -27,6 +29,7 @@ export class TaskDetail {
   /** True while the slide-out animation runs. */
   isClosing = signal(false);
 
+  /** Whether the edit form is shown instead of the details. */
   isEditing = signal(false);
 
   /** True when the task should be deleted once the slide-out has finished. */
@@ -75,6 +78,10 @@ export class TaskDetail {
     return this.contactService.getAvatarColor(user);
   }
 
+  /**
+   * Checks or unchecks a subtask and saves the change.
+   * @param index - Position of the subtask in the list.
+   */
   updateSubtaskStatus(index: number) {
     const subtasks = this.task().subtasks.map((subtask, i) =>
     i === index ? { ...subtask, done: !subtask.done } : subtask);
