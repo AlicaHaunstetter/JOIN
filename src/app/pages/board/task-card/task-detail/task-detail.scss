@@ -5,7 +5,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 16px;
+  /* Keeps the card between the mobile header and nav (80px each) + 16px distance. */
+  padding: 96px 16px;
+
+  /* Desktop: only the header (96px) is above the card. */
+  @media (min-width: 1024px) {
+    padding: 112px 16px 16px;
+  }
 }
 
 .backdrop {
@@ -16,8 +22,9 @@
 
 /*
  * Sizes follow the Figma design (desktop 1440px, mobile 396px).
- * On low screens (max-height: 900px) only the spacing and the headline
- * get smaller, so the overlay fits without scrolling. Font sizes stay the same.
+ * The overlay itself never scrolls. On lower screens (max-height: 1024px, 800px, 760px)
+ * spacing and headline get smaller step by step, on very low screens also texts and avatars.
+ * Only the lists (Assigned To, Subtasks) scroll, and a very long description.
  */
 
 .overlay-card {
@@ -28,7 +35,7 @@
   width: 100%;
   max-width: 525px;
   max-height: 100%;
-  overflow-y: auto;
+  overflow: hidden;
   background-color: var(--color-background);
   border-radius: 30px;
   padding: 48px 40px;
@@ -39,14 +46,24 @@
     animation: slide-out 300ms ease forwards;
   }
 
-  @media (max-height: 900px) {
+  @media (max-height: 1024px) {
     gap: 16px;
     padding: 32px 40px;
   }
 
+  @media (max-height: 800px) {
+    gap: 12px;
+    padding: 24px 40px;
+  }
+
   @media (max-width: 600px) {
-    gap: 16px;
-    padding: 32px 20px;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  @media (max-height: 760px) {
+    gap: 8px;
+    padding: 16px 20px;
   }
 }
 
@@ -54,11 +71,20 @@
 
 .overlay-header {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   gap: 24px;
 
-  @media (max-height: 900px), (max-width: 600px) {
+  @media (max-height: 1024px) {
     gap: 16px;
+  }
+
+  @media (max-height: 800px), (max-width: 600px) {
+    gap: 12px;
+  }
+
+  @media (max-height: 760px) {
+    gap: 8px;
   }
 }
 
@@ -97,8 +123,6 @@
  * the form fills the rest and only its fields scroll (see task-form.scss).
  */
 .overlay-card.editing {
-  overflow: hidden;
-
   app-task-form {
     flex: 1;
     min-height: 0;
@@ -138,12 +162,20 @@
   line-height: 1.2;
   overflow-wrap: anywhere;
 
-  @media (max-height: 900px) {
+  @media (max-height: 1024px) {
     font-size: var(--fs-headline);
   }
 
-  @media (max-width: 600px) {
+  @media (max-height: 800px) {
     font-size: var(--fs-xxlarge);
+  }
+
+  @media (max-width: 600px) {
+    font-size: 32px;
+  }
+
+  @media (max-height: 760px) {
+    font-size: 24px;
   }
 }
 
@@ -153,9 +185,18 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-height: 0;
 
-  @media (max-height: 900px), (max-width: 600px) {
+  @media (max-height: 1024px) {
     gap: 16px;
+  }
+
+  @media (max-height: 800px), (max-width: 600px) {
+    gap: 12px;
+  }
+
+  @media (max-height: 760px) {
+    gap: 8px;
   }
 }
 
@@ -169,20 +210,34 @@
   @media (max-width: 600px) {
     font-size: var(--fs-normal);
   }
+
+  @media (max-height: 760px) {
+    font-size: var(--fs-small);
+  }
 }
 
+/* Shows about 5 lines (3 on low screens), a longer description scrolls. */
 .desc {
+  flex-shrink: 0;
+  max-height: 6.1em;
   margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   overflow-wrap: anywhere;
+
+  @media (max-height: 800px) {
+    max-height: 3.7em;
+  }
 }
 
 .label {
-  color: #42526e;
+  color: var(--color-label);
 }
 
 /* Due date and priority: label on the left, value on the right. */
 .info-row {
   display: grid;
+  flex-shrink: 0;
   grid-template-columns: 120px 1fr;
   align-items: center;
 
@@ -203,10 +258,20 @@
   }
 }
 
+/* If there is not enough space, the sections shrink and their lists scroll earlier. */
 .section {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-height: 0;
+
+  .label {
+    flex-shrink: 0;
+  }
+
+  @media (max-height: 760px) {
+    gap: 4px;
+  }
 }
 
 /* ---------- Assigned To ---------- */
@@ -227,8 +292,12 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 
-  @media (max-height: 900px) {
+  @media (max-height: 1024px) {
     max-height: calc(4 * (42px + 8px));
+  }
+
+  @media (max-height: 760px) {
+    max-height: calc(4 * (32px + 4px));
   }
 }
 
@@ -238,8 +307,12 @@
   gap: 16px;
   padding: 8px 16px;
 
-  @media (max-height: 900px) {
+  @media (max-height: 1024px) {
     padding: 4px 16px;
+  }
+
+  @media (max-height: 760px) {
+    padding: 2px 16px;
   }
 }
 
@@ -256,6 +329,11 @@
   color: white;
   font-size: var(--fs-normal);
 
+  @media (max-height: 760px) {
+    width: 32px;
+    height: 32px;
+    font-size: var(--fs-xsmall);
+  }
 }
 
 .assigned-name {
@@ -272,8 +350,12 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 
-  @media (max-height: 900px) {
+  @media (max-height: 1024px) {
     max-height: calc(4 * (20px + 8px));
+  }
+
+  @media (max-height: 760px) {
+    max-height: calc(4 * (20px + 4px));
   }
 }
 
@@ -301,8 +383,13 @@
     background-color: var(--color-light-grey);
   }
 
-  @media (max-height: 900px) {
+  @media (max-height: 1024px) {
     padding: 4px 8px;
+  }
+
+  @media (max-height: 760px) {
+    padding: 2px 8px;
+    font-size: var(--fs-small);
   }
 }
 
@@ -347,6 +434,7 @@
 
 .overlay-footer {
   display: flex;
+  flex-shrink: 0;
   justify-content: flex-end;
   align-items: center;
   gap: 8px;
