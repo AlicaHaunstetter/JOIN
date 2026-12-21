@@ -451,6 +451,7 @@ textarea.text-input {
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: end;
+      row-gap: 120px;
     }
 
     .form-columns {
