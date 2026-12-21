@@ -459,9 +459,7 @@ textarea.text-input {
   }
 }
 
-// Edit mode (a task is passed in): looks like the edit view in the design.
-// No Cancel button, no required stars and hint, light grey calendar icon, bold priority label.
-// Only the fields scroll, the Ok button always stays visible at the bottom.
+// Edit mode (a task is passed in)
 :host(.edit-mode) {
   display: flex;
   flex-direction: column;
@@ -472,8 +470,6 @@ textarea.text-input {
     min-height: 0;
   }
 
-  // Small padding so shadows and focus borders at the edges are not cut off by the scrolling.
-  // More space on the right, so the scrollbar sits next to the fields and not on top of them.
   .form-columns {
     flex: 1;
     min-height: 0;
