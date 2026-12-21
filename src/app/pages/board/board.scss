@@ -215,7 +215,7 @@
 
     @media (min-width: 1024px) {
       font-size: 18px;
-      color: #42526e;
+      color: var(--color-label);
     }
 
     @media (min-width: 1280px) {
@@ -276,6 +276,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 4px 8px;
+  text-align: center;
   background-color: var(--color-nav-inactive);
   color: #a8a8a8;
   border: 1px dashed #a8a8a8;

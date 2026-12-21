@@ -3,6 +3,7 @@
 :host(.cdk-drag-placeholder) .task-wrapper {
     background-color: transparent;
     border: 2px dashed #a8a8a8;
+    box-shadow: none;
 
     > * {
         visibility: hidden;
@@ -18,7 +19,8 @@
     background-color: var(--color-background);
     cursor: pointer;
     padding: 16px;
-    border-radius: 15%;
+    border-radius: 24px;
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.04);
     width: 250px;
     height: auto;
 
@@ -76,11 +78,11 @@
 .task-menu {
     display: flex;
     flex-direction: column;
-    width: 120px;
-    padding: 4px;
-    background-color: #ffffff;
-    border: 1px solid #e0e0e0;
-    border-radius: 10px;
+    width: 140px;
+    padding: 8px;
+    background-color: var(--color-primary);
+    border-radius: 0 20px 20px 20px;
+    color: var(--color-background);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 
     .task-menu-title {
@@ -91,16 +93,18 @@
     button {
         background-color: transparent;
         border: none;
-        border-radius: 6px;
+        border-radius: 8px;
         padding: 4px 0 4px 12px;
         text-align: left;
+        font-family: inherit;
+        font-weight: var(--inter-300);
         font-size: var(--fs-small);
-        color: var(--color-light-grey2);
+        color: var(--color-background);
         cursor: pointer;
 
         &:hover,
         &:focus-visible {
-            background-color: #f0f0f0;
+            background-color: var(--color-nav-active-bg);
             outline: none;
         }
     }

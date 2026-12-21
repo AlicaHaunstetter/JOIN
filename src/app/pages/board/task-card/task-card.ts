@@ -3,6 +3,7 @@ import { ContactsService } from '../../../shared/services/contactsService';
 import { Task, TaskCategory, TaskStatus } from '../../../shared/interfaces/task';
 import { Contact } from '../../../shared/interfaces/contact';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { ConnectedPosition } from '@angular/cdk/overlay';
 import { BOARD_COLUMNS } from '../board-columns';
 import { TaskService } from '../../../shared/services/task-service';
 
@@ -24,6 +25,14 @@ export class TaskCard {
 
   /** Columns of the board, used for the move menu. */
   columns = BOARD_COLUMNS;
+
+  /** Opens the move menu on top of its button. The other positions are used if there is not enough space. */
+  menuPosition: ConnectedPosition[] = [
+    { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'top' },
+    { originX: 'end', originY: 'top', overlayX: 'end', overlayY: 'top' },
+    { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'bottom' },
+    { originX: 'end', originY: 'bottom', overlayX: 'end', overlayY: 'bottom' },
+  ];
 
   /**
    * Counts the finished subtasks of the task.
