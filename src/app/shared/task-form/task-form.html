@@ -256,7 +256,11 @@
       <button type="button" class="btn-cancel" (click)="onCancel()">
         {{ isOverlay() ? 'Cancel' : 'Clear' }} <i class="fa-solid fa-xmark"></i>
       </button>
-      <button type="submit" class="btn-submit">
+      <button
+        type="submit"
+        class="btn-submit"
+        [disabled]="taskForm().invalid() || taskForm().submitting()"
+      >
         {{ task() ? 'Ok' : 'Create Task' }} <img src="/assets/icons/check.svg" alt="" />
       </button>
     </div>

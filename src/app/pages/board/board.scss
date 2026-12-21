@@ -89,6 +89,10 @@
     background: transparent;
     font-size: 16px;
     outline: none;
+
+    &::placeholder {
+      color: var(--color-light-grey2);
+    }
   }
 }
 

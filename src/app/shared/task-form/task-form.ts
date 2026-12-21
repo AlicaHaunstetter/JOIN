@@ -23,7 +23,7 @@ import {
 } from '../interfaces/task';
 import { TaskService } from '../services/task-service';
 import { ToastService } from '../services/toast-service';
-import { taskSchema } from '../validators/task-schema';
+import { createTaskSchema } from '../validators/task-schema';
 
 /** Start values of an empty form. */
 const EMPTY_TASK: TaskFormValues = {
@@ -68,7 +68,10 @@ export class TaskForm implements OnInit {
   taskModel = signal<TaskFormValues>(EMPTY_TASK);
 
   /** Signal form with the validation rules for all fields. */
-  taskForm = form(this.taskModel, taskSchema);
+  taskForm = form(
+    this.taskModel,
+    createTaskSchema(() => this.task() !== null),
+  );
 
   /** Text that is currently typed into the subtask field. */
   newSubtask = signal('');
@@ -352,6 +355,7 @@ export class TaskForm implements OnInit {
     if (!result) {
       return;
     }
+    this.toastService.show('Task updated');
     this.saved.emit();
   }
 

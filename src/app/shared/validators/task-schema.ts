@@ -15,17 +15,22 @@ function getToday(): string {
 }
 
 /**
- * Validation rules for the add-task form.
+ * Validation rules for the task form.
+ * The past-date rule only applies when creating, so overdue tasks stay editable.
+ * @param isEditing Returns true while an existing task is being edited.
+ * @returns The schema for the task form.
  */
-export const taskSchema = schema<TaskFormValues>((schemaPath) => {
-  required(schemaPath.title, { message: 'This field is required' });
-  required(schemaPath.due_date, { message: 'This field is required' });
-  required(schemaPath.category, { message: 'This field is required' });
+export function createTaskSchema(isEditing: () => boolean) {
+  return schema<TaskFormValues>((schemaPath) => {
+    required(schemaPath.title, { message: 'This field is required' });
+    required(schemaPath.due_date, { message: 'This field is required' });
+    required(schemaPath.category, { message: 'This field is required' });
 
-  validate(schemaPath.due_date, ({ value }) => {
-    if (value() === '' || value() >= getToday()) {
-      return null;
-    }
-    return { kind: 'past-date', message: 'The due date cannot be in the past' };
+    validate(schemaPath.due_date, ({ value }) => {
+      if (isEditing() || value() === '' || value() >= getToday()) {
+        return null;
+      }
+      return { kind: 'past-date', message: 'The due date cannot be in the past' };
+    });
   });
-});
+}

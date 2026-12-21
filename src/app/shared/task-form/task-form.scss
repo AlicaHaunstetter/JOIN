@@ -75,15 +75,21 @@
     border-color 200ms ease-in-out,
     box-shadow 200ms ease-in-out;
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: var(--color-hover2);
     border-color: var(--color-hover2);
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     background-color: var(--color-pressed);
     border-color: var(--color-pressed);
+  }
+
+  &:disabled {
+    background-color: var(--color-blank-profile);
+    border-color: var(--color-blank-profile);
+    cursor: not-allowed;
   }
 }
 
@@ -441,7 +447,15 @@ textarea.text-input {
 
 @media (min-width: 1024px) {
   :host(:not(.single-column)) {
+    .task-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      row-gap: 120px;
+    }
+
     .form-columns {
+      grid-column: 1 / -1;
       grid-template-columns: 1fr 1px 1fr;
       column-gap: 48px;
     }
@@ -449,12 +463,6 @@ textarea.text-input {
     .divider {
       display: block;
       background-color: var(--color-blank-profile);
-    }
-
-    .form-footer {
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-end;
     }
   }
 }
