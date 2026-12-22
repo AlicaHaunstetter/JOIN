@@ -466,3 +466,17 @@
     transform: translateX(100vw);
   }
 }
+
+/* Phones in landscape: the whole body scrolls instead of squeezing the lists */
+@media (orientation: landscape) and (max-height: 500px) {
+  .overlay-body > * {
+    flex-shrink: 0;
+  }
+
+  .desc,
+  .assigned-list,
+  .subtask-list {
+    max-height: none;
+    overflow-y: visible;
+  }
+}

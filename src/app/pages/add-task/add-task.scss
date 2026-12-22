@@ -31,3 +31,9 @@ h1 {
     font-size: var(--fs-headline-large);
   }
 }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  h1 {
+    position: static;
+  }
+}
