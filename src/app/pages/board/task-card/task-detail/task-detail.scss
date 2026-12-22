@@ -502,11 +502,20 @@
     flex-shrink: 0;
   }
 
-  .desc,
+  .desc {
+    max-height: 3.7em;
+    overflow-y: auto;
+  }
+
   .assigned-list,
   .subtask-list {
     max-height: none;
     overflow-y: visible;
+  }
+
+  .desc,
+  .assigned-list,
+  .subtask-list {
     margin-bottom: 8px;
   }
 
