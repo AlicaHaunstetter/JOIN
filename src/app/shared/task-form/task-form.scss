@@ -529,7 +529,7 @@ textarea.text-input {
     display: none;
   }
 
-  label,
+  label:not(.dropdown-option),
   #priority-label {
     color: var(--color-primary);
   }
