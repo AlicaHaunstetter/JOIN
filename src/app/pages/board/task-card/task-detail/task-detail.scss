@@ -377,11 +377,13 @@
   display: flex;
   flex-shrink: 0;
   border-radius: 50%;
-  transition: background-color 100ms ease-in-out, box-shadow 100ms ease-in-out;
+  transition:
+    background-color 100ms ease-in-out,
+    box-shadow 100ms ease-in-out;
 
   .subtask-item:hover & {
-    background-color: var(--color-nav-inactive);
-    box-shadow: 0 0 0 6px var(--color-nav-inactive);
+    background-color: var(--color-checkbox-hover);
+    box-shadow: 0 0 0 6px var(--color-checkbox-hover);
   }
 }
 

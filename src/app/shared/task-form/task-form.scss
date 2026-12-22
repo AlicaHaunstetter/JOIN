@@ -385,6 +385,9 @@ textarea.text-input {
   border-radius: 10px;
   background-color: var(--color-background);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .dropdown-option {
@@ -407,9 +410,31 @@ textarea.text-input {
   }
 
   input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--color-primary);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  &.selected {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+
+    &:hover {
+      background-color: var(--color-hover1);
+    }
+  }
+}
+
+.checkbox-wrapper {
+  display: flex;
+  flex-shrink: 0;
+}
+.checkbox {
+  color: var(--color-primary);
+
+  .dropdown-option.selected & {
+    color: var(--color-background);
   }
 }
 
