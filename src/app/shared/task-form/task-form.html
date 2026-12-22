@@ -105,7 +105,7 @@
 
         @if (selectedContacts().length > 0) {
           <div class="selected-contacts">
-            @for (contact of selectedContacts(); track contact.id) {
+            @for (contact of selectedContacts().slice(0, 3); track contact.id) {
               <span
                 class="avatar"
                 role="img"
@@ -114,6 +114,9 @@
                 [style.background-color]="contactsService.getAvatarColor(contact)"
                 >{{ contactsService.getInitials(contact) }}</span
               >
+            }
+            @if (selectedContacts().length > 3) {
+              <span class="more-contacts">+ {{ selectedContacts().length - 3 }}</span>
             }
           </div>
         }
