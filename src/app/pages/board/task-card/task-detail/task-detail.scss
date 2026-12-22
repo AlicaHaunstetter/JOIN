@@ -6,11 +6,7 @@
   justify-content: center;
   align-items: center;
   /* Space for the mobile header and nav (80px each) */
-  padding: 96px 16px;
-
-  @media (min-width: 1024px) {
-    padding: 112px 16px 16px;
-  }
+  padding: 16px;
 }
 
 .backdrop {
@@ -148,6 +144,9 @@
   font-weight: var(--inter-700);
   line-height: 1.2;
   overflow-wrap: anywhere;
+  flex-shrink: 0;
+  max-height: calc(3 * 1.2em);
+  overflow-y: auto;
 
   @media (max-height: 1024px) {
     font-size: var(--fs-headline);
@@ -163,6 +162,7 @@
 
   @media (max-height: 760px) {
     font-size: 24px;
+    max-height: calc(2 * 1.2em);
   }
 }
 
@@ -173,6 +173,7 @@
   flex-direction: column;
   gap: 24px;
   min-height: 0;
+  overflow-y: auto;
 
   @media (max-height: 1024px) {
     gap: 16px;
