@@ -239,3 +239,29 @@
   opacity: 1;
   pointer-events: auto;
 }
+
+// Phones in landscape: more compact
+@media (orientation: landscape) and (max-height: 500px) {
+  :host {
+    padding-top: 16px;
+  }
+
+  .back-button {
+    top: 12px;
+  }
+
+  .detail-head {
+    margin-bottom: 12px;
+  }
+
+  .detail-avatar {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    font-size: var(--fs-large);
+  }
+
+  .detail-subtitle {
+    margin-bottom: 12px;
+  }
+}

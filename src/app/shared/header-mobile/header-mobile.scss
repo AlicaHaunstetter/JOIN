@@ -73,5 +73,6 @@ header {
 @media (orientation: landscape) and (max-height: 500px) {
   header {
     position: absolute;
+    z-index: 5; // below the contact panel (10), so the panel can cover the header area
   }
 }
