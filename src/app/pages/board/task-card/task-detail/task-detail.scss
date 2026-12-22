@@ -467,9 +467,38 @@
   }
 }
 
-/* Phones in landscape: the whole body scrolls instead of squeezing the lists */
+/* Phones in landscape: compact layout, the whole body scrolls instead of squeezing the lists */
 @media (orientation: landscape) and (max-height: 500px) {
-  .overlay-body > * {
+  :host {
+    padding: 8px 16px;
+  }
+
+  .overlay-card {
+    gap: 8px;
+    padding: 12px 20px;
+  }
+
+  .overlay-header {
+    gap: 4px;
+  }
+
+  .category {
+    padding: 2px 16px;
+    font-size: var(--fs-normal);
+  }
+
+  .headline {
+    font-size: var(--fs-xxlarge);
+    max-height: calc(2 * 1.2em);
+  }
+
+  .overlay-body {
+    gap: 4px;
+  }
+
+  .overlay-body > *,
+  .assigned-list,
+  .subtask-list {
     flex-shrink: 0;
   }
 
@@ -478,5 +507,16 @@
   .subtask-list {
     max-height: none;
     overflow-y: visible;
+    margin-bottom: 8px;
+  }
+
+  .contact-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: var(--fs-xsmall);
+  }
+
+  .assigned-item {
+    padding: 2px 16px;
   }
 }
