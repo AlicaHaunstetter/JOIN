@@ -554,4 +554,18 @@ textarea.text-input {
     padding: 12px 12px;
     font-size: var(--fs-normal);
   }
+
+  .dropdown-list {
+    z-index: 2; // above the sticky footer (1)
+    max-height: 160px;
+  }
+
+  .dropdown-option {
+    padding: 4px 8px;
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+    }
+  }
 }
