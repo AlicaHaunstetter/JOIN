@@ -29,7 +29,13 @@
 
       <div class="form-field">
         <label for="task-due-date">Due date<span class="required">*</span></label>
-        <input id="task-due-date" class="text-input" type="date" [formField]="taskForm.due_date" />
+        <input
+          id="task-due-date"
+          class="text-input"
+          type="date"
+          [formField]="taskForm.due_date"
+          [attr.min]="task() ? null : today"
+        />
         <p class="form-error">
           @if (taskForm.due_date().touched() && taskForm.due_date().invalid()) {
             {{ taskForm.due_date().errors()[0].message }}
@@ -236,7 +242,7 @@
                     type="button"
                     class="icon-btn"
                     aria-label="Delete subtask"
-                    (click)="deleteSubtask($index)"
+                    (click)="deleteSubtask($index); $event.stopPropagation()"
                   >
                     <img src="/assets/icons/delete.svg" alt="" />
                   </button>
