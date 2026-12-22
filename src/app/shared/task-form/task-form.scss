@@ -542,3 +542,16 @@ textarea.text-input {
     filter: brightness(0) invert(0.66);
   }
 }
+
+// Phones in landscape: slim sticky footer, so the form fields stay visible
+@media (orientation: landscape) and (max-height: 500px) {
+  :host(:not(.edit-mode)) .form-footer {
+    padding: 8px 0;
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    padding: 12px 12px;
+    font-size: var(--fs-normal);
+  }
+}
