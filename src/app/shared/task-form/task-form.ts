@@ -23,7 +23,7 @@ import {
 } from '../interfaces/task';
 import { TaskService } from '../services/task-service';
 import { ToastService } from '../services/toast-service';
-import { createTaskSchema } from '../validators/task-schema';
+import { createTaskSchema, getToday } from '../validators/task-schema';
 
 /** Start values of an empty form. */
 const EMPTY_TASK: TaskFormValues = {
@@ -72,6 +72,9 @@ export class TaskForm implements OnInit {
     this.taskModel,
     createTaskSchema(() => this.task() !== null),
   );
+
+  /** Today as "yyyy-mm-dd", used to grey out past days in the date picker. */
+  today = getToday();
 
   /** Text that is currently typed into the subtask field. */
   newSubtask = signal('');

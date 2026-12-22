@@ -6,11 +6,7 @@
   justify-content: center;
   align-items: center;
   /* Space for the mobile header and nav (80px each) */
-  padding: 96px 16px;
-
-  @media (min-width: 1024px) {
-    padding: 112px 16px 16px;
-  }
+  padding: 16px;
 }
 
 .backdrop {
@@ -148,6 +144,9 @@
   font-weight: var(--inter-700);
   line-height: 1.2;
   overflow-wrap: anywhere;
+  flex-shrink: 0;
+  max-height: calc(3 * 1.2em);
+  overflow-y: auto;
 
   @media (max-height: 1024px) {
     font-size: var(--fs-headline);
@@ -163,6 +162,7 @@
 
   @media (max-height: 760px) {
     font-size: 24px;
+    max-height: calc(2 * 1.2em);
   }
 }
 
@@ -173,6 +173,7 @@
   flex-direction: column;
   gap: 24px;
   min-height: 0;
+  overflow-y: auto;
 
   @media (max-height: 1024px) {
     gap: 16px;
@@ -377,11 +378,13 @@
   display: flex;
   flex-shrink: 0;
   border-radius: 50%;
-  transition: background-color 100ms ease-in-out, box-shadow 100ms ease-in-out;
+  transition:
+    background-color 100ms ease-in-out,
+    box-shadow 100ms ease-in-out;
 
   .subtask-item:hover & {
-    background-color: var(--color-nav-inactive);
-    box-shadow: 0 0 0 6px var(--color-nav-inactive);
+    background-color: var(--color-checkbox-hover);
+    box-shadow: 0 0 0 6px var(--color-checkbox-hover);
   }
 }
 
@@ -461,5 +464,68 @@
 @keyframes slide-out {
   to {
     transform: translateX(100vw);
+  }
+}
+
+/* Phones in landscape: compact layout, the whole body scrolls instead of squeezing the lists */
+@media (orientation: landscape) and (max-height: 500px) {
+  :host {
+    padding: 8px 16px;
+  }
+
+  .overlay-card {
+    gap: 8px;
+    padding: 12px 20px;
+  }
+
+  .overlay-header {
+    gap: 4px;
+  }
+
+  .category {
+    padding: 2px 16px;
+    font-size: var(--fs-normal);
+  }
+
+  .headline {
+    font-size: var(--fs-xxlarge);
+    max-height: calc(2 * 1.2em);
+  }
+
+  .overlay-body {
+    gap: 4px;
+  }
+
+  .overlay-body > *,
+  .assigned-list,
+  .subtask-list {
+    flex-shrink: 0;
+  }
+
+  .desc {
+    max-height: 3.7em;
+    overflow-y: auto;
+  }
+
+  .assigned-list,
+  .subtask-list {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .desc,
+  .assigned-list,
+  .subtask-list {
+    margin-bottom: 8px;
+  }
+
+  .contact-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: var(--fs-xsmall);
+  }
+
+  .assigned-item {
+    padding: 2px 16px;
   }
 }

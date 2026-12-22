@@ -236,6 +236,7 @@ textarea.text-input {
   min-height: 36px;
   padding: 2px 8px 2px 16px;
   border-radius: 10px;
+  cursor: pointer;
 
   &:hover {
     background-color: #eeeeee;
@@ -270,6 +271,7 @@ textarea.text-input {
   border-bottom: 1px solid var(--color-primary-light-blue);
   border-radius: 0;
   background-color: var(--color-background);
+  cursor: default;
 
   .subtask-actions {
     visibility: visible;
@@ -383,6 +385,9 @@ textarea.text-input {
   border-radius: 10px;
   background-color: var(--color-background);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .dropdown-option {
@@ -405,9 +410,31 @@ textarea.text-input {
   }
 
   input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--color-primary);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  &.selected {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+
+    &:hover {
+      background-color: var(--color-hover1);
+    }
+  }
+}
+
+.checkbox-wrapper {
+  display: flex;
+  flex-shrink: 0;
+}
+.checkbox {
+  color: var(--color-primary);
+
+  .dropdown-option.selected & {
+    color: var(--color-background);
   }
 }
 
@@ -427,12 +454,21 @@ textarea.text-input {
   border-radius: 50%;
   color: var(--color-background);
   font-size: var(--fs-small);
+  border: 2px solid var(--color-background);
 }
 
 .selected-contacts {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+
+  .avatar + .avatar {
+    margin-left: -10px;
+  }
+}
+
+.more-contacts {
+  margin-left: 8px;
+  color: var(--color-light-grey2);
 }
 
 @media (max-width: 1023px) {
@@ -493,7 +529,7 @@ textarea.text-input {
     display: none;
   }
 
-  label,
+  label:not(.dropdown-option),
   #priority-label {
     color: var(--color-primary);
   }
@@ -504,5 +540,32 @@ textarea.text-input {
 
   .text-input[type='date']::-webkit-calendar-picker-indicator {
     filter: brightness(0) invert(0.66);
+  }
+}
+
+// Phones in landscape: slim sticky footer, so the form fields stay visible
+@media (orientation: landscape) and (max-height: 500px) {
+  :host(:not(.edit-mode)) .form-footer {
+    padding: 8px 0;
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    padding: 12px 12px;
+    font-size: var(--fs-normal);
+  }
+
+  .dropdown-list {
+    z-index: 2; // above the sticky footer (1)
+    max-height: 160px;
+  }
+
+  .dropdown-option {
+    padding: 4px 8px;
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+    }
   }
 }
