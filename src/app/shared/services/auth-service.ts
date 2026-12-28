@@ -69,4 +69,14 @@ export class AuthService {
     async logOut() {
         await this.supabase.auth.signOut();
     }
+
+    /**
+     * Gets the current user directly from Supabase.
+     * Waits for Supabase, so it is also correct right after a page reload,
+     * when the user signal may still be null for a moment.
+     * @returns The Supabase response with the user, or null if nobody is logged in.
+     */
+    async getUser() {
+        return this.supabase.auth.getUser();
+    }
 }
