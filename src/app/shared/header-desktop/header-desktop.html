@@ -1,24 +1,27 @@
 <header>
-    <div class="header-wrapper">
+  <div class="header-wrapper">
+    <div>
+      <p>Kanban Project Management Tool</p>
+    </div>
+    @if (isLoggedIn()) {
+      <div class="help-user-wrapper">
         <div>
-            <p>Kanban Project Management Tool</p>
+          <a href="#">
+            <i class="fa-regular fa-circle-question"></i>
+          </a>
         </div>
-        <div class="help-user-wrapper">
-            <div>
-                <a href="#">
-                    <i class="fa-regular fa-circle-question"></i>
-                </a>
-            </div>
-            <div (click)="toggleMenu()" class="user-nav">
-                <p>
-                    SM
-                </p>
-            </div>
+        <div (click)="toggleMenu()" class="user-nav">
+          <p>{{ initials() }}</p>
         </div>
-    </div>
+      </div>
+    }
+  </div>
+
+  @if (isLoggedIn()) {
     <div class="menu" [class.open]="toggle">
-        <a href="#">Legal Notice</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Log out</a>
+      <a href="#">Legal Notice</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Log out</a>
     </div>
+  }
 </header>
