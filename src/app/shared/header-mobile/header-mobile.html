@@ -9,10 +9,10 @@
   </div>
   @if (isLoggedIn()) {
     <div class="menu" [class.open]="toggle">
-      <a href="#">Help</a>
-      <a href="#">Legal Notice</a>
-      <a href="#">Privacy Policy</a>
-      <a href="#">Log out</a>
+      <a routerLink="/help" (click)="closeMenu()">Help</a>
+      <a routerLink="/legal-notice" (click)="closeMenu()">Legal Notice</a>
+      <a routerLink="/privacy-policy" (click)="closeMenu()">Privacy Policy</a>
+      <a href="#" (click)="$event.preventDefault(); logOut()">Log out</a>
     </div>
   }
 </header>

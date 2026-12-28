@@ -1,8 +1,9 @@
 import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { getInitials } from '../utils/initials';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-header-desktop',
   styleUrl: './header-desktop.scss',
   templateUrl: './header-desktop.html',
@@ -33,6 +34,22 @@ export class HeaderDesktop {
    */
   toggleMenu() {
     this.toggle = !this.toggle;
+  }
+
+  /**
+   * Closes the user menu.
+   */
+  closeMenu() {
+    this.toggle = false;
+  }
+
+  /**
+   * Logs the user out and closes the menu.
+   */
+  logOut() {
+    // TODO(AUTH): Platzhalter. Nach Michelles Merge hier authService.logOut() aufrufen
+    // (und danach zum Login weiterleiten, falls das nicht der AuthService macht).
+    this.closeMenu();
   }
 
   /**
