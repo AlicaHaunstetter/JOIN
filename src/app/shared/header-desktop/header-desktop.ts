@@ -1,9 +1,9 @@
 import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { getInitials } from '../utils/initials';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   selector: 'app-header-desktop',
   styleUrl: './header-desktop.scss',
   templateUrl: './header-desktop.html',

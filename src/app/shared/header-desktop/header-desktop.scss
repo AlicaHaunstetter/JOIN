@@ -86,6 +86,10 @@ p {
   visibility: visible;
 }
 
+.hide {
+  display: none;
+}
+
 @media screen and (max-width: 1023px) {
   :host {
     display: none;
