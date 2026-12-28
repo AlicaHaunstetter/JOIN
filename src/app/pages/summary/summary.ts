@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TaskService } from '../../shared/services/task-service';
@@ -22,6 +22,21 @@ export class Summary implements OnInit {
   awaitFeedback = computed(() => this.countByStatus('await-feedback'));
   done = computed(() => this.countByStatus('done'));
   total = computed(() => this.tasks().length);
+  // TODO(AUTH): Platzhalter. Nach dem Merge von Michelles Auth ersetzen durch:
+  // authService = inject(AuthService);
+  // userName = computed(() => this.authService.user()?.user_metadata['name'] ?? null);
+  // (Zugriff auf Name/Gast vorher mit Michelle abgleichen)
+  /** Name of the logged-in user. null = guest. */
+  userName = signal<string | null>(null);
+
+  // TODO(AUTH): Platzhalter. Nach Michelles Merge kommt das Flag vom Login
+  // (z. B. authService.justLoggedIn). Nach dem Anzeigen muss es zurückgesetzt werden,
+  // damit die Begrüßung nicht bei jedem Klick auf Summary erscheint.
+  /** True right after login: shows the full-screen greeting on mobile. */
+  showMobileGreeting = signal(false);
+
+  /** Greeting by time of day. */
+  greeting = this.getGreeting();
 
   /** Number of tasks with priority urgent. */
   urgent = computed(() => this.tasks().filter((t) => t.priority === 'urgent').length);
@@ -37,6 +52,9 @@ export class Summary implements OnInit {
 
   /** Loads the tasks if the board has not loaded them yet. */
   async ngOnInit() {
+    if (this.showMobileGreeting()) {
+      setTimeout(() => this.showMobileGreeting.set(false), 2000);
+    }
     if (this.tasks().length === 0) {
       await this.taskService.loadTasks();
     }
@@ -49,5 +67,16 @@ export class Summary implements OnInit {
    */
   countByStatus(status: TaskStatus) {
     return this.tasks().filter((t) => t.status === status).length;
+  }
+
+  /**
+   * Returns the greeting for the current time of day.
+   * @returns Good morning, Good afternoon or Good evening.
+   */
+  getGreeting() {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Good morning';
+    if (hour < 18) return 'Good afternoon';
+    return 'Good evening';
   }
 }

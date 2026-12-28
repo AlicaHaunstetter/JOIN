@@ -4,48 +4,68 @@
     <p>Key Metrics at a Glance</p>
   </div>
 
-  <div class="summary-cards">
-    <a class="card card-half" routerLink="/board">
-      <img class="icon icon-default" src="assets/icons/summary-pencil.svg" alt="" />
-      <img class="icon icon-hover" src="assets/icons/summary-pencil-hover.svg" alt="" />
-      <span class="number">{{ todo() }}</span>
-      <span class="label">To-do</span>
-    </a>
+  <div class="summary-body">
+    <div class="summary-cards">
+      <a class="card card-half" routerLink="/board">
+        <img class="icon icon-default" src="assets/icons/summary-pencil.svg" alt="" />
+        <img class="icon icon-hover" src="assets/icons/summary-pencil-hover.svg" alt="" />
+        <span class="number">{{ todo() }}</span>
+        <span class="label">To-do</span>
+      </a>
 
-    <a class="card card-half" routerLink="/board">
-      <img class="icon icon-default" src="assets/icons/summary-check.svg" alt="" />
-      <img class="icon icon-hover" src="assets/icons/summary-check-hover.svg" alt="" />
-      <span class="number">{{ done() }}</span>
-      <span class="label">Done</span>
-    </a>
+      <a class="card card-half" routerLink="/board">
+        <img class="icon icon-default" src="assets/icons/summary-check.svg" alt="" />
+        <img class="icon icon-hover" src="assets/icons/summary-check-hover.svg" alt="" />
+        <span class="number">{{ done() }}</span>
+        <span class="label">Done</span>
+      </a>
 
-    <a class="card card-wide" routerLink="/board">
-      <img class="icon" src="assets/icons/summary-urgent.svg" alt="" />
-      <span class="number">{{ urgent() }}</span>
-      <span class="label">Urgent</span>
-      <div class="deadline">
-        @if (upcomingDeadline()) {
-          <strong>{{ upcomingDeadline() | date: 'MMMM d, y' }}</strong>
-        } @else {
-          <strong>No upcoming deadline</strong>
-        }
-        <span class="label">Upcoming Deadline</span>
-      </div>
-    </a>
+      <a class="card card-wide" routerLink="/board">
+        <img class="icon" src="assets/icons/summary-urgent.svg" alt="" />
+        <span class="number">{{ urgent() }}</span>
+        <span class="label">Urgent</span>
+        <div class="deadline">
+          @if (upcomingDeadline()) {
+            <strong>{{ upcomingDeadline() | date: 'MMMM d, y' }}</strong>
+          } @else {
+            <strong>No upcoming deadline</strong>
+          }
+          <span class="label">Upcoming Deadline</span>
+        </div>
+      </a>
 
-    <a class="card card-third" routerLink="/board">
-      <span class="number">{{ total() }}</span>
-      <span class="label">Tasks in Board</span>
-    </a>
+      <a class="card card-third" routerLink="/board">
+        <span class="number">{{ total() }}</span>
+        <span class="label">Tasks in Board</span>
+      </a>
 
-    <a class="card card-third" routerLink="/board">
-      <span class="number">{{ inProgress() }}</span>
-      <span class="label">Tasks In Progress</span>
-    </a>
+      <a class="card card-third" routerLink="/board">
+        <span class="number">{{ inProgress() }}</span>
+        <span class="label">Tasks In Progress</span>
+      </a>
 
-    <a class="card card-third" routerLink="/board">
-      <span class="number">{{ awaitFeedback() }}</span>
-      <span class="label">Awaiting Feedback</span>
-    </a>
+      <a class="card card-third" routerLink="/board">
+        <span class="number">{{ awaitFeedback() }}</span>
+        <span class="label">Awaiting Feedback</span>
+      </a>
+    </div>
+    <div class="greeting">
+      @if (userName()) {
+        <p>{{ greeting }},</p>
+        <p class="greeting-name">{{ userName() }}</p>
+      } @else {
+        <p>{{ greeting }}!</p>
+      }
+    </div>
   </div>
+  @if (showMobileGreeting()) {
+    <div class="greeting-mobile">
+      @if (userName()) {
+        <p>{{ greeting }},</p>
+        <p class="greeting-name">{{ userName() }}</p>
+      } @else {
+        <p>{{ greeting }}!</p>
+      }
+    </div>
+  }
 </section>
