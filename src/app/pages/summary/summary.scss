@@ -1,7 +1,7 @@
 .summary {
   box-sizing: border-box;
   max-width: 1440px;
-  padding: 80px 16px;
+  padding: 110px 16px 80px;
 }
 
 .summary-header {
@@ -75,6 +75,9 @@
   justify-items: center;
   align-content: center;
   row-gap: 4px;
+  min-height: 0;
+  padding: 8px;
+  aspect-ratio: 1;
   text-align: center;
 }
 
@@ -127,13 +130,13 @@
 }
 
 .number {
-  font-size: var(--fs-xxlarge);
+  font-size: var(--fs-xlarge);
   font-weight: var(--inter-700);
   line-height: 1;
 }
 
 .label {
-  font-size: var(--fs-small);
+  font-size: var(--fs-xsmall);
 }
 
 .deadline {
@@ -146,7 +149,7 @@
   border-left: 1px solid var(--color-blank-profile);
 
   strong {
-    font-size: var(--fs-small);
+    font-size: var(--fs-xsmall);
   }
 }
 
