@@ -1,4 +1,4 @@
-import { inject, Service, signal } from '@angular/core';
+import { computed, inject, Service, signal } from '@angular/core';
 import { SupabaseService } from './supabase-service';
 import { User } from '@supabase/supabase-js';
 
@@ -12,6 +12,17 @@ export class AuthService {
 
     /** The logged-in user, or null if nobody is logged in. */
     user = signal<User | null>(null);
+
+    /**
+     * Name of the logged-in user: "Guest" for guests,
+     * otherwise the name from the sign-up. Empty if nobody is logged in.
+     */
+    userName = computed(() => {
+        const user = this.user();
+        if (!user) return '';
+        if (user.is_anonymous) return 'Guest';
+        return user.user_metadata['name'] ?? '';
+    });
 
     /**
      * Listens to auth changes (login, logout, page reload, token refresh)
