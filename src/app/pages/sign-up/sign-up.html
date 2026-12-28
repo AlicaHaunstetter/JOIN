@@ -1,1 +1,103 @@
-<p>sign-up works!</p>
+<header>
+    <img src="assets/icons/logo-dark.svg" alt="Join logo" />
+</header>
+
+<div class="auth-card">
+    <button routerLink="/login" type="button" class="back-button" aria-label="Back to login">
+        <img src="assets/icons/arrow-left.svg" alt="" />
+    </button>
+
+    <form (submit)="onSubmit($event)" novalidate>
+        <h1>Sign up</h1>
+        <span class="underlined"></span>
+
+        <div class="input-wrapper">
+            <input [formField]="signUpForm.name" [class.invalid]="signUpForm.name().touched() && signUpForm.name().invalid()" type="text" placeholder="Name" />
+            <img src="assets/icons/person-grey.svg" alt="" />
+        </div>
+        <p class="form-error">
+            @if (signUpForm.name().touched() && signUpForm.name().invalid()) {
+                {{ signUpForm.name().errors()[0].message }}
+            }
+        </p>
+
+        <div class="input-wrapper">
+            <input [formField]="signUpForm.email" [class.invalid]="signUpForm.email().touched() && signUpForm.email().invalid()" type="email" placeholder="Email" />
+            <img src="assets/icons/mail.svg" alt="" />
+        </div>
+        <p class="form-error">
+            @if (signUpForm.email().touched() && signUpForm.email().invalid()) {
+                {{ signUpForm.email().errors()[0].message }}
+            }
+        </p>
+
+        <div class="input-wrapper">
+            <input
+                [formField]="signUpForm.password"
+                [class.invalid]="signUpForm.password().touched() && signUpForm.password().invalid()"
+                [type]="showPassword() ? 'text' : 'password'"
+                placeholder="Password"
+            />
+            @if (signUpForm.password().value().length === 0) {
+                <img src="assets/icons/lock.svg" alt="" />
+            } @else {
+                <button
+                    type="button"
+                    class="toggle-password"
+                    (click)="togglePassword()"
+                    [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                >
+                    <img [src]="showPassword() ? 'assets/icons/eye.svg' : 'assets/icons/eye-off.svg'" alt="" />
+                </button>
+            }
+        </div>
+        <p class="form-error">
+            @if (signUpForm.password().touched() && signUpForm.password().invalid()) {
+                {{ signUpForm.password().errors()[0].message }}
+            }
+        </p>
+
+        <div class="input-wrapper">
+            <input
+                [formField]="signUpForm.confirmPassword"
+                [class.invalid]="signUpForm.confirmPassword().touched() && signUpForm.confirmPassword().invalid()"
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                placeholder="Confirm Password"
+            />
+            @if (signUpForm.confirmPassword().value().length === 0) {
+                <img src="assets/icons/lock.svg" alt="" />
+            } @else {
+                <button
+                    type="button"
+                    class="toggle-password"
+                    (click)="toggleConfirmPassword()"
+                    [attr.aria-label]="showConfirmPassword() ? 'Hide password' : 'Show password'"
+                >
+                    <img [src]="showConfirmPassword() ? 'assets/icons/eye.svg' : 'assets/icons/eye-off.svg'" alt="" />
+                </button>
+            }
+        </div>
+        <p class="form-error">
+            @if (signUpForm.confirmPassword().touched() && signUpForm.confirmPassword().invalid()) {
+                {{ signUpForm.confirmPassword().errors()[0].message }}
+            }
+        </p>
+
+        <label class="privacy-check">
+            <input [formField]="signUpForm.privacyAccepted" [class.invalid]="signUpForm.privacyAccepted().touched() && signUpForm.privacyAccepted().invalid()" type="checkbox" />
+            <span>I accept the <a routerLink="/privacy-policy">Privacy policy</a></span>
+        </label>
+        <p class="form-error">
+            @if (signUpForm.privacyAccepted().touched() && signUpForm.privacyAccepted().invalid()) {
+                {{ signUpForm.privacyAccepted().errors()[0].message }}
+            }
+        </p>
+
+        <button type="submit" class="btn-primary" [disabled]="signUpForm().invalid()">Sign up</button>
+    </form>
+</div>
+
+<footer>
+    <a routerLink="/privacy-policy">Privacy Policy</a>
+    <a routerLink="/legal-notice">Legal notice</a>
+</footer>
