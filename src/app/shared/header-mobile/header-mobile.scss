@@ -36,7 +36,7 @@ header {
 
 .menu {
   position: absolute;
-  top: 75%;
+  top: calc(75% + 12px);
   right: 8px;
   display: flex;
   flex-direction: column;

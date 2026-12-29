@@ -173,12 +173,6 @@ input:not([type='checkbox']) {
     text-align: center;
 }
 
-@media (orientation: landscape) and (max-height: 500px) {
-    .data-notice {
-        display: none;
-    }
-}
-
 footer {
     display: flex;
     justify-content: center;
