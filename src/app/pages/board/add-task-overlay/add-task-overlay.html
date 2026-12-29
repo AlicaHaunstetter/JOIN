@@ -11,7 +11,7 @@
   <div class="overlay-header">
     <h1 id="add-task-title">Add Task</h1>
     <button type="button" class="close-btn" aria-label="Close" (click)="close()">
-      <i class="fa-solid fa-xmark"></i>
+      <img src="assets/icons/close.svg" alt="" />
     </button>
   </div>
   <app-task-form [isOverlay]="true" [status]="status()" (cancelled)="close()" (saved)="close()" />

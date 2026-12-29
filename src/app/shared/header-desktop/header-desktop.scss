@@ -21,10 +21,10 @@ p {
   align-items: center;
   gap: 16px;
 
-  i {
-    display: inline-block;
-    color: grey;
-    font-size: 1.5rem;
+  img {
+    display: block;
+    width: 24px;
+    height: 24px;
     cursor: pointer;
     transition: transform 100ms ease;
 

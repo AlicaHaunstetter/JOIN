@@ -76,7 +76,7 @@
             (click)="toggleDropdown('assigned')"
           >
             Select contacts to assign
-            <i class="fa-solid fa-caret-down"></i>
+            <img src="assets/icons/arrow_drop_down.svg" alt="" />
           </button>
 
           @if (openDropdown() === 'assigned') {
@@ -155,7 +155,7 @@
             (click)="toggleDropdown('category')"
           >
             {{ getCategoryLabel() }}
-            <i class="fa-solid fa-caret-down"></i>
+            <img src="assets/icons/arrow_drop_down.svg" alt="" />
           </button>
 
           @if (openDropdown() === 'category') {
@@ -285,7 +285,7 @@
   <div class="form-footer">
     <div class="btn-wrapper">
       <button type="button" class="btn-cancel" (click)="onCancel()">
-        {{ isOverlay() ? 'Cancel' : 'Clear' }} <i class="fa-solid fa-xmark"></i>
+        {{ isOverlay() ? 'Cancel' : 'Clear' }} <img src="assets/icons/close.svg" alt="" />
       </button>
       <button
         type="submit"
