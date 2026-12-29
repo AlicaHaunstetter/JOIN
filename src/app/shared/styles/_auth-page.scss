@@ -161,6 +161,23 @@ input:not([type='checkbox']) {
     }
 }
 
+.data-notice {
+    align-self: center;
+    width: 100%;
+    max-width: 640px;
+    margin-top: clamp(12px, 2.5dvh, 24px);
+    font-size: var(--fs-small);
+    line-height: 1.3;
+    color: var(--color-light-grey2);
+    text-align: center;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .data-notice {
+        display: none;
+    }
+}
+
 footer {
     display: flex;
     justify-content: center;
