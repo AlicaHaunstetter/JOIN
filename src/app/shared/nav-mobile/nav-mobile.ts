@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -7,4 +7,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './nav-mobile.scss',
   templateUrl: './nav-mobile.html',
 })
-export class NavMobile {}
+export class NavMobile {
+  // TODO(AUTH): Platzhalter. Nach Michelles Merge: eingeloggt = authService.user() !== null.
+  /** True if somebody is logged in (user or guest). */
+  isLoggedIn = signal(true);
+}
