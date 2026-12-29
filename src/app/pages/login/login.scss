@@ -1,0 +1,92 @@
+@use '../../shared/styles/auth-page';
+
+.button-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(12px, 2.5dvh, 22px);
+    margin-top: clamp(8px, 2.5dvh, 28px);
+}
+
+.sign-up {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 36px;
+    margin-top: auto;
+    padding-top: clamp(12px, 4dvh, 40px);
+
+    p {
+        font-size: var(--fs-large);
+    }
+
+    .btn-primary {
+        min-width: 0;
+        padding: clamp(8px, 1.8dvh, 15px) 24px;
+    }
+}
+
+footer {
+    margin-top: 0;
+}
+
+@media (min-width: 600px) {
+    .sign-up {
+        position: absolute;
+        top: clamp(16px, 5dvh, 64px);
+        right: 40px;
+        gap: 32px;
+        margin-top: 0;
+        padding-top: 0;
+    }
+
+    .button-wrapper {
+        flex-direction: row;
+        gap: 32px;
+        margin-top: clamp(8px, 2dvh, 24px);
+    }
+
+    footer {
+        margin-top: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    .sign-up {
+        top: clamp(16px, 6dvh, 64px);
+        right: 120px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .sign-up {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        gap: 16px;
+        margin-top: 0;
+        padding-top: 0;
+
+        p {
+            font-size: var(--fs-normal);
+        }
+
+        .btn-primary {
+            padding: 6px 16px;
+        }
+    }
+
+    .auth-card {
+        margin-top: 56px;
+    }
+
+    .button-wrapper {
+        flex-direction: row;
+        gap: 24px;
+        margin-top: 4px;
+    }
+
+    footer {
+        margin-top: auto;
+    }
+}

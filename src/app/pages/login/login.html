@@ -1,1 +1,63 @@
-<p>login works!</p>
+<header>
+    <img src="assets/icons/logo-dark.svg" alt="Join logo" />
+</header>
+
+<div class="auth-card">
+    <form (submit)="onSubmit($event)" (input)="loginError.set('')" novalidate>
+        <h1>Log in</h1>
+        <span class="underlined"></span>
+
+        <div class="input-wrapper">
+            <input [formField]="loginForm.email" [class.invalid]="(loginForm.email().touched() && loginForm.email().invalid()) || loginError()" type="email" placeholder="Email" />
+            <img src="assets/icons/mail.svg" alt="" />
+        </div>
+        <p class="form-error">
+            @if (loginForm.email().touched() && loginForm.email().invalid()) {
+                {{ loginForm.email().errors()[0].message }}
+            }
+        </p>
+
+        <div class="input-wrapper">
+            <input
+                [formField]="loginForm.password"
+                [class.invalid]="(loginForm.password().touched() && loginForm.password().invalid()) || loginError()"
+                [type]="showPassword() ? 'text' : 'password'"
+                placeholder="Password"
+            />
+            @if (loginForm.password().value().length === 0) {
+                <img src="assets/icons/lock.svg" alt="" />
+            } @else {
+                <button
+                    type="button"
+                    class="toggle-password"
+                    (click)="togglePassword()"
+                    [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                >
+                    <img [src]="showPassword() ? 'assets/icons/eye.svg' : 'assets/icons/eye-off.svg'" alt="" />
+                </button>
+            }
+        </div>
+        <p class="form-error">
+            @if (loginForm.password().touched() && loginForm.password().invalid()) {
+                {{ loginForm.password().errors()[0].message }}
+            } @else if (loginError()) {
+                {{ loginError() }}
+            }
+        </p>
+
+        <div class="button-wrapper">
+            <button type="submit" class="btn-primary" [disabled]="loginForm().invalid() || submitting()">Log in</button>
+            <button (click)="logInAsGuest()" type="button" class="btn-secondary" [disabled]="submitting()">Guest Log in</button>
+        </div>
+    </form>
+</div>
+
+<div class="sign-up">
+    <p>Not a Join user?</p>
+    <button routerLink="/sign-up" type="button" class="btn-primary">Sign up</button>
+</div>
+
+<footer>
+    <a routerLink="/privacy-policy">Privacy Policy</a>
+    <a routerLink="/legal-notice">Legal notice</a>
+</footer>
