@@ -107,7 +107,7 @@
     .underlined,
     .privacy-check,
     .privacy-check + .form-error,
-    button[type='submit'] {
+    .submit-wrapper {
         grid-column: 1 / -1;
         justify-self: center;
     }
@@ -130,7 +130,7 @@
     }
 
     .privacy-check + .form-error { grid-row: 8; }
-    button[type='submit'] { grid-row: 9; }
+    .submit-wrapper { grid-row: 9; }
 
     .input-wrapper,
     .form-error {
@@ -143,5 +143,71 @@
 
     .form-error {
         min-height: 12px;
+    }
+}
+
+:host {
+    overflow: clip;
+}
+
+.submit-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.success-toast {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1100;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: clamp(16px, 3dvh, 24px) clamp(24px, 5vw, 36px);
+    font-size: var(--fs-large);
+    text-align: center;
+    color: var(--color-background);
+    background-color: var(--color-primary);
+    border-radius: 20px;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+    transform: translate(-50%, 100vh);
+    visibility: hidden;
+    transition:
+        transform 300ms ease-in-out,
+        visibility 0s 300ms;
+
+    &.show {
+        transform: translate(-50%, -50%);
+        visibility: visible;
+        transition: transform 300ms ease-in-out;
+    }
+}
+
+@media (min-width: 1024px) {
+    :host::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 1099;
+        background-color: rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 300ms ease-in-out;
+    }
+
+    :host:has(.success-toast.show)::after {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .success-toast {
+        position: fixed;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .success-toast {
+        padding: 12px 24px;
+        font-size: var(--fs-normal);
     }
 }

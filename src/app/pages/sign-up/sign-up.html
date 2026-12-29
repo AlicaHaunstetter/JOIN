@@ -7,7 +7,7 @@
         <img src="assets/icons/arrow-left.svg" alt="" />
     </button>
 
-    <form (submit)="onSubmit($event)" novalidate>
+    <form (submit)="onSubmit($event)" (input)="signUpError.set('')" novalidate>
         <h1>Sign up</h1>
         <span class="underlined"></span>
 
@@ -22,12 +22,14 @@
         </p>
 
         <div class="input-wrapper">
-            <input [formField]="signUpForm.email" [class.invalid]="signUpForm.email().touched() && signUpForm.email().invalid()" type="email" placeholder="Email" />
+            <input [formField]="signUpForm.email" [class.invalid]="(signUpForm.email().touched() && signUpForm.email().invalid()) || signUpError()" type="email" placeholder="Email" />
             <img src="assets/icons/mail.svg" alt="" />
         </div>
         <p class="form-error">
             @if (signUpForm.email().touched() && signUpForm.email().invalid()) {
                 {{ signUpForm.email().errors()[0].message }}
+            } @else if (signUpError()) {
+                {{ signUpError() }}
             }
         </p>
 
@@ -93,7 +95,12 @@
             }
         </p>
 
-        <button type="submit" class="btn-primary" [disabled]="signUpForm().invalid()">Sign up</button>
+        <div class="submit-wrapper">
+            <button type="submit" class="btn-primary" [disabled]="signUpForm().invalid() || isSaving()">Sign up</button>
+            <div class="success-toast" [class.show]="toastService.visible()">
+                {{ toastService.message() }}
+            </div>
+        </div>
     </form>
 </div>
 
