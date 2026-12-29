@@ -1,7 +1,7 @@
 .summary {
   box-sizing: border-box;
   max-width: 1440px;
-  padding: 110px 16px 80px;
+  padding: 110px 16px 100px;
 }
 
 .summary-header {
@@ -175,6 +175,43 @@
     font-size: var(--fs-xxlarge);
     font-weight: var(--inter-700);
     color: var(--color-hover2);
+  }
+}
+
+@media (min-width: 575px) and (max-width: 1023px) {
+  .summary {
+    padding: 110px 48px 104px;
+  }
+
+  .summary-header {
+    h1 {
+      font-size: var(--fs-headline-large);
+    }
+
+    p {
+      font-size: var(--fs-xlarge);
+    }
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .number {
+    font-size: var(--fs-xxlarge);
+  }
+
+  .label,
+  .deadline strong {
+    font-size: var(--fs-small);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .card-third {
+    aspect-ratio: auto;
+    min-height: 120px;
   }
 }
 
