@@ -46,8 +46,8 @@
         </p>
 
         <div class="button-wrapper">
-            <button type="submit" class="btn-primary" [disabled]="loginForm().invalid()">Log in</button>
-            <button (click)="logInAsGuest()" type="button" class="btn-secondary">Guest Log in</button>
+            <button type="submit" class="btn-primary" [disabled]="loginForm().invalid() || submitting()">Log in</button>
+            <button (click)="logInAsGuest()" type="button" class="btn-secondary" [disabled]="submitting()">Guest Log in</button>
         </div>
     </form>
 </div>
