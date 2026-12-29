@@ -1,6 +1,7 @@
-import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject } from '@angular/core';
+import { AuthService } from '../services/auth-service';
 import { getInitials } from '../utils/initials';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -13,21 +14,15 @@ export class HeaderDesktop {
   /** Whether the user menu is open. */
   toggle = false;
 
-  // TODO(AUTH): Platzhalter. Nach Michelles Merge ersetzen durch den AuthService
-  // (eingeloggt = authService.user() !== null, Name = authService.userName).
-  /** True if somebody is logged in (user or guest). */
-  isLoggedIn = signal(true);
-
-  /** Full name of the logged-in user. null = guest. */
-  userName = signal<string | null>(null);
-
-  /** Letters in the user icon: initials of the name, "G" for guests. */
-  initials = computed(() => {
-    const name = this.userName();
-    return name ? getInitials(name) : 'G';
-  });
-
   private elementRef = inject(ElementRef);
+  private authService = inject(AuthService);
+  private router = inject(Router);
+
+  /** True if somebody is logged in (user or guest). */
+  isLoggedIn = computed(() => this.authService.user() !== null);
+
+  /** Letters in the user icon: initials of the name, "G" for "Guest". */
+  initials = computed(() => getInitials(this.authService.userName()));
 
   /**
    * Opens or closes the user menu.
@@ -44,12 +39,12 @@ export class HeaderDesktop {
   }
 
   /**
-   * Logs the user out and closes the menu.
+   * Closes the menu, logs the user out and opens the login page.
    */
-  logOut() {
-    // TODO(AUTH): Platzhalter. Nach Michelles Merge hier authService.logOut() aufrufen
-    // (und danach zum Login weiterleiten, falls das nicht der AuthService macht).
+  async logOut() {
     this.closeMenu();
+    await this.authService.logOut();
+    this.router.navigate(['/login']);
   }
 
   /**

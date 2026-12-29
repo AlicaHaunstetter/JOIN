@@ -1,7 +1,8 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TaskService } from '../../shared/services/task-service';
+import { AuthService } from '../../shared/services/auth-service';
 import { TaskStatus } from '../../shared/interfaces/task';
 
 /**
@@ -22,18 +23,19 @@ export class Summary implements OnInit {
   awaitFeedback = computed(() => this.countByStatus('await-feedback'));
   done = computed(() => this.countByStatus('done'));
   total = computed(() => this.tasks().length);
-  // TODO(AUTH): Platzhalter. Nach dem Merge von Michelles Auth ersetzen durch:
-  // authService = inject(AuthService);
-  // userName = computed(() => this.authService.user()?.user_metadata['name'] ?? null);
-  // (Zugriff auf Name/Gast vorher mit Michelle abgleichen)
-  /** Name of the logged-in user. null = guest. */
-  userName = signal<string | null>(null);
 
-  // TODO(AUTH): Platzhalter. Nach Michelles Merge kommt das Flag vom Login
-  // (z. B. authService.justLoggedIn). Nach dem Anzeigen muss es zurückgesetzt werden,
-  // damit die Begrüßung nicht bei jedem Klick auf Summary erscheint.
+  authService = inject(AuthService);
+
+  /** Name of the logged-in user, "Guest" for guests. */
+  userName = this.authService.userName;
+
+  /** True if the user is logged in as a guest (anonymous login). */
+  isGuest = computed(() => this.authService.user()?.is_anonymous ?? false);
+
+  router = inject(Router);
+
   /** True right after login: shows the full-screen greeting on mobile. */
-  showMobileGreeting = signal(false);
+  showMobileGreeting = signal(this.cameFromLogin());
 
   /** Greeting by time of day. */
   greeting = this.getGreeting();
@@ -58,6 +60,15 @@ export class Summary implements OnInit {
     if (this.tasks().length === 0) {
       await this.taskService.loadTasks();
     }
+  }
+
+  /**
+   * Checks if the user came directly from the login page.
+   * @returns True if the previous page was the login page.
+   */
+  cameFromLogin() {
+    const previous = this.router.currentNavigation()?.previousNavigation;
+    return previous?.finalUrl?.toString().startsWith('/login') ?? false;
   }
 
   /**

@@ -50,7 +50,7 @@
       </a>
     </div>
     <div class="greeting">
-      @if (userName()) {
+      @if (userName() && !isGuest()) {
         <p>{{ greeting }},</p>
         <p class="greeting-name">{{ userName() }}</p>
       } @else {
@@ -60,7 +60,7 @@
   </div>
   @if (showMobileGreeting()) {
     <div class="greeting-mobile">
-      @if (userName()) {
+      @if (userName() && !isGuest()) {
         <p>{{ greeting }},</p>
         <p class="greeting-name">{{ userName() }}</p>
       } @else {
