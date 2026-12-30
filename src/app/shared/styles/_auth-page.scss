@@ -161,6 +161,18 @@ input:not([type='checkbox']) {
     }
 }
 
+.data-notice {
+    align-self: center;
+    width: 100%;
+    max-width: 640px;
+    margin-top: clamp(8px, 1.5dvh, 16px);
+    padding: 0 8px;
+    font-size: var(--fs-xsmall);
+    line-height: 1.25;
+    color: var(--color-light-grey2);
+    text-align: center;
+}
+
 footer {
     display: flex;
     justify-content: center;

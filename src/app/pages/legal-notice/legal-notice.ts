@@ -6,4 +6,9 @@ import { Component } from '@angular/core';
   styleUrl: './legal-notice.scss',
   templateUrl: './legal-notice.html',
 })
-export class LegalNotice {}
+export class LegalNotice {
+  scrollToGerman(event: Event): void {
+    event.preventDefault();
+    document.getElementById('de')?.scrollIntoView({ behavior: 'smooth' });
+  }
+}

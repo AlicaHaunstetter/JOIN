@@ -150,7 +150,8 @@ form {
   }
 }
 
-.input-wrapper i {
+.input-wrapper i,
+.input-wrapper img {
   position: absolute;
   right: 10%;
   top: 50%;
@@ -363,7 +364,8 @@ form {
     margin: 0;
   }
 
-  .input-wrapper i {
+  .input-wrapper i,
+  .input-wrapper img {
     right: 16px;
   }
 

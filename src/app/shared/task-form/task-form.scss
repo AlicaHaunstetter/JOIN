@@ -367,7 +367,7 @@ textarea.text-input {
   &[aria-expanded='true'] {
     border-color: var(--color-primary-light-blue);
 
-    i {
+    img {
       transform: rotate(180deg);
     }
   }

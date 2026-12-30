@@ -55,19 +55,22 @@
   display: flex;
   flex-direction: column;
   align-self: stretch;
-  align-items: flex-start;
-  padding-left: 48px;
   margin-top: auto;
   margin-bottom: 64px;
-  gap: 16px;
 }
 
 .legal a {
+  padding: 8px 0 8px 48px;
   color: var(--color-nav-inactive);
   text-decoration: none;
 
   &:hover {
     color: var(--color-primary-light-blue);
     font-weight: var(--inter-700);
+  }
+
+  &.active {
+    background-color: var(--color-nav-active-bg);
+    color: var(--color-nav-active);
   }
 }
