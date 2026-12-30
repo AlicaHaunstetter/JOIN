@@ -170,11 +170,23 @@
   color: var(--color-primary);
   font-size: var(--fs-xlarge);
   text-align: center;
+  animation: greeting-fade 2s ease forwards;
 
   .greeting-name {
     font-size: var(--fs-xxlarge);
     font-weight: var(--inter-700);
     color: var(--color-hover2);
+  }
+}
+
+@keyframes greeting-fade {
+  0%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
   }
 }
 
@@ -263,6 +275,8 @@
 
   .greeting {
     display: block;
+    flex: 1 1 280px;
+    min-width: 0;
     font-size: var(--fs-headline);
   }
 
@@ -270,6 +284,7 @@
     font-size: var(--fs-headline-large);
     font-weight: var(--inter-700);
     color: var(--color-hover2);
+    overflow-wrap: break-word;
   }
 
   .card {

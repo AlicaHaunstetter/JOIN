@@ -1,8 +1,9 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TaskService } from '../../shared/services/task-service';
 import { AuthService } from '../../shared/services/auth-service';
+import { GreetingService } from '../../shared/services/greeting-service';
 import { TaskStatus } from '../../shared/interfaces/task';
 
 /**
@@ -32,10 +33,10 @@ export class Summary implements OnInit {
   /** True if the user is logged in as a guest (anonymous login). */
   isGuest = computed(() => this.authService.user()?.is_anonymous ?? false);
 
-  router = inject(Router);
+  greetingService = inject(GreetingService);
 
-  /** True right after login: shows the full-screen greeting on mobile. */
-  showMobileGreeting = signal(this.cameFromLogin());
+  /** True right after login: shows the greeting on mobile for a moment. */
+  showMobileGreeting = signal(this.greetingService.consume());
 
   /** Greeting by time of day. */
   greeting = this.getGreeting();
@@ -60,15 +61,6 @@ export class Summary implements OnInit {
     if (this.tasks().length === 0) {
       await this.taskService.loadTasks();
     }
-  }
-
-  /**
-   * Checks if the user came directly from the login page.
-   * @returns True if the previous page was the login page.
-   */
-  cameFromLogin() {
-    const previous = this.router.currentNavigation()?.previousNavigation;
-    return previous?.finalUrl?.toString().startsWith('/login') ?? false;
   }
 
   /**
