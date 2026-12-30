@@ -5,6 +5,9 @@ import { form, FormField } from '@angular/forms/signals';
 import { LoginFormValues } from '../../shared/interfaces/auth';
 import { loginSchema } from '../../shared/validators/auth-schema';
 
+/** Whether the start animation already ran since the app was opened. */
+let introPlayed = false;
+
 /**
  * Login page with email and password.
  */
@@ -17,6 +20,9 @@ import { loginSchema } from '../../shared/validators/auth-schema';
 export class Login {
   authService = inject(AuthService);
   router = inject(Router);
+
+  /** Whether the start animation is shown: only the first time the login opens. */
+  showIntro = !introPlayed;
 
   /** Current values of the login form fields. */
   loginModel = signal<LoginFormValues>({
@@ -35,6 +41,14 @@ export class Login {
 
   /** Whether a login is running, to block a second click. */
   submitting = signal(false);
+
+  /**
+   * Remembers that the start animation ran, so it is not shown again
+   * when coming back to the login, e.g. from the sign-up page.
+   */
+  constructor() {
+    introPlayed = true;
+  }
 
   /**
    * Logs the user in and opens the summary page on success.

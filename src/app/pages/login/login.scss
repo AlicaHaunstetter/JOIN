@@ -90,3 +90,89 @@ footer {
         margin-top: auto;
     }
 }
+
+.intro {
+    --intro-width: min(274px, 30vw, 30dvh);
+
+    position: fixed;
+    inset: -4px;
+    z-index: 1000;
+    background-color: var(--color-primary);
+    animation: intro-background 600ms ease-in-out 500ms forwards;
+}
+
+.intro-logo {
+    position: fixed;
+    top: var(--logo-top);
+    left: var(--logo-left);
+    width: var(--logo-width);
+    animation: intro-logo 600ms ease-in-out 500ms both;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.intro-logo-white {
+    position: absolute;
+    inset: 0;
+    animation: intro-fade-out 600ms ease-in-out 500ms forwards;
+}
+
+:host:has(.intro) header img {
+    animation: intro-show-header-logo 0s 1100ms both;
+}
+
+@keyframes intro-background {
+    to {
+        background-color: transparent;
+        visibility: hidden;
+    }
+}
+
+@keyframes intro-logo {
+    from {
+        width: var(--intro-width);
+        translate:
+            calc(50vw - var(--logo-left) - var(--intro-width) / 2)
+            calc(50dvh - var(--logo-top) - var(--intro-width) * 122 / 101 / 2);
+    }
+}
+
+@keyframes intro-show-header-logo {
+    from {
+        visibility: hidden;
+    }
+
+    to {
+        visibility: visible;
+    }
+}
+
+@keyframes intro-fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .intro {
+        background-color: var(--color-light-grey);
+    }
+
+    .intro-logo .intro-logo-white {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro {
+        display: none;
+    }
+
+    :host:has(.intro) header img {
+        animation: none;
+    }
+}
