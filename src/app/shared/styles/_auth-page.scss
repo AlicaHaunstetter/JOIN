@@ -1,4 +1,8 @@
 :host {
+    --logo-left: 38px;
+    --logo-top: clamp(12px, 4dvh, 40px);
+    --logo-width: clamp(40px, 8dvh, 64px);
+
     display: flex;
     flex-direction: column;
     min-height: 100dvh;
@@ -7,11 +11,11 @@
 }
 
 header {
-    padding: clamp(12px, 4dvh, 40px) 22px 0;
+    padding: var(--logo-top) 22px 0;
 
     img {
         display: block;
-        width: clamp(40px, 8dvh, 64px);
+        width: var(--logo-width);
         height: auto;
     }
 }
@@ -194,16 +198,16 @@ footer {
 
 @media (min-width: 600px) {
     :host {
+        --logo-left: 40px;
+        --logo-top: clamp(16px, 5dvh, 48px);
+        --logo-width: clamp(48px, 9dvh, 80px);
+
         position: relative;
         padding: 0 40px clamp(12px, 3dvh, 32px);
     }
 
     header {
-        padding: clamp(16px, 5dvh, 48px) 0 0;
-
-        img {
-            width: clamp(48px, 9dvh, 80px);
-        }
+        padding: var(--logo-top) 0 0;
     }
 
     .auth-card {
@@ -231,33 +235,30 @@ footer {
 
 @media (min-width: 1024px) {
     :host {
+        --logo-left: 76px;
+        --logo-top: clamp(16px, 6dvh, 64px);
+        --logo-width: clamp(56px, 10dvh, 100px);
+
         padding: 0 120px clamp(12px, 3dvh, 40px) 76px;
     }
 
-    header {
-        padding-top: clamp(16px, 6dvh, 64px);
-
-        img {
-            width: clamp(56px, 10dvh, 100px);
-        }
-    }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
     :host {
+        --logo-left: 16px;
+        --logo-top: 12px;
+        --logo-width: 36px;
+
         position: relative;
         padding-bottom: 8px;
     }
 
     header {
         position: absolute;
-        top: 12px;
-        left: 16px;
+        top: var(--logo-top);
+        left: var(--logo-left);
         padding: 0;
-
-        img {
-            width: 36px;
-        }
     }
 
     .auth-card {
