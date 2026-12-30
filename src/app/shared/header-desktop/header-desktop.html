@@ -1,24 +1,27 @@
 <header>
-    <div class="header-wrapper">
-        <div>
-            <p>Kanban Project Management Tool</p>
-        </div>
-        <div class="help-user-wrapper">
-            <div>
-                <a href="#">
-                    <i class="fa-regular fa-circle-question"></i>
-                </a>
-            </div>
-            <div (click)="toggleMenu()" class="user-nav">
-                <p>
-                    SM
-                </p>
-            </div>
-        </div>
+  <div class="header-wrapper">
+    <div>
+      <p>Kanban Project Management Tool</p>
     </div>
+    @if (isLoggedIn()) {
+      <div class="help-user-wrapper">
+        <div routerLinkActive="hide">
+          <a routerLink="/help" aria-label="Help">
+            <img src="assets/icons/help.svg" alt="" />
+          </a>
+        </div>
+        <div (click)="toggleMenu()" class="user-nav">
+          <p>{{ initials() }}</p>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (isLoggedIn()) {
     <div class="menu" [class.open]="toggle">
-        <a href="#">Legal Notice</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Log out</a>
+      <a routerLink="/legal-notice" (click)="closeMenu()">Legal Notice</a>
+      <a routerLink="/privacy-policy" (click)="closeMenu()">Privacy Policy</a>
+      <a href="#" (click)="$event.preventDefault(); logOut()">Log out</a>
     </div>
+  }
 </header>

@@ -30,7 +30,7 @@
             <div class="form-field">
                 <div class="input-wrapper">
                     <input [formField]="contactForm.name" placeholder="Name" />
-                    <i class="fa-regular fa-user"></i>
+                    <img src="/assets/icons/person_grey.svg" alt="">
                 </div>
                 <p class="form-error">
                     @if (contactForm.name().touched() && contactForm.name().invalid()) {
@@ -42,7 +42,7 @@
             <div class="form-field">
                 <div class="input-wrapper">
                     <input [formField]="contactForm.email" placeholder="Email" />
-                    <i class="fa-regular fa-envelope"></i>
+                    <img src="/assets/icons/mail_grey.svg" alt="">
                 </div>
                 <p class="form-error">
                     @if (contactForm.email().touched() && contactForm.email().invalid()) {
@@ -54,7 +54,7 @@
             <div class="form-field">
                 <div class="input-wrapper">
                     <input [formField]="contactForm.phone" placeholder="Phone" />
-                    <i class="fa-solid fa-phone"></i>
+                    <img src="assets/icons/call.svg" alt="" />
                 </div>
                 <p class="form-error">
                     @if (contactForm.phone().touched() && contactForm.phone().invalid()) {
@@ -67,8 +67,7 @@
                 <button type="button" class="btn-cancel" (click)="deleteClicked.emit()">Delete</button>
                 <button type="submit" [disabled]="contactForm().invalid() || isSaving()" class="btn-submit">Save <img src="/assets/icons/check.svg" alt=""></button>
                 } @else {
-                <button type="button" class="btn-cancel" (click)="open.set(false)">Cancel <i
-                        class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="btn-cancel" (click)="open.set(false)">Cancel <img src="/assets/icons/close.svg" alt=""></button>
                 <button type="submit" [disabled]="contactForm().invalid() || isSaving()" class="btn-submit">Create contact <img src="/assets/icons/check.svg" alt=""></button>
                 }
             </div>

@@ -10,14 +10,16 @@ import { MainLayout } from './shared/main-layout/main-layout';
 import { Login } from './pages/login/login';
 import { SignUp } from './pages/sign-up/sign-up';
 import { authGuard } from './shared/guards/auth-guard';
+import { Help } from './pages/help/help';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full'},
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: Login },
   { path: 'sign-up', component: SignUp },
   {
     path: '',
-    component: MainLayout, canActivate: [authGuard],
+    component: MainLayout,
+    canActivate: [authGuard],
     children: [
       { path: 'summary', component: Summary },
       { path: 'add-task', component: AddTask },
@@ -27,6 +29,7 @@ export const routes: Routes = [
         component: Contacts,
         children: [{ path: ':id', component: ContactDetail }],
       },
+      { path: 'help', component: Help },
     ],
   },
   {
@@ -36,5 +39,5 @@ export const routes: Routes = [
       { path: 'privacy-policy', component: PrivacyPolicy },
       { path: 'legal-notice', component: LegalNotice },
     ],
-  }
+  },
 ];

@@ -12,7 +12,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 36px;
+    gap: clamp(12px, 4vw, 36px);
     margin-top: auto;
     padding-top: clamp(12px, 4dvh, 40px);
 
@@ -23,6 +23,7 @@
     .btn-primary {
         min-width: 0;
         padding: clamp(8px, 1.8dvh, 15px) 24px;
+        white-space: nowrap;
     }
 }
 

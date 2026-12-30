@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../shared/services/auth-service';
+import { GreetingService } from '../../shared/services/greeting-service';
 import { form, FormField } from '@angular/forms/signals';
 import { LoginFormValues } from '../../shared/interfaces/auth';
 import { loginSchema } from '../../shared/validators/auth-schema';
@@ -20,6 +21,7 @@ let introPlayed = false;
 export class Login {
   authService = inject(AuthService);
   router = inject(Router);
+  greetingService = inject(GreetingService);
 
   /** Whether the start animation is shown: only the first time the login opens. */
   showIntro = !introPlayed;
@@ -66,6 +68,7 @@ export class Login {
       this.showLoginError(error.code);
       return;
     }
+    this.greetingService.request();
     this.router.navigate(['/summary']);
   }
 
@@ -104,6 +107,7 @@ export class Login {
       this.submitting.set(false);
       return;
     }
+    this.greetingService.request();
     this.router.navigate(['/summary']);
   }
 }
